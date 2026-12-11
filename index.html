@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Unlimited Gyan — AI Text-to-Code Studio (Cloud Uploader Direct)</title>
+
+    <!-- Tailwind CSS Warning Filter & CDN -->
+    <script>
+        (function () {
+            var origWarn = console.warn;
+            console.warn = function () {
+                if (typeof arguments[0] === "string" && arguments[0].indexOf("cdn.tailwindcss.com") !== -1) return;
+                return origWarn.apply(console, arguments);
+            };
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', Arial, sans-serif;
+            background: radial-gradient(circle at top right, #064e3b 0%, #020617 48%, #0f172a 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+        .font-code {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.55);
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.75);
+        }
+        .provider-active {
+            border-color: #34d399 !important;
+            background: rgba(16, 185, 129, 0.16) !important;
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28);
+        }
+        .mode-pill-active {
+            border-color: #38bdf8 !important;
+            background: rgba(14, 165, 233, 0.2) !important;
+            color: #e0f2fe !important;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.38); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+        .pulse-ready {
+            animation: pulseGlow 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-100 p-3 sm:p-5 flex justify-center overflow-x-hidden">
+
+    <div class="w-full max-w-7xl space-y-5 my-1">
+
+        <!-- ==================== TOP HEADER ==================== -->
+        <header class="bg-slate-900/95 backdrop-blur-md border border-emerald-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="space-y-2 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-extrabold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI TEXT-TO-CODE STUDIO v1.0
+                        </span>
+                        <span class="text-[11px] font-mono bg-sky-500/15 text-sky-300 border border-sky-400/40 px-2.5 py-1 rounded-full">
+                            Unlimited Gyan Cloud Uploader Compatible
+                        </span>
+                        <span class="text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full">
+                            Auto V8 0-Error Verification
+                        </span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-black text-white leading-snug">
+                        Text लिखें → सीधे <span class="text-emerald-300">Cloud Uploader</span> में Paste करने लायक Error-Free Code पाएँ
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        यह सिस्टम आपकी वेबसाइट (<code class="font-code text-sky-300">index1.html</code> + <code class="font-code text-emerald-300">Permanent Main Lock Shield</code>) के पूरे नियमों को पहले से जानता है। जनरेट होने वाला हर कोड <strong>Chrome V8 Compiler</strong> से सत्यापित होकर आता है ताकि Cloud Uploader में पेस्ट करते समय <strong>0 Syntax Errors</strong> आएँ।
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-open-guide" type="button"
+                        class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 text-amber-200 text-xs font-extrabold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-key"></i> Free API Key व Claude गाइड
+                    </button>
+                    <button id="btn-open-history" type="button"
+                        class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-extrabold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-clock-rotate-left text-sky-300"></i> History (<span id="history-count-badge">0</span>)
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== STEP 1: AI ENGINE & FREE API KEY CONFIG ==================== -->
+        <section class="bg-slate-900/95 border border-indigo-500/40 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <h2 class="text-sm sm:text-base font-extrabold text-indigo-300 flex items-center gap-2">
+                    <i class="fa-solid fa-microchip"></i> 1. AI Engine व Free API Key चुनें
+                </h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="provider-status-pill" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
+                        ⚡ जाँच जारी…
+                    </span>
+                    <button id="btn-toggle-api-panel" type="button"
+                        class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+                        सेटिंग छिपाएँ / दिखाएँ
+                    </button>
+                </div>
+            </div>
+
+            <div id="api-panel-body" class="space-y-4">
+                <!-- 6 Provider Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+                    <button type="button" data-provider="gemini"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-emerald-400/70 transition space-y-1 provider-active">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-emerald-300"><i class="fa-solid fa-bolt"></i> Google Gemini</span>
+                            <span class="text-[9.5px] font-black bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded">100% FREE</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Free API Key (AI Studio) — बेस्ट कोडिंग व Uploader से ऑटो-सिंक Key।</p>
+                    </button>
+
+                    <button type="button" data-provider="openrouter"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-sky-400/70 transition space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-sky-300"><i class="fa-solid fa-network-wired"></i> OpenRouter</span>
+                            <span class="text-[9.5px] font-black bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded">FREE + CLAUDE</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Free Qwen3 Coder / DeepSeek / Llama + क्रेडिट होने पर Claude Sonnet।</p>
+                    </button>
+
+                    <button type="button" data-provider="nvidia"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-lime-400/70 transition space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-lime-300"><i class="fa-solid fa-microchip"></i> NVIDIA NIM</span>
+                            <span class="text-[9.5px] font-black bg-lime-500/20 text-lime-200 px-1.5 py-0.5 rounded">FREE NIM</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Kimi K3.1 Pro, MiniMax M3.1 Flash व Nemotron 3 Ultra (Free Endpoint)।</p>
+                    </button>
+
+                    <button type="button" data-provider="groq"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-amber-400/70 transition space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-amber-300"><i class="fa-solid fa-gauge-high"></i> Groq Cloud</span>
+                            <span class="text-[9.5px] font-black bg-amber-500/20 text-amber-200 px-1.5 py-0.5 rounded">FREE FAST</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">सुपर-फास्ट फ्री API Key (Llama 3.3 70B / Qwen Coding Models)।</p>
+                    </button>
+
+                    <button type="button" data-provider="claude"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-fuchsia-400/70 transition space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-fuchsia-300"><i class="fa-solid fa-robot"></i> Claude API</span>
+                            <span class="text-[9.5px] font-black bg-fuchsia-500/20 text-fuchsia-200 px-1.5 py-0.5 rounded">ANTHROPIC</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Anthropic Key (`sk-ant-...`) — या बिना Key के Free Claude Prompt कॉपी करें।</p>
+                    </button>
+
+                    <button type="button" data-provider="ug_proxy"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-cyan-400/70 transition space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-cyan-300"><i class="fa-solid fa-cloud"></i> UG Free Proxy</span>
+                            <span class="text-[9.5px] font-black bg-cyan-500/20 text-cyan-200 px-1.5 py-0.5 rounded">NO KEY</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">आपकी वेबसाइट का बना-बनाया Cloudflare Gemini Proxy (बिना API Key)।</p>
+                    </button>
+                </div>
+
+                <!-- Important Info Banner for Selected Provider -->
+                <div id="provider-hint-banner" class="p-3 rounded-2xl bg-slate-950/90 border border-slate-700/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                    <span id="provider-hint-text"></span>
+                    <a id="provider-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-extrabold text-[11px] transition shrink-0">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> API Key लें
+                    </a>
+                </div>
+
+                <!-- API Key & Model Controls -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div id="api-key-field-wrap" class="md:col-span-5">
+                        <label for="input-api-key" class="block text-xs font-bold text-slate-300 mb-1">
+                            API Key (<span id="label-key-prefix" class="font-code text-emerald-300">AIza...</span>)
+                        </label>
+                        <div class="relative">
+                            <input id="input-api-key" type="password" autocomplete="off"
+                                placeholder="अपनी Free API Key यहाँ पेस्ट करें…"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl pl-3.5 pr-10 py-2.5 font-code text-xs text-emerald-300 outline-none transition">
+                            <button id="btn-toggle-key-eye" type="button" aria-label="API Key दिखाएँ या छिपाएँ"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label for="select-model" class="block text-xs font-bold text-slate-300 mb-1">AI Model चुनें</label>
+                        <select id="select-model"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2.5 font-code text-xs text-white outline-none transition"></select>
+                    </div>
+
+                    <div class="md:col-span-3 flex gap-2">
+                        <button id="btn-save-api" type="button"
+                            class="flex-1 bg-indigo-500 hover:bg-indigo-400 text-white font-black py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-floppy-disk"></i> Save
+                        </button>
+                        <button id="btn-test-api" type="button"
+                            class="bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-black py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5"
+                            title="API Key कनेक्शन टेस्ट करें">
+                            <i class="fa-solid fa-plug-circle-check"></i> Test
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Optional Custom Model Input (for OpenRouter / Claude / Gemini / NVIDIA) -->
+                <div id="custom-model-wrap" class="hidden">
+                    <label for="input-custom-model" class="block text-xs font-bold text-slate-300 mb-1">Custom Model ID दर्ज करें:</label>
+                    <input id="input-custom-model" type="text" placeholder="जैसे: moonshotai/kimi-k3.1-pro या minimaxai/minimax-m3.1-flash"
+                        class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2 font-code text-xs text-sky-300 outline-none">
+                </div>
+
+                <!-- Optional NVIDIA Endpoint / Proxy URL (for Browser CORS Bypass if needed) -->
+                <div id="nvidia-endpoint-wrap" class="hidden bg-lime-950/30 border border-lime-500/35 rounded-xl p-3 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="input-nvidia-endpoint" class="block text-xs font-extrabold text-lime-300">
+                            <i class="fa-solid fa-bolt mr-1"></i>NVIDIA NIM — <code class="font-code text-white">moonshotai/kimi-k3.1-pro</code> सेटिंग्स:
+                        </label>
+                        <button id="btn-copy-cf-nvidia-proxy" type="button"
+                            class="px-2.5 py-1 rounded-lg bg-lime-500/20 hover:bg-lime-500/35 border border-lime-400/50 text-lime-200 text-[11px] font-black transition flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Cloudflare CORS Proxy कोड कॉपी करें
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+                        <div class="md:col-span-6">
+                            <label for="input-nvidia-endpoint" class="block text-[11px] font-bold text-slate-300 mb-1">
+                                Endpoint / Proxy URL (CORS आए तो Cloudflare Worker URL डालें):
+                            </label>
+                            <input id="input-nvidia-endpoint" type="text" value="https://integrate.api.nvidia.com/v1/chat/completions"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-lime-400 rounded-xl px-3 py-2 font-code text-xs text-lime-200 outline-none">
+                        </div>
+
+                        <div class="md:col-span-3">
+                            <label for="select-nvidia-reasoning" class="block text-[11px] font-bold text-slate-300 mb-1">
+                                Reasoning Effort:
+                            </label>
+                            <select id="select-nvidia-reasoning"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-lime-400 rounded-xl px-2.5 py-2 font-code text-xs text-white outline-none">
+                                <option value="low" selected>low (Fast • Default)</option>
+                                <option value="medium">medium (Balanced)</option>
+                                <option value="high">high (Deep Logic)</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-3">
+                            <label class="flex items-center gap-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 cursor-pointer text-xs font-bold text-lime-200">
+                                <input id="chk-nvidia-stream" type="checkbox" checked class="w-4 h-4 accent-lime-400">
+                                <span>Live Stream (SSE)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAIN WORKSPACE: LEFT (PROMPT) + RIGHT (CODE & VALIDATOR) ==================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- LEFT COLUMN: PROMPT & WEBSITE ARCHITECTURE OPTIONS -->
+            <section class="lg:col-span-5 bg-slate-900/95 border border-emerald-500/35 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <h2 class="text-sm sm:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-nib"></i> 2. अपना Feature / Update लिखें
+                    </h2>
+                    <span class="text-[10.5px] font-mono text-slate-400">Hindi / Hinglish / English</span>
+                </div>
+
+                <!-- Target Uploader Slot Mode -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-300">कोड कहाँ उपयोग होगा?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" data-target-mode="shield"
+                            class="target-mode-btn px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-extrabold text-slate-300 transition mode-pill-active">
+                            ⚡ Shield Direct Paste
+                        </button>
+                        <button type="button" data-target-mode="patch"
+                            class="target-mode-btn px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-extrabold text-slate-300 transition">
+                            🧩 Step 3 Patch (.html)
+                        </button>
+                        <button type="button" data-target-mode="page"
+                            class="target-mode-btn px-2.5 py-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-extrabold text-slate-300 transition">
+                            🔗 अलग Page (?page=)
+                        </button>
+                    </div>
+                    <p id="target-mode-desc" class="text-[11px] text-sky-300/90 leading-snug">
+                        सीधे Cloud Uploader के <strong>Permanent Main Lock Shield</strong> बॉक्स में पेस्ट करने के लिए शुद्ध <code class="font-code">&lt;style&gt; + &lt;script&gt;</code> तैयार होगा।
+                    </p>
+                </div>
+
+                <!-- Device Scope + User Role -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="select-device-scope" class="block text-xs font-bold text-slate-300 mb-1">डिवाइस मोड</label>
+                        <select id="select-device-scope"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-emerald-400">
+                            <option value="both" selected>🌐 Desktop + Mobile दोनों</option>
+                            <option value="mobile">📱 केवल Mobile Mode</option>
+                            <option value="desktop">🖥️ केवल Desktop Mode</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="select-role-scope" class="block text-xs font-bold text-slate-300 mb-1">किसे दिखाई दे? (RBAC)</label>
+                        <select id="select-role-scope"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-emerald-400">
+                            <option value="all" selected>👥 सभी यूज़र (Student + Admin + Master)</option>
+                            <option value="admin_master">🛡️ केवल Admin व Master</option>
+                            <option value="master">👑 केवल Master Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Feature Name + New vs Update Existing -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="input-feature-name" class="block text-xs font-bold text-slate-300 mb-1">Feature नाम (वैकल्पिक)</label>
+                        <input id="input-feature-name" type="text" placeholder="जैसे: RRB Math Formula Box"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none">
+                    </div>
+                    <div>
+                        <label for="select-action-kind" class="block text-xs font-bold text-slate-300 mb-1">कार्य प्रकार</label>
+                        <select id="select-action-kind"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-emerald-400">
+                            <option value="create" selected>➕ बिल्कुल नया Feature बनाएँ</option>
+                            <option value="update">🔄 पुराने Feature कोड को Update करें</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Existing Code Box (Shown when 'update' is selected) -->
+                <div id="existing-code-wrap" class="hidden space-y-2 bg-slate-950/90 border border-amber-500/35 rounded-2xl p-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="textarea-existing-code" class="text-xs font-extrabold text-amber-300">
+                            पुराना कोड यहाँ पेस्ट करें (या Uploader Chip चुनें):
+                        </label>
+                        <select id="select-local-chip" class="hidden bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold text-emerald-300 outline-none"></select>
+                    </div>
+                    <textarea id="textarea-existing-code" rows="4"
+                        placeholder="// जिस पुराने Feature को अपडेट करना है उसका कोड यहाँ पेस्ट करें — AI उसी Guard Key को बचाकर बदलाव करेगा!"
+                        class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl p-2.5 font-code text-[11px] text-amber-200 outline-none custom-scroll"></textarea>
+                </div>
+
+                <!-- Quick 1-Click Starter Prompts -->
+                <div class="space-y-1.5">
+                    <div class="text-[11px] font-extrabold text-slate-400">⚡ झटपट टेम्पलेट्स (क्लिक करें):</div>
+                    <div id="quick-prompts-wrap" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Optional UI Screenshot / Image Input (Multimodal Kimi K3.1 Pro & Gemini) -->
+                <div class="bg-slate-950/85 border border-slate-700/80 rounded-2xl p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="input-ref-image" class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-regular fa-image"></i> UI Screenshot / Reference Image (वैकल्पिक — Kimi K3.1 Pro Vision)
+                        </label>
+                        <div class="flex items-center gap-1.5">
+                            <label for="input-ref-image"
+                                class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-sky-200 text-[11px] font-bold cursor-pointer transition">
+                                📂 इमेज चुनें
+                            </label>
+                            <button id="btn-clear-ref-image" type="button"
+                                class="hidden px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white text-[11px] font-bold transition">
+                                ✕ हटाएँ
+                            </button>
+                        </div>
+                    </div>
+                    <input id="input-ref-image" type="file" accept="image/*" class="hidden">
+                    <div id="ref-image-preview-wrap" class="hidden flex items-center gap-3 pt-1">
+                        <img id="ref-image-thumb" alt="UI Reference" class="w-16 h-12 object-cover rounded-lg border border-sky-400/50 bg-slate-900">
+                        <div class="text-[11px] text-emerald-300 font-bold truncate flex-1" id="ref-image-name"></div>
+                    </div>
+                </div>
+
+                <!-- Main Text-to-Code Prompt -->
+                <div class="space-y-1.5">
+                    <label for="textarea-prompt" class="block text-xs font-extrabold text-emerald-300">
+                        विस्तार से लिखें कि वेबसाइट में क्या बनवाना या बदलवाना है:
+                    </label>
+                    <textarea id="textarea-prompt" rows="5"
+                        placeholder="उदाहरण: मेरी वेबसाइट में एक फ्लोटिंग 'RRB Maths Formula & Scientific Calculator' बटन जोड़ो जो क्लिक करने पर मॉडर्न पॉपअप खोले, जिसमें महत्वपूर्ण गणित सूत्र हिंदी+English में हों और बेसिक कैलकुलेटर भी काम करे। यह मोबाइल और डेस्कटॉप दोनों में स्मूथ चले और लाइव टेस्ट के समय छिप जाए।"
+                        class="w-full bg-slate-950 border-2 border-slate-700 focus:border-emerald-400 rounded-2xl p-3.5 text-xs sm:text-sm text-white outline-none leading-relaxed custom-scroll"></textarea>
+                </div>
+
+                <!-- Auto-Repair Toggle -->
+                <label class="flex items-start gap-2 bg-emerald-950/40 border border-emerald-500/35 rounded-xl p-2.5 cursor-pointer text-xs text-emerald-100">
+                    <input id="chk-auto-v8-heal" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-emerald-400 shrink-0">
+                    <span><strong>Auto 0-Error Self-Heal:</strong> यदि AI के कोड में कोई भी Syntax या Cloud Uploader नियम की त्रुटि मिले, तो यह टूल खुद AI से उसे ठीक करवाकर 0-Error कोड देगा।</span>
+                </label>
+
+                <!-- Generate Buttons -->
+                <div class="space-y-2.5 pt-1">
+                    <button id="btn-generate-code" type="button"
+                        class="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 active:scale-[0.99] disabled:opacity-50 text-slate-950 font-black py-3.5 px-4 rounded-2xl text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                        <span id="btn-generate-label">Text से Error-Free Code Generate करें</span>
+                    </button>
+
+                    <button id="btn-copy-claude-prompt" type="button"
+                        class="w-full bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-400/45 text-fuchsia-200 font-extrabold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2"
+                        title="यदि आप Claude.ai Free Web या Claude Code CLI उपयोग कर रहे हैं, तो यह Master System Prompt कॉपी कर वहाँ पेस्ट करें">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Claude Code / Claude.ai (Free) के लिए Master Prompt कॉपी करें</span>
+                    </button>
+                </div>
+
+                <!-- Generation Progress / Status -->
+                <div id="gen-status-box" class="hidden p-3 rounded-xl border text-xs font-bold leading-relaxed flex items-start gap-2">
+                    <i id="gen-status-icon" class="fa-solid fa-circle-info mt-0.5 shrink-0"></i>
+                    <span id="gen-status-text" class="break-words"></span>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: OUTPUT CODE, 6-POINT VALIDATOR & DIRECT CLOUD UPLOADER BRIDGE -->
+            <section class="lg:col-span-7 bg-slate-900/95 border border-sky-500/40 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-sky-300 flex items-center gap-2">
+                            <i class="fa-solid fa-code"></i> 3. Cloud Uploader Ready Code &amp; 0-Error Validator
+                        </h2>
+                        <p class="text-[11px] text-slate-400 mt-0.5">
+                            आप यहाँ AI से बना कोड देख/एडिट कर सकते हैं या Claude.ai से मिला कोड पेस्ट करके <strong>Validate</strong> कर सकते हैं।
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="code-meta-badge" class="font-code text-[11px] bg-slate-950 text-amber-300 border border-slate-700 px-2.5 py-1 rounded-full">
+                            0 Lines • 0 KB
+                        </span>
+                        <span id="code-verdict-badge" class="font-code text-[11px] font-black bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-full">
+                            तैयार
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 6-Point Cloud Uploader Compatibility Matrix -->
+                <div id="validator-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                    <div id="chk-v8" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold">⏳ 1. V8 JS Syntax</div>
+                    <div id="chk-guard" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold">⏳ 2. Shield Auto-Detect</div>
+                    <div id="chk-react" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold">⏳ 3. React &amp; Login Safe</div>
+                    <div id="chk-forbid" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold">⏳ 4. No Alert / Import</div>
+                    <div id="chk-tags" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold">⏳ 5. Tag &amp; Script Safe</div>
+                    <div id="chk-ready" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold">⏳ 6. Uploader Ready</div>
+                </div>
+
+                <!-- Detailed Validator Messages -->
+                <div id="validator-details" class="hidden p-3 rounded-xl border text-xs font-bold leading-relaxed space-y-1"></div>
+
+                <!-- Auto-Detected Cloud Uploader Shield Preview Bar -->
+                <div id="uploader-detect-bar" class="hidden bg-emerald-950/45 border border-emerald-500/40 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span class="text-emerald-200 font-bold">
+                        <i class="fa-solid fa-radar text-emerald-400 mr-1"></i>
+                        Cloud Uploader Auto-Detect Preview: <strong id="detected-guard-label" class="font-code text-white"></strong>
+                    </span>
+                    <span id="detected-parts-label" class="font-code text-sky-300"></span>
+                </div>
+
+                <!-- Generated / Editable Code Editor -->
+                <div class="relative">
+                    <textarea id="code-output-editor" rows="17" spellcheck="false"
+                        placeholder="// यहाँ आपका Cloud Uploader Ready कोड दिखाई देगा...&#10;// आप Claude Code / Claude.ai से मिला कोड भी यहाँ पेस्ट करके '🔍 Validate' या '🤖 AI Auto-Fix' कर सकते हैं!"
+                        class="w-full bg-slate-950 border-2 border-slate-700 focus:border-sky-400 rounded-2xl p-3.5 font-code text-xs text-emerald-200 leading-relaxed outline-none custom-scroll"></textarea>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    <button id="btn-copy-for-uploader" type="button" disabled
+                        class="lg:col-span-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black py-3 px-4 rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paste text-base"></i>
+                        <span>Cloud Uploader में Paste करने के लिए Copy करें</span>
+                    </button>
+
+                    <button id="btn-sandbox-preview" type="button" disabled
+                        class="bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black py-3 px-4 rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Live Preview</span>
+                    </button>
+                </div>
+
+                <!-- Secondary Utility Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button id="btn-validate-now" type="button"
+                        class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-200 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-stethoscope"></i> Validate
+                    </button>
+                    <button id="btn-ai-repair-now" type="button" disabled
+                        class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 disabled:opacity-40 border border-amber-400/50 text-amber-200 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-wrench"></i> AI Auto-Fix
+                    </button>
+                    <button id="btn-download-file" type="button" disabled
+                        class="px-3 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 disabled:opacity-40 border border-indigo-400/45 text-indigo-200 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-arrow-down"></i> Download .html
+                    </button>
+                    <button id="btn-clear-output" type="button"
+                        class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-200 hover:text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-eraser"></i> Clear
+                    </button>
+                </div>
+
+                <!-- Direct Paste Step-by-Step Mini Strip -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 text-[11px] text-slate-300 leading-relaxed">
+                    <strong class="text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Cloud Uploader में Paste करने का सही तरीका (0 Errors):</strong>
+                    ऊपर हरा <strong>Copy</strong> बटन दबाएँ → अपना <strong>Cloud Uploader</strong> खोलें → <strong>Permanent Main Lock Shield</strong> के कोड बॉक्स (<code class="font-code text-sky-300">नया अपडेट कोड सीधे यहाँ पेस्ट करें</code>) में पेस्ट करें → <strong>"Auto-Detect करें व Permanent Shield में Sync करें"</strong> दबा दें!
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 1: LIVE SANDBOX PREVIEW ==================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-md p-2 sm:p-4 flex flex-col gap-2.5">
+        <div class="bg-slate-900 border border-sky-500/45 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs sm:text-sm font-black text-emerald-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-display"></i> Unlimited Gyan Sandbox Preview
+                </span>
+                <span id="pv-err-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                    ✅ 0 Runtime Errors
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-pv-desktop" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold transition">
+                    <i class="fa-solid fa-desktop"></i> Desktop
+                </button>
+                <button id="btn-pv-mobile" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Mobile
+                </button>
+                <button id="btn-pv-reload" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold transition">
+                    <i class="fa-solid fa-rotate-right"></i> Reload
+                </button>
+                <button id="btn-pv-close" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-black transition">
+                    ✕ बंद करें
+                </button>
+            </div>
+        </div>
+
+        <div id="pv-err-log" class="hidden bg-red-950/90 border border-red-500/60 text-red-200 rounded-xl px-4 py-2 text-xs font-code break-words"></div>
+
+        <div class="flex-1 flex items-center justify-center overflow-hidden bg-slate-900/75 rounded-2xl border border-slate-800 p-2">
+            <iframe id="pv-iframe" title="Live Sandbox Preview" class="w-full h-full bg-white rounded-xl border border-slate-700 transition-all duration-200"></iframe>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: FREE API KEY & CLAUDE CODE GUIDE ==================== -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-950/88 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center overflow-y-auto">
+        <div class="w-full max-w-2xl bg-slate-900 border border-amber-400/45 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info"></i> Claude API बनाम 100% Free API Keys — सही जानकारी
+                </h3>
+                <button id="btn-close-guide" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <div class="p-3.5 rounded-2xl bg-fuchsia-950/40 border border-fuchsia-500/40">
+                    <strong class="text-fuchsia-300">1. क्या Claude Code / Anthropic API फ्री होती है?</strong>
+                    <p class="mt-1 text-xs text-slate-300">
+                        आधिकारिक <strong>Anthropic Claude API</strong> (<code class="font-code">sk-ant-...</code>) में स्थायी Free Tier नहीं होता (इसके लिए Console में क्रेडिट चाहिए)। लेकिन यदि आप <strong>Claude.ai Free Chat</strong> या <strong>Claude Code</strong> का उपयोग करना चाहते हैं, तो इस टूल का <strong>"Claude Code / Claude.ai के लिए Master Prompt कॉपी करें"</strong> बटन दबाएँ → Claude में पेस्ट करें → मिले कोड को वापस यहाँ पेस्ट करके <strong>Validate</strong> कर लें!
+                    </p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-emerald-950/45 border border-emerald-500/40 space-y-2">
+                    <strong class="text-emerald-300">2. 100% Free API Key कैसे लें (ऑटोमैटिक Text-to-Code के लिए):</strong>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs">
+                        <li><strong>Google Gemini (सबसे बेस्ट व 100% Free):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">aistudio.google.com/apikey</a> पर जाएँ → <em>Create API Key</em> दबाएँ → Key (<code class="font-code">AIza...</code>) यहाँ पेस्ट करें। (कोई कार्ड नहीं चाहिए!)</li>
+                        <li><strong>OpenRouter Free Coding Models:</strong> <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">openrouter.ai/keys</a> पर फ्री अकाउंट बनाकर Key (<code class="font-code">sk-or-v1-...</code>) लें और <code class="font-code">:free</code> वाले Qwen3 Coder / DeepSeek / Llama मॉडल मुफ्त चलाएँ।</li>
+                        <li><strong>Groq Free API:</strong> <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">console.groq.com/keys</a> से सुपर-फास्ट फ्री Key (<code class="font-code">gsk_...</code>) लें।</li>
+                        <li><strong>UG Free Proxy (0 Setup):</strong> यदि आपके पास अभी कोई Key नहीं है, तो सीधे <strong>UG Free Proxy</strong> चुनें — यह आपकी वेबसाइट के Cloudflare Worker से बिना API Key के कोड बना देगा!</li>
+                    </ul>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-sky-950/45 border border-sky-500/40 text-xs">
+                    <strong class="text-sky-300">3. बिना एरर के Cloud Uploader में कैसे पेस्ट करें?</strong>
+                    <p class="mt-1">
+                        जब यहाँ <strong>6/6 Green Checks (0 Errors)</strong> दिख जाएँ, तो <strong>"Cloud Uploader में Paste करने के लिए Copy करें"</strong> दबाएँ और सीधे अपने Cloud Uploader के <strong>Permanent Main Lock Shield</strong> वाले कोड बॉक्स में पेस्ट करके <strong>Auto-Detect &amp; Sync</strong> दबा दें।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: GENERATED HISTORY ==================== -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden bg-slate-950/88 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="w-full max-w-2xl bg-slate-900 border border-sky-400/45 rounded-3xl p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-base font-black text-sky-300 flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left"></i> जनरेट किए गए कोड का इतिहास (History)
+                </h3>
+                <div class="flex items-center gap-2">
+                    <button id="btn-clear-history" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white text-xs font-bold transition">सब मिटाएँ</button>
+                    <button id="btn-close-history" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">✕</button>
+                </div>
+            </div>
+            <div id="history-list" class="space-y-2.5 overflow-y-auto custom-scroll flex-1 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-full shadow-2xl border border-emerald-400/60 flex items-center gap-2 text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg">सफल!</span>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN STUDIO ENGINE ==================== -->
+    <script>
+    (function initUgAiTextToCodeStudio() {
+        "use strict";
+
+        // Safe HTML closing tags for dynamic generation (prevents HTML parser breakage)
+        var OPEN_SC = "<" + "script";
+        var END_SC = "<" + "/script>";
+        var OPEN_ST = "<" + "style";
+        var END_ST = "<" + "/style>";
+
+        var CF_GEMINI_PROXY = "https://unlimitedgyan.unlimitedgyantest.workers.dev/stream";
+        var DEFAULT_NVIDIA_KEY = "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";
+        var STORAGE_KEY_SETTINGS = "ug_t2c_studio_settings_v2";
+        var STORAGE_KEY_SETTINGS_LEGACY = "ug_t2c_studio_settings_v1";
+        var STORAGE_KEY_HISTORY = "ug_t2c_studio_history_v1";
+        var UPLOADER_CHIPS_KEY = "ug_custom_shield_features_v1";
+        var SHARED_GEMINI_KEYS = ["ug_ai_mob_gemini_key_v1", "ug_tgs_gemini_key_v1", "ug_gt_engine_key_v1", "ug_ai_pdf_gemini_key_v1"];
+
+        // Provider Registry
+        var PROVIDERS = {
+            gemini: {
+                id: "gemini",
+                name: "Google Gemini (100% Free)",
+                prefix: "AIza...",
+                keyUrl: "https://aistudio.google.com/apikey",
+                keyBtnLabel: "Free Gemini Key लें",
+                needsKey: true,
+                hint: "Google AI Studio से 100% मुफ्त Gemini API Key मिलती है। यदि आपने Cloud Uploader में पहले से Gemini Key सेव की है, तो यह स्वतः लोड हो जाएगी।",
+                models: [
+                    { id: "gemini-2.5-flash", label: "gemini-2.5-flash (Best Balanced & Free)" },
+                    { id: "gemini-2.5-pro", label: "gemini-2.5-pro (Highest Code Quality)" },
+                    { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite (Ultra Fast Free)" },
+                    { id: "gemini-2.0-flash", label: "gemini-2.0-flash (Stable Fallback)" },
+                    { id: "__custom__", label: "✏️ Custom Model ID डालें…" }
+                ]
+            },
+            openrouter: {
+                id: "openrouter",
+                name: "OpenRouter (Free Models + Claude)",
+                prefix: "sk-or-v1-...",
+                keyUrl: "https://openrouter.ai/keys",
+                keyBtnLabel: "Free OpenRouter Key लें",
+                needsKey: true,
+                hint: "OpenRouter में फ्री अकाउंट से ':free' वाले टॉप कोडिंग मॉडल (Qwen3 Coder, DeepSeek, Llama) मुफ्त चलते हैं — और क्रेडिट होने पर Claude Sonnet भी!",
+                models: [
+                    { id: "qwen/qwen3-coder:free", label: "Qwen3 Coder (Free Coding Best)" },
+                    { id: "deepseek/deepseek-r1-0528:free", label: "DeepSeek R1 (Free Reasoning)" },
+                    { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B Instruct (Free)" },
+                    { id: "google/gemma-3-27b-it:free", label: "Gemma 3 27B (Free)" },
+                    { id: "anthropic/claude-sonnet-4", label: "Anthropic Claude Sonnet 4 (Paid Credits)" },
+                    { id: "__custom__", label: "✏️ Custom OpenRouter Model ID…" }
+                ]
+            },
+            nvidia: {
+                id: "nvidia",
+                name: "NVIDIA NIM (Free Endpoint)",
+                prefix: "nvapi-...",
+                keyUrl: "https://build.nvidia.com/models",
+                keyBtnLabel: "Free NVIDIA Key लें",
+                needsKey: true,
+                hint: "build.nvidia.com से Free API Key (nvapi-...) लें। कोडिंग के लिए Kimi K3.1 Pro (#1), MiniMax M3.1 Flash (#2) और Nemotron 3 Ultra (#3) सबसे बेहतरीन हैं। (यदि Chrome सीधे CORS ब्लॉक करे, तो ऊपर अपना Proxy URL या OpenRouter/Gemini उपयोग करें।)",
+                models: [
+                    { id: "moonshotai/kimi-k3.1-pro", label: "🥇 moonshotai/kimi-k3.1-pro (Best Agentic Coding • 1M)" },
+                    { id: "minimaxai/minimax-m3.1-flash", label: "⚡ minimaxai/minimax-m3.1-flash (Fast Coding & UI)" },
+                    { id: "nvidia/nemotron-3-ultra-550b-a55b", label: "🧠 nvidia/nemotron-3-ultra-550b-a55b (Heavy Logic • 1M)" },
+                    { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", label: "🎯 nvidia/nemotron-3.5-super-vl-120b-a12b (Balanced)" },
+                    { id: "z-ai/glm-5-3-flash", label: "✨ z-ai/glm-5-3-flash (Fast Reasoning)" },
+                    { id: "__custom__", label: "✏️ Custom NVIDIA Model ID (API टैब से कॉपी करें)…" }
+                ]
+            },
+            groq: {
+                id: "groq",
+                name: "Groq Cloud (Free Super-Fast)",
+                prefix: "gsk_...",
+                keyUrl: "https://console.groq.com/keys",
+                keyBtnLabel: "Free Groq Key लें",
+                needsKey: true,
+                hint: "Groq Cloud 100% फ्री API Key देता है जो 2-3 सेकंड में कोड जनरेट कर देता है।",
+                models: [
+                    { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B Versatile (Free Fast)" },
+                    { id: "qwen-qwq-32b", label: "Qwen QwQ 32B (Free Reasoning)" },
+                    { id: "deepseek-r1-distill-llama-70b", label: "DeepSeek R1 Distill 70B (Free)" },
+                    { id: "__custom__", label: "✏️ Custom Groq Model ID…" }
+                ]
+            },
+            claude: {
+                id: "claude",
+                name: "Anthropic Claude API",
+                prefix: "sk-ant-...",
+                keyUrl: "https://console.anthropic.com/settings/keys",
+                keyBtnLabel: "Anthropic Console",
+                needsKey: true,
+                hint: "Anthropic Claude API के लिए Console क्रेडिट ज़रूरी होता है। बिना पेड Key के Claude उपयोग करने के लिए नीचे 'Claude Code / Claude.ai Master Prompt कॉपी करें' बटन दबाएँ!",
+                models: [
+                    { id: "claude-sonnet-4-20250514", label: "Claude Sonnet 4 (Best for Code)" },
+                    { id: "claude-3-7-sonnet-20250219", label: "Claude 3.7 Sonnet" },
+                    { id: "claude-3-5-haiku-20241022", label: "Claude 3.5 Haiku (Fast)" },
+                    { id: "__custom__", label: "✏️ Custom Claude Model ID…" }
+                ]
+            },
+            ug_proxy: {
+                id: "ug_proxy",
+                name: "Unlimited Gyan Free Proxy (No Key)",
+                prefix: "Key की ज़रूरत नहीं",
+                keyUrl: "https://aistudio.google.com/apikey",
+                keyBtnLabel: "Backup Free Key लें",
+                needsKey: false,
+                hint: "बिना किसी API Key के आपकी वेबसाइट का Cloudflare Gemini Proxy सीधे कोड जनरेट करेगा! (सीमा आने पर ऊपर Google Gemini की अपनी Free Key लगा सकते हैं।)",
+                models: [
+                    { id: "gemini-2.5-flash", label: "gemini-2.5-flash (via UG Proxy)" },
+                    { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite (Fast Proxy)" },
+                    { id: "gemini-2.5-pro", label: "gemini-2.5-pro (Pro via Proxy)" }
+                ]
+            }
+        };
+
+        var QUICK_PROMPTS = [
+            {
+                label: "🧮 RRB Math Formula + Calculator",
+                name: "RRB Math Formula Calculator",
+                text: "एक फ्लोटिंग गोल बटन (नीचे दाईं तरफ) जोड़ो जिस पर क्लिक करने से 'RRB Maths Formula & Scientific Calculator' पॉपअप खुले। इसमें 2 टैब हों: (1) कैलकुलेटर (प्रतिशत, वर्ग, वर्गमूल, बेसिक गणना), (2) महत्वपूर्ण रेलवे गणित सूत्र (हिन्दी + English में: प्रतिशत, लाभ-हानि, समय-दूरी, चक्रवृद्धि ब्याज, त्रिकोणमिति)। लाइव टेस्ट (Active Test) के समय यह बटन अपने-आप छिप जाए। मोबाइल और डेस्कटॉप दोनों पर एकदम फिट दिखे।"
+            },
+            {
+                label: "📢 Live Exam Notice Ticker",
+                name: "Exam Notice Ticker Bar",
+                text: "वेबसाइट के सबसे ऊपर एक स्लीक, क्लोज़ेबल 'RRB 2026-27 Exam Alert & Daily Tip' नोटिफिकेशन बार जोड़ो जिसमें 4-5 महत्वपूर्ण परीक्षा टिप्स स्मूथ तरीके से बदलें। यूज़र इसे ✕ बटन से बंद कर सके और बंद करने की स्थिति sessionStorage में याद रहे। Login पेज और Live Test के समय यह न दिखे।"
+            },
+            {
+                label: "📝 Student Quick Notes Drawer",
+                name: "Student Revision Notes Drawer",
+                text: "स्टूडेंट्स के लिए एक 'My Quick Notes' साइड ड्रॉअर जोड़ो जिसमें वे अपनी शॉर्ट ट्रिक्स, महत्वपूर्ण प्रश्न और रिवीजन नोट्स लिखकर localStorage में सेव कर सकें, सर्च कर सकें, कॉपी और डिलीट कर सकें। केवल लॉगिन होने के बाद दिखे और टेस्ट के समय डिस्टर्ब न करे।"
+            },
+            {
+                label: "⏱️ Study Pomodoro Timer",
+                name: "Study Pomodoro Focus Timer",
+                text: "छात्रों के लिए एक सुंदर और छोटा 'Focus Study Timer (25/5 min Pomodoro)' विजेट बनाओ जिसे खोलकर वे Start, Pause, Reset और कस्टम मिनट सेट कर सकें। पूरा समय होने पर साफ़ इन-ऐप टोस्ट नोटिफिकेशन दिखे (alert का उपयोग न हो)।"
+            },
+            {
+                label: "🌗 Smart Reading Font & Eye-Care",
+                name: "Eye Care Reading Mode",
+                text: "वेबसाइट के लिए एक 'Eye-Care Warm Filter & Font Booster' कॉम्पैक्ट टॉगल पैनल जोड़ो जिससे छात्र रात में पढ़ाई करते समय हल्का Warm Reading Tint (0% से 35% तक) ऑन/ऑफ कर सकें और अपनी पसंद localStorage में सेव रख सकें।"
+            }
+        ];
+
+        // App State
+        var state = {
+            provider: "nvidia",
+            keys: {
+                gemini: "",
+                openrouter: "",
+                nvidia: DEFAULT_NVIDIA_KEY,
+                groq: "",
+                claude: "",
+                ug_proxy: ""
+            },
+            models: {
+                gemini: "gemini-2.5-flash",
+                openrouter: "qwen/qwen3-coder:free",
+                nvidia: "moonshotai/kimi-k3.1-pro",
+                groq: "llama-3.3-70b-versatile",
+                claude: "claude-sonnet-4-20250514",
+                ug_proxy: "gemini-2.5-flash"
+            },
+            customModels: {},
+            nvidiaEndpoint: "https://integrate.api.nvidia.com/v1/chat/completions",
+            nvidiaReasoningEffort: "low",
+            nvidiaStream: true,
+            attachedImageDataUrl: "",
+            attachedImageMime: "",
+            attachedImageName: "",
+            targetMode: "shield",
+            isBusy: false,
+            lastValidation: null,
+            pvMode: "desktop",
+            history: []
+        };
+
+        // DOM Elements
+        var els = {
+            providerCards: Array.prototype.slice.call(document.querySelectorAll(".provider-card")),
+            providerStatusPill: document.getElementById("provider-status-pill"),
+            btnToggleApiPanel: document.getElementById("btn-toggle-api-panel"),
+            apiPanelBody: document.getElementById("api-panel-body"),
+            providerHintText: document.getElementById("provider-hint-text"),
+            providerKeyLink: document.getElementById("provider-key-link"),
+            apiKeyFieldWrap: document.getElementById("api-key-field-wrap"),
+            labelKeyPrefix: document.getElementById("label-key-prefix"),
+            inputApiKey: document.getElementById("input-api-key"),
+            btnToggleKeyEye: document.getElementById("btn-toggle-key-eye"),
+            selectModel: document.getElementById("select-model"),
+            customModelWrap: document.getElementById("custom-model-wrap"),
+            inputCustomModel: document.getElementById("input-custom-model"),
+            nvidiaEndpointWrap: document.getElementById("nvidia-endpoint-wrap"),
+            inputNvidiaEndpoint: document.getElementById("input-nvidia-endpoint"),
+            selectNvidiaReasoning: document.getElementById("select-nvidia-reasoning"),
+            chkNvidiaStream: document.getElementById("chk-nvidia-stream"),
+            btnCopyCfNvidiaProxy: document.getElementById("btn-copy-cf-nvidia-proxy"),
+            btnSaveApi: document.getElementById("btn-save-api"),
+            btnTestApi: document.getElementById("btn-test-api"),
+
+            targetModeBtns: Array.prototype.slice.call(document.querySelectorAll(".target-mode-btn")),
+            targetModeDesc: document.getElementById("target-mode-desc"),
+            selectDeviceScope: document.getElementById("select-device-scope"),
+            selectRoleScope: document.getElementById("select-role-scope"),
+            inputFeatureName: document.getElementById("input-feature-name"),
+            selectActionKind: document.getElementById("select-action-kind"),
+            existingCodeWrap: document.getElementById("existing-code-wrap"),
+            selectLocalChip: document.getElementById("select-local-chip"),
+            textareaExistingCode: document.getElementById("textarea-existing-code"),
+            quickPromptsWrap: document.getElementById("quick-prompts-wrap"),
+            inputRefImage: document.getElementById("input-ref-image"),
+            btnClearRefImage: document.getElementById("btn-clear-ref-image"),
+            refImagePreviewWrap: document.getElementById("ref-image-preview-wrap"),
+            refImageThumb: document.getElementById("ref-image-thumb"),
+            refImageName: document.getElementById("ref-image-name"),
+            textareaPrompt: document.getElementById("textarea-prompt"),
+            chkAutoV8Heal: document.getElementById("chk-auto-v8-heal"),
+            btnGenerateCode: document.getElementById("btn-generate-code"),
+            btnGenerateLabel: document.getElementById("btn-generate-label"),
+            btnCopyClaudePrompt: document.getElementById("btn-copy-claude-prompt"),
+            genStatusBox: document.getElementById("gen-status-box"),
+            genStatusIcon: document.getElementById("gen-status-icon"),
+            genStatusText: document.getElementById("gen-status-text"),
+
+            codeMetaBadge: document.getElementById("code-meta-badge"),
+            codeVerdictBadge: document.getElementById("code-verdict-badge"),
+            chkV8: document.getElementById("chk-v8"),
+            chkGuard: document.getElementById("chk-guard"),
+            chkReact: document.getElementById("chk-react"),
+            chkForbid: document.getElementById("chk-forbid"),
+            chkTags: document.getElementById("chk-tags"),
+            chkReady: document.getElementById("chk-ready"),
+            validatorDetails: document.getElementById("validator-details"),
+            uploaderDetectBar: document.getElementById("uploader-detect-bar"),
+            detectedGuardLabel: document.getElementById("detected-guard-label"),
+            detectedPartsLabel: document.getElementById("detected-parts-label"),
+            codeOutputEditor: document.getElementById("code-output-editor"),
+            btnCopyForUploader: document.getElementById("btn-copy-for-uploader"),
+            btnSandboxPreview: document.getElementById("btn-sandbox-preview"),
+            btnValidateNow: document.getElementById("btn-validate-now"),
+            btnAiRepairNow: document.getElementById("btn-ai-repair-now"),
+            btnDownloadFile: document.getElementById("btn-download-file"),
+            btnClearOutput: document.getElementById("btn-clear-output"),
+
+            previewModal: document.getElementById("preview-modal"),
+            pvErrBadge: document.getElementById("pv-err-badge"),
+            pvErrLog: document.getElementById("pv-err-log"),
+            pvIframe: document.getElementById("pv-iframe"),
+            btnPvDesktop: document.getElementById("btn-pv-desktop"),
+            btnPvMobile: document.getElementById("btn-pv-mobile"),
+            btnPvReload: document.getElementById("btn-pv-reload"),
+            btnPvClose: document.getElementById("btn-pv-close"),
+
+            guideModal: document.getElementById("guide-modal"),
+            btnOpenGuide: document.getElementById("btn-open-guide"),
+            btnCloseGuide: document.getElementById("btn-close-guide"),
+
+            historyModal: document.getElementById("history-modal"),
+            btnOpenHistory: document.getElementById("btn-open-history"),
+            btnCloseHistory: document.getElementById("btn-close-history"),
+            btnClearHistory: document.getElementById("btn-clear-history"),
+            historyList: document.getElementById("history-list"),
+            historyCountBadge: document.getElementById("history-count-badge"),
+
+            toastBox: document.getElementById("toast-box"),
+            toastMsg: document.getElementById("toast-msg")
+        };
+
+        // ============================================================
+        // 1. UTILITIES (Toast, Copy, Bytes, Safe Storage)
+        // ============================================================
+        var toastTimer = null;
+        function showToast(msg) {
+            els.toastMsg.textContent = msg;
+            els.toastBox.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                els.toastBox.classList.add("hidden");
+            }, 3200);
+        }
+
+        function copyTextSafe(text, toastMessage) {
+            var str = String(text || "");
+            if (!str) return;
+            try {
+                var ta = document.createElement("textarea");
+                ta.value = str;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.top = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                showToast(toastMessage || "कॉपी हो गया!");
+            } catch (err) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(str).then(function () {
+                        showToast(toastMessage || "कॉपी हो गया!");
+                    }).catch(function () {
+                        showToast("कॉपी करने में समस्या आई।");
+                    });
+                }
+            }
+        }
+
+        function getUtf8Bytes(str) {
+            var s = String(str || "");
+            return typeof TextEncoder !== "undefined" ? new TextEncoder().encode(s).length : s.length * 2;
+        }
+
+        function formatKB(bytes) {
+            if (bytes < 1024) return bytes + " B";
+            return (bytes / 1024).toFixed(1) + " KB";
+        }
+
+        function slugify(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "_")
+                .replace(/^_+|_+$/g, "")
+                .slice(0, 32) || ("feature_" + Date.now().toString(36));
+        }
+
+        function setGenStatus(msg, kind) {
+            if (!msg) {
+                els.genStatusBox.classList.add("hidden");
+                return;
+            }
+            els.genStatusBox.className = "p-3 rounded-xl border text-xs font-bold leading-relaxed flex items-start gap-2";
+            if (kind === "ok") {
+                els.genStatusBox.classList.add("bg-emerald-950/70", "border-emerald-500/50", "text-emerald-200");
+                els.genStatusIcon.className = "fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0";
+            } else if (kind === "err") {
+                els.genStatusBox.classList.add("bg-rose-950/75", "border-rose-500/55", "text-rose-200");
+                els.genStatusIcon.className = "fa-solid fa-triangle-exclamation text-rose-400 mt-0.5 shrink-0";
+            } else {
+                els.genStatusBox.classList.add("bg-sky-950/75", "border-sky-500/50", "text-sky-200");
+                els.genStatusIcon.className = "fa-solid fa-spinner fa-spin text-sky-400 mt-0.5 shrink-0";
+            }
+            els.genStatusText.textContent = msg;
+            els.genStatusBox.classList.remove("hidden");
+        }
+
+        function saveSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
+                    provider: state.provider,
+                    keys: state.keys,
+                    models: state.models,
+                    customModels: state.customModels,
+                    nvidiaEndpoint: state.nvidiaEndpoint,
+                    nvidiaReasoningEffort: state.nvidiaReasoningEffort,
+                    nvidiaStream: state.nvidiaStream
+                }));
+                if (state.keys.gemini && state.keys.gemini.length >= 16) {
+                    localStorage.setItem("ug_ai_mob_gemini_key_v1", state.keys.gemini);
+                }
+            } catch (e) {}
+        }
+
+        function loadSettings() {
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed.provider && PROVIDERS[parsed.provider]) state.provider = parsed.provider;
+                    if (parsed.keys) Object.assign(state.keys, parsed.keys);
+                    if (parsed.models) Object.assign(state.models, parsed.models);
+                    if (parsed.customModels) Object.assign(state.customModels, parsed.customModels);
+                    if (parsed.nvidiaEndpoint) state.nvidiaEndpoint = String(parsed.nvidiaEndpoint).trim();
+                    if (parsed.nvidiaReasoningEffort) state.nvidiaReasoningEffort = String(parsed.nvidiaReasoningEffort);
+                    if (typeof parsed.nvidiaStream === "boolean") state.nvidiaStream = parsed.nvidiaStream;
+                } else {
+                    // Migrate saved keys from v1 while keeping NVIDIA Kimi K3.1 Pro active by default
+                    var legacyRaw = localStorage.getItem(STORAGE_KEY_SETTINGS_LEGACY);
+                    if (legacyRaw) {
+                        var legacyParsed = JSON.parse(legacyRaw);
+                        if (legacyParsed && legacyParsed.keys) {
+                            ["gemini", "openrouter", "groq", "claude"].forEach(function (k) {
+                                if (legacyParsed.keys[k]) state.keys[k] = legacyParsed.keys[k];
+                            });
+                        }
+                    }
+                }
+                if (!state.keys.nvidia) state.keys.nvidia = DEFAULT_NVIDIA_KEY;
+                if (!state.models.nvidia) state.models.nvidia = "moonshotai/kimi-k3.1-pro";
+                // Auto-import Gemini Key if user already saved one in Cloud Uploader on same origin
+                if (!state.keys.gemini) {
+                    for (var i = 0; i < SHARED_GEMINI_KEYS.length; i++) {
+                        var k = String(localStorage.getItem(SHARED_GEMINI_KEYS[i]) || "").trim();
+                        if (k && k.length >= 16 && k !== "UG_CF_PROXY_ACTIVE") {
+                            state.keys.gemini = k;
+                            break;
+                        }
+                    }
+                }
+                var hRaw = localStorage.getItem(STORAGE_KEY_HISTORY);
+                if (hRaw) {
+                    var hArr = JSON.parse(hRaw);
+                    if (Array.isArray(hArr)) state.history = hArr;
+                }
+            } catch (e) {}
+        }
+
+        function loadExistingUploaderChipsFromLocal() {
+            try {
+                var raw = localStorage.getItem(UPLOADER_CHIPS_KEY);
+                if (!raw) return [];
+                var arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function refreshLocalChipPicker() {
+            var chips = loadExistingUploaderChipsFromLocal();
+            if (!chips.length) {
+                els.selectLocalChip.classList.add("hidden");
+                return;
+            }
+            els.selectLocalChip.classList.remove("hidden");
+            els.selectLocalChip.innerHTML = '<option value="">📦 Cloud Uploader से मौजूदा Chip चुनें…</option>';
+            chips.forEach(function (c, idx) {
+                if (!c) return;
+                var opt = document.createElement("option");
+                opt.value = String(idx);
+                opt.textContent = (c.title || c.featureKey || ("Chip #" + (idx + 1)));
+                els.selectLocalChip.appendChild(opt);
+            });
+        }
+
+        // ============================================================
+        // 2. PROVIDER UI & ACTIVE MODEL RESOLUTION
+        // ============================================================
+        function getActiveModelId() {
+            var p = state.provider;
+            var sel = state.models[p] || (PROVIDERS[p].models[0] && PROVIDERS[p].models[0].id) || "";
+            if (sel === "__custom__") {
+                return String(state.customModels[p] || els.inputCustomModel.value || "").trim();
+            }
+            return sel;
+        }
+
+        function getActiveApiKey() {
+            return String(state.keys[state.provider] || "").trim();
+        }
+
+        function updateProviderStatusPill() {
+            var p = PROVIDERS[state.provider];
+            var key = getActiveApiKey();
+            var model = getActiveModelId();
+            if (!p.needsKey) {
+                els.providerStatusPill.className = "text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/45";
+                els.providerStatusPill.textContent = "☁️ " + p.name + " • " + model;
+            } else if (key.length >= 12) {
+                els.providerStatusPill.className = "text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/45";
+                els.providerStatusPill.textContent = "✅ " + p.name + " Ready • " + model;
+            } else {
+                els.providerStatusPill.className = "text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/45";
+                els.providerStatusPill.textContent = "🔑 " + p.name + " — API Key डालें (या UG Free Proxy चुनें)";
+            }
+        }
+
+        function renderProviderUI() {
+            var p = PROVIDERS[state.provider];
+            els.providerCards.forEach(function (card) {
+                card.classList.toggle("provider-active", card.getAttribute("data-provider") === state.provider);
+            });
+
+            els.providerHintText.textContent = p.hint;
+            els.providerKeyLink.href = p.keyUrl;
+            els.providerKeyLink.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>' + p.keyBtnLabel;
+            els.labelKeyPrefix.textContent = p.prefix;
+
+            if (p.needsKey) {
+                els.apiKeyFieldWrap.classList.remove("opacity-50", "pointer-events-none");
+                els.inputApiKey.disabled = false;
+                els.inputApiKey.value = state.keys[state.provider] || "";
+                els.inputApiKey.placeholder = p.name + " की API Key (" + p.prefix + ") यहाँ पेस्ट करें…";
+            } else {
+                els.apiKeyFieldWrap.classList.add("opacity-50", "pointer-events-none");
+                els.inputApiKey.disabled = true;
+                els.inputApiKey.value = "";
+                els.inputApiKey.placeholder = "UG Free Proxy के लिए API Key की आवश्यकता नहीं है";
+            }
+
+            els.selectModel.innerHTML = "";
+            p.models.forEach(function (m) {
+                var opt = document.createElement("option");
+                opt.value = m.id;
+                opt.textContent = m.label;
+                els.selectModel.appendChild(opt);
+            });
+
+            var savedModel = state.models[state.provider] || p.models[0].id;
+            var existsInList = p.models.some(function (m) { return m.id === savedModel; });
+            els.selectModel.value = existsInList ? savedModel : p.models[0].id;
+
+            var isCustom = els.selectModel.value === "__custom__";
+            els.customModelWrap.classList.toggle("hidden", !isCustom);
+            els.inputCustomModel.value = state.customModels[state.provider] || "";
+
+            if (els.nvidiaEndpointWrap) {
+                els.nvidiaEndpointWrap.classList.toggle("hidden", state.provider !== "nvidia");
+            }
+            if (els.inputNvidiaEndpoint) {
+                els.inputNvidiaEndpoint.value = state.nvidiaEndpoint || "https://integrate.api.nvidia.com/v1/chat/completions";
+            }
+            if (els.selectNvidiaReasoning) {
+                els.selectNvidiaReasoning.value = state.nvidiaReasoningEffort || "low";
+            }
+            if (els.chkNvidiaStream) {
+                els.chkNvidiaStream.checked = state.nvidiaStream !== false;
+            }
+
+            updateProviderStatusPill();
+        }
+
+        // ============================================================
+        // 3. UNLIMITED GYAN ARCHITECTURAL SYSTEM PROMPT BUILDER
+        // ============================================================
+        function buildSystemPrompt() {
+            var mode = state.targetMode;
+            var dev = els.selectDeviceScope.value;
+            var role = els.selectRoleScope.value;
+            var featName = els.inputFeatureName.value.trim();
+            var existingChips = loadExistingUploaderChipsFromLocal();
+            var existingKeysText = existingChips.length
+                ? existingChips.map(function (c) { return c.featureKey || c.title; }).filter(Boolean).slice(0, 15).join(", ")
+                : "turbo_governor, bilingual_solution_engine, admin_pdf_extractor, genrate_test_student, flagship_en_dashboard";
+
+            var devRule = dev === "mobile"
+                ? "DEVICE TARGET: MOBILE ONLY. Activate UI/logic ONLY when mobile mode is active (document.documentElement.getAttribute('data-ug-mode') === 'mobile' || window.innerWidth <= 768). Scope CSS with html[data-ug-mode='mobile'] or @media (max-width: 768px)."
+                : (dev === "desktop"
+                    ? "DEVICE TARGET: DESKTOP ONLY. Activate UI/logic ONLY when desktop mode is active (document.documentElement.getAttribute('data-ug-mode') !== 'mobile' && window.innerWidth > 768). Scope CSS with html[data-ug-mode='desktop'] or @media (min-width: 769px)."
+                    : "DEVICE TARGET: BOTH DESKTOP & MOBILE. Make it 100% responsive, touch-friendly on mobile (max-width: 100vw, no horizontal overflow), and crisp on desktop.");
+
+            var roleRule = role === "master"
+                ? "RBAC VISIBILITY: MASTER ONLY. Show ONLY when logged-in user email matches (window.__UG_MAIN_MASTER_EMAIL__ || 'unlimitegyantest2.0@gmail.com') OR sidebar contains 'Admin ID Provider'."
+                : (role === "admin_master"
+                    ? "RBAC VISIBILITY: ADMIN & MASTER ONLY. Show ONLY when Master OR sidebar contains Admin tools ('Test Generator', 'Manage & Remove', 'RDSO ALP')."
+                    : "RBAC VISIBILITY: ALL LOGGED-IN USERS (Students + Admin + Master). Never show floating widgets on the login screen (when an input[type='password'] is visible inside #root or #ug-zero-flash-curtain is active).");
+
+            var outputFormatRule = mode === "shield"
+                ? [
+                    "TARGET FORMAT: DIRECT PASTE FOR CLOUD UPLOADER PERMANENT MAIN LOCK SHIELD (#shield-unified-code-input).",
+                    "Output ONLY TWO blocks in this exact order: one " + OPEN_ST + ' id="ug-<unique-slug>-style">...' + END_ST + " block followed by one " + OPEN_SC + ">..." + END_SC + " block.",
+                    "DO NOT output <!DOCTYPE html>, <html>, <head>, or <body> tags in Shield Direct Paste mode.",
+                    "The Cloud Uploader extracts CSS from " + OPEN_ST + " and executes JS inside an isolated IIFE after checking syntax with new Function(jsCode)."
+                ].join("\n")
+                : (mode === "patch"
+                    ? [
+                        "TARGET FORMAT: STEP 3 FEATURE PATCH (.html) FOR CLOUD UPLOADER.",
+                        "Output a clean HTML snippet containing " + OPEN_ST + ' id="ug-<unique-slug>-style">...' + END_ST + " and " + OPEN_SC + ">..." + END_SC + " (plus optional container div with unique id='ug-<unique-slug>-root').",
+                        "DO NOT call ReactDOM.createRoot or wipe #root."
+                    ].join("\n")
+                    : [
+                        "TARGET FORMAT: COMPLETE STANDALONE HTML SUB-PAGE (?page=id) FOR CLOUD UPLOADER.",
+                        "Output a complete, self-contained HTML5 document starting with <!DOCTYPE html> with Tailwind CDN, FontAwesome, clean responsive UI, and zero external local dependencies."
+                    ].join("\n"));
+
+            return [
+                "You are an Elite Senior Frontend Architect building production-grade, 0-error modules specifically for the 'Unlimited Gyan Test' web platform and its 'Auto-Sync Cloud Uploader'.",
+                "",
+                "=== WEBSITE ARCHITECTURE FACTS (MUST RESPECT) ===",
+                "- Host app is a React 18 SPA mounted inside <div id='root'> with Tailwind CSS + FontAwesome 6 + Noto Sans Devanagari font.",
+                "- Firebase v10 is already managed by the Permanent Main Lock Shield via window.loadFirebaseCoreModules() and window.__UG_MAIN_FIREBASE_CONFIG__. NEVER call firebase.initializeApp() directly or overwrite firebaseConfig.",
+                "- PDF.js is available globally via window.loadPdfJs() if ever needed.",
+                "- Active test detection: If #ug-gt-portal-root.open exists or visible buttons match /exit test|save & next|submit test/i, hide floating non-test widgets so exams are never disturbed.",
+                "- Existing Shield feature keys (DO NOT collide with these unless explicitly updating them): " + existingKeysText,
+                "",
+                "=== MANDATORY CLOUD UPLOADER 0-ERROR RULES (STRICT) ===",
+                "1. CLASSIC SCRIPT ONLY (in Shield/Patch mode): NEVER use ES6 'import' or 'export' statements inside " + OPEN_SC + " because Cloud Uploader validates JS using new Function(code) which throws SyntaxError on import/export!",
+                "2. SINGLETON GUARD (REQUIRED FOR AUTO-DETECT): Wrap ALL JS inside an IIFE starting with:",
+                "   (function initUgFeatureName() {",
+                '     "use strict";',
+                "     if (window.__UG_<UPPER_SNAKE_NAME>_V1__) return;",
+                "     window.__UG_<UPPER_SNAKE_NAME>_V1__ = true;",
+                "     ...",
+                "   })();",
+                "   Use a clear, descriptive window.__UG_<NAME>_V1__ guard and a matching function name init<CamelCaseName> so Cloud Uploader's identifyCommonShieldFeature() automatically names and updates it in-place!",
+                "3. UNIQUE CSS PREFIX & STYLE ID: Put all styles inside " + OPEN_ST + ' id="ug-<slug>-style">' + END_ST + " and prefix every CSS class/ID with 'ug-<short>-' so it NEVER collides with Tailwind or host app CSS.",
+                "4. REACT-SAFE DOM MOUNTING: NEVER modify #root innerHTML, NEVER replace document.body.innerHTML, and NEVER wrap React nodes. Mount your custom UI into document.body using a dedicated container (e.g. id='ug-<slug>-host') with high z-index (e.g. 2147483000, below curtain 2147483647).",
+                "5. NO FORBIDDEN BROWSER DIALOGS: NEVER use alert(), confirm(), or prompt(). Always use custom in-app modals or clean toast notifications.",
+                "6. NO RAW CLOSING SCRIPT TAGS INSIDE JS STRINGS: Never write literal '" + END_SC + "' inside JS strings (if ever needed, split as '<' + '/script>').",
+                "7. ZERO INFINITE LOOPS / ZERO LAG: If using MutationObserver, debounce callbacks (e.g. 200ms) and ignore mutations inside your own host container.",
+                "8. FULL ERROR HANDLING: Wrap DOM/storage operations in try/catch so runtime errors are 0.",
+                "9. BILINGUAL POLISH: Use clean Hindi + English labels matching Unlimited Gyan's modern dark/light EdTech aesthetic.",
+                "",
+                "=== CURRENT GENERATION REQUIREMENTS ===",
+                outputFormatRule,
+                devRule,
+                roleRule,
+                featName ? ("PREFERRED FEATURE NAME: " + featName) : "Choose a clean descriptive feature name based on the user's request.",
+                "",
+                "=== OUTPUT RULE ===",
+                "Return ONLY the clean, complete, runnable code with NO conversational intro, NO explanation before or after the code, and NO placeholders ('// ...' or '// TODO')."
+            ].join("\n");
+        }
+
+        function buildUserPrompt() {
+            var userReq = els.textareaPrompt.value.trim();
+            var isUpdate = els.selectActionKind.value === "update";
+            var existingCode = els.textareaExistingCode.value.trim();
+
+            if (isUpdate && existingCode) {
+                return [
+                    "TASK: UPDATE THE EXISTING UNLIMITED GYAN FEATURE CODE BELOW.",
+                    "IMPORTANT: Keep the SAME window.__UG_...__ guard key (or bump version cleanly within the same feature family) and style ID so Cloud Uploader updates the existing feature in-place instead of creating a duplicate.",
+                    "",
+                    "REQUESTED CHANGES:",
+                    userReq,
+                    "",
+                    "EXISTING CODE TO UPDATE:",
+                    existingCode
+                ].join("\n");
+            }
+            return "USER REQUEST:\n" + userReq;
+        }
+
+        // ============================================================
+        // 4. MULTI-PROVIDER AI API CALLER (Gemini, OpenRouter, Groq, Claude, UG Proxy)
+        // ============================================================
+        function parseSseOrJsonGemini(rawText) {
+            var textOut = "";
+            if (rawText.indexOf("data:") !== -1) {
+                rawText.split(/\r?\n/).forEach(function (line) {
+                    var tr = line.trim();
+                    if (tr.indexOf("data:") !== 0) return;
+                    var dataStr = tr.slice(5).trim();
+                    if (!dataStr || dataStr === "[DONE]") return;
+                    try {
+                        var j = JSON.parse(dataStr);
+                        var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+                        parts.forEach(function (p) {
+                            if (p && !p.thought && typeof p.text === "string") textOut += p.text;
+                        });
+                    } catch (e) {}
+                });
+            } else {
+                var parsed = JSON.parse(rawText);
+                var parts0 = (parsed.candidates && parsed.candidates[0] && parsed.candidates[0].content && parsed.candidates[0].content.parts) || [];
+                parts0.forEach(function (p) {
+                    if (p && !p.thought && typeof p.text === "string") textOut += p.text;
+                });
+            }
+            return textOut.trim();
+        }
+
+        async function callActiveAiProvider(systemPrompt, userPrompt) {
+            var provider = state.provider;
+            var apiKey = getActiveApiKey();
+            var model = getActiveModelId();
+
+            if (PROVIDERS[provider].needsKey && !apiKey) {
+                throw new Error(PROVIDERS[provider].name + " की API Key खाली है! कृपया ऊपर स्टेप 1 में Free API Key डालें या 'UG Free Proxy' चुनें।");
+            }
+            if (!model) {
+                throw new Error("कृपया एक वैध AI Model चुनें या Custom Model ID लिखें।");
+            }
+
+            if (provider === "gemini") {
+                var geminiModelsToTry = [model, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].filter(function (v, idx, arr) {
+                    return v && arr.indexOf(v) === idx;
+                });
+                var lastErr = "";
+                for (var i = 0; i < geminiModelsToTry.length; i++) {
+                    var gm = geminiModelsToTry[i];
+                    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(gm) + ":generateContent?key=" + encodeURIComponent(apiKey);
+                    var payload = {
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        contents: [{
+                            role: "user",
+                            parts: state.attachedImageDataUrl
+                                ? [
+                                    { text: userPrompt },
+                                    {
+                                        inlineData: {
+                                            mimeType: state.attachedImageMime || "image/png",
+                                            data: state.attachedImageDataUrl.split(",")[1] || ""
+                                        }
+                                    }
+                                ]
+                                : [{ text: userPrompt }]
+                        }],
+                        generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
+                    };
+                    var resp = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (resp.ok) {
+                        var out = parseSseOrJsonGemini(await resp.text());
+                        if (out) return { text: out, usedModel: gm };
+                    } else {
+                        var errTxt = "";
+                        try {
+                            var ej = await resp.json();
+                            errTxt = (ej && ej.error && ej.error.message) || ("HTTP " + resp.status);
+                        } catch (e) {
+                            errTxt = "HTTP " + resp.status;
+                        }
+                        lastErr = gm + ": " + errTxt;
+                        if (resp.status === 400 || resp.status === 401 || resp.status === 403) break;
+                    }
+                }
+                throw new Error("Gemini API त्रुटि — " + (lastErr || "कोई उत्तर नहीं मिला।"));
+            }
+
+            if (provider === "ug_proxy") {
+                var proxyModels = [model, "gemini-2.5-flash", "gemini-2.5-flash-lite"].filter(function (v, idx, arr) {
+                    return v && arr.indexOf(v) === idx;
+                });
+                var lastProxyErr = "";
+                for (var p = 0; p < proxyModels.length; p++) {
+                    var pm = proxyModels[p];
+                    var pPayload = {
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                        generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
+                    };
+                    var pResp = await fetch(CF_GEMINI_PROXY, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ model: pm, payload: pPayload })
+                    });
+                    if (pResp.ok) {
+                        var pOut = parseSseOrJsonGemini(await pResp.text());
+                        if (pOut) return { text: pOut, usedModel: pm + " (UG Proxy)" };
+                    } else {
+                        lastProxyErr = pm + ": HTTP " + pResp.status;
+                    }
+                }
+                throw new Error("UG Free Proxy त्रुटि — " + (lastProxyErr || "सर्वर से जवाब नहीं मिला। कृपया अपनी Free Gemini Key उपयोग करें।"));
+            }
+
+            if (provider === "openrouter") {
+                var orResp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + apiKey,
+                        "HTTP-Referer": window.location.origin || "https://unlimited-gyan.local",
+                        "X-Title": "Unlimited Gyan AI Text-to-Code Studio"
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        temperature: 0.15,
+                        max_tokens: 8192,
+                        messages: [
+                            { role: "system", content: systemPrompt },
+                            { role: "user", content: userPrompt }
+                        ]
+                    })
+                });
+                var orJson = await orResp.json().catch(function () { return {}; });
+                if (!orResp.ok) {
+                    throw new Error("OpenRouter त्रुटि: " + ((orJson.error && orJson.error.message) || ("HTTP " + orResp.status)));
+                }
+                var orText = orJson && orJson.choices && orJson.choices[0] && orJson.choices[0].message && orJson.choices[0].message.content;
+                if (!orText) throw new Error("OpenRouter से खाली उत्तर मिला।");
+                return { text: String(orText).trim(), usedModel: model };
+            }
+
+            if (provider === "nvidia") {
+                var nvUrl = String(state.nvidiaEndpoint || (els.inputNvidiaEndpoint && els.inputNvidiaEndpoint.value) || "https://integrate.api.nvidia.com/v1/chat/completions").trim();
+                var useStream = state.nvidiaStream !== false;
+                var reasoningEffort = state.nvidiaReasoningEffort || "low";
+
+                // Build Kimi K3.1 Pro compatible multimodal/text user content
+                var nvUserContent = state.attachedImageDataUrl
+                    ? [
+                        { type: "text", text: userPrompt },
+                        { type: "image_url", image_url: { url: state.attachedImageDataUrl } }
+                    ]
+                    : userPrompt;
+
+                var nvPayload = {
+                    model: model,
+                    messages: [
+                        { role: "system", content: systemPrompt },
+                        { role: "user", content: nvUserContent }
+                    ],
+                    max_tokens: 16384,
+                    seed: 0,
+                    stream: useStream
+                };
+
+                // Include reasoning_effort for Kimi K3.1 Pro & reasoning models
+                if (/kimi-k3|nemotron|glm/i.test(model)) {
+                    nvPayload.reasoning_effort = reasoningEffort;
+                }
+
+                var nvResp;
+                try {
+                    nvResp = await fetch(nvUrl, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + apiKey,
+                            "Accept": useStream ? "text/event-stream" : "application/json"
+                        },
+                        body: JSON.stringify(nvPayload)
+                    });
+                } catch (nvNetErr) {
+                    throw new Error("NVIDIA NIM ब्राउज़र CORS ब्लॉक: Chrome सीधे 'integrate.api.nvidia.com' को ब्लॉक करता है। समाधान: ऊपर हरा 'Cloudflare CORS Proxy कोड कॉपी करें' बटन दबाकर अपने Cloudflare Worker में 1 बार Deploy करें और उसका URL Endpoint बॉक्स में डालें (या तुरंत टेस्ट के लिए Google Gemini / UG Free Proxy चुनें)।");
+                }
+
+                if (!nvResp.ok) {
+                    var errRaw = await nvResp.text().catch(function () { return ""; });
+                    var nvErrMsg = "HTTP " + nvResp.status;
+                    try {
+                        var ej = JSON.parse(errRaw);
+                        nvErrMsg = (ej.error && (ej.error.message || ej.error)) || ej.detail || ej.title || nvErrMsg;
+                    } catch (e) {
+                        if (errRaw) nvErrMsg += " — " + errRaw.slice(0, 160);
+                    }
+                    throw new Error("NVIDIA NIM त्रुटि (" + model + "): " + nvErrMsg);
+                }
+
+                var contentType = (nvResp.headers && nvResp.headers.get("content-type")) || "";
+                if (useStream && nvResp.body && contentType.indexOf("application/json") === -1) {
+                    var reader = nvResp.body.getReader();
+                    var decoder = new TextDecoder("utf-8");
+                    var sseBuf = "";
+                    var collectedText = "";
+                    var reasoningChars = 0;
+                    var lastUiTick = 0;
+
+                    while (true) {
+                        var chunk = await reader.read();
+                        if (chunk.done) break;
+                        sseBuf += decoder.decode(chunk.value, { stream: true });
+                        var lines = sseBuf.split(/\r?\n/);
+                        sseBuf = lines.pop() || "";
+
+                        for (var li = 0; li < lines.length; li++) {
+                            var ln = lines[li].trim();
+                            if (!ln || ln.indexOf("data:") !== 0) continue;
+                            var dataPart = ln.slice(5).trim();
+                            if (!dataPart || dataPart === "[DONE]") continue;
+                            try {
+                                var parsedChunk = JSON.parse(dataPart);
+                                var delta = parsedChunk && parsedChunk.choices && parsedChunk.choices[0] && parsedChunk.choices[0].delta;
+                                if (delta) {
+                                    if (typeof delta.content === "string") collectedText += delta.content;
+                                    if (typeof delta.reasoning_content === "string") reasoningChars += delta.reasoning_content.length;
+                                }
+                            } catch (e) {}
+                        }
+
+                        var nowTick = Date.now();
+                        if (nowTick - lastUiTick > 220) {
+                            lastUiTick = nowTick;
+                            setGenStatus(
+                                "⚡ " + model + " (Live Stream): कोड जनरेट हो रहा है… (" +
+                                collectedText.length + " chars" +
+                                (reasoningChars > 0 ? (" • Thinking: " + reasoningChars + " chars") : "") + ")",
+                                "info"
+                            );
+                        }
+                    }
+
+                    if (!collectedText.trim()) throw new Error("NVIDIA NIM Stream से खाली उत्तर मिला।");
+                    return { text: collectedText.trim(), usedModel: model + " (NVIDIA Stream)" };
+                }
+
+                var nvJson = await nvResp.json().catch(function () { return {}; });
+                var nvText = nvJson && nvJson.choices && nvJson.choices[0] && nvJson.choices[0].message && nvJson.choices[0].message.content;
+                if (!nvText) throw new Error("NVIDIA NIM से खाली उत्तर मिला।");
+                return { text: String(nvText).trim(), usedModel: model + " (NVIDIA NIM)" };
+            }
+
+            if (provider === "groq") {
+                var gResp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + apiKey
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        temperature: 0.15,
+                        max_tokens: 8192,
+                        messages: [
+                            { role: "system", content: systemPrompt },
+                            { role: "user", content: userPrompt }
+                        ]
+                    })
+                });
+                var gJson = await gResp.json().catch(function () { return {}; });
+                if (!gResp.ok) {
+                    throw new Error("Groq API त्रुटि: " + ((gJson.error && gJson.error.message) || ("HTTP " + gResp.status)));
+                }
+                var gText = gJson && gJson.choices && gJson.choices[0] && gJson.choices[0].message && gJson.choices[0].message.content;
+                if (!gText) throw new Error("Groq से खाली उत्तर मिला।");
+                return { text: String(gText).trim(), usedModel: model };
+            }
+
+            if (provider === "claude") {
+                var cResp = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-api-key": apiKey,
+                        "anthropic-version": "2023-06-01",
+                        "anthropic-dangerous-direct-browser-access": "true"
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        max_tokens: 8192,
+                        temperature: 0.15,
+                        system: systemPrompt,
+                        messages: [{ role: "user", content: userPrompt }]
+                    })
+                });
+                var cJson = await cResp.json().catch(function () { return {}; });
+                if (!cResp.ok) {
+                    throw new Error("Anthropic Claude API त्रुटि: " + ((cJson.error && cJson.error.message) || ("HTTP " + cResp.status)));
+                }
+                var cBlocks = Array.isArray(cJson.content) ? cJson.content : [];
+                var cText = cBlocks.map(function (b) { return (b && b.type === "text") ? b.text : ""; }).join("\n").trim();
+                if (!cText) throw new Error("Claude API से खाली उत्तर मिला।");
+                return { text: cText, usedModel: model };
+            }
+
+            throw new Error("अमान्य AI Provider चुना गया।");
+        }
+
+        // ============================================================
+        // 5. SMART AI OUTPUT EXTRACTOR + 6-POINT CLOUD UPLOADER VALIDATOR
+        // ============================================================
+        function extractCleanCodeFromAiText(rawAiText, targetMode) {
+            var txt = String(rawAiText || "").trim();
+            if (!txt) return "";
+
+            // Remove <think>...</think> blocks produced by reasoning models (DeepSeek R1 / QwQ)
+            txt = txt.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+
+            // Extract markdown fenced blocks if present
+            var fences = [];
+            var fenceRe = /```([a-zA-Z0-9_-]*)\s*\r?\n([\s\S]*?)```/g;
+            var m;
+            while ((m = fenceRe.exec(txt)) !== null) {
+                fences.push({ lang: (m[1] || "").toLowerCase(), body: (m[2] || "").trim() });
+            }
+
+            if (fences.length === 1) {
+                var f0 = fences[0];
+                if (targetMode === "shield" && (f0.lang === "js" || f0.lang === "javascript") && f0.body.indexOf(OPEN_SC) === -1) {
+                    txt = OPEN_SC + ">\n" + f0.body + "\n" + END_SC;
+                } else if (targetMode === "shield" && f0.lang === "css" && f0.body.indexOf(OPEN_ST) === -1) {
+                    txt = OPEN_ST + ' id="ug-custom-style">\n' + f0.body + "\n" + END_ST;
+                } else {
+                    txt = f0.body;
+                }
+            } else if (fences.length > 1 && targetMode !== "page") {
+                var cssBlocks = [];
+                var jsBlocks = [];
+                var htmlBlocks = [];
+                fences.forEach(function (f) {
+                    if (f.lang === "css") cssBlocks.push(f.body);
+                    else if (f.lang === "js" || f.lang === "javascript") jsBlocks.push(f.body);
+                    else htmlBlocks.push(f.body);
+                });
+                if (cssBlocks.length || jsBlocks.length) {
+                    var joined = [];
+                    if (cssBlocks.length) joined.push(OPEN_ST + ' id="ug-custom-style">\n' + cssBlocks.join("\n\n") + "\n" + END_ST);
+                    if (htmlBlocks.length) joined.push(htmlBlocks.join("\n\n"));
+                    if (jsBlocks.length) joined.push(OPEN_SC + ">\n" + jsBlocks.join("\n\n") + "\n" + END_SC);
+                    txt = joined.join("\n\n");
+                } else {
+                    txt = htmlBlocks.join("\n\n");
+                }
+            } else if (fences.length > 1 && targetMode === "page") {
+                // Pick the longest HTML block
+                fences.sort(function (a, b) { return b.body.length - a.body.length; });
+                txt = fences[0].body;
+            }
+
+            // In Shield Direct Paste mode, strip accidental <!DOCTYPE>/<html>/<head>/<body> wrappers
+            if (targetMode === "shield" && /<!doctype\s+html|<html\b/i.test(txt)) {
+                var stMatches = txt.match(new RegExp(OPEN_ST + "\\b[^>]*>[\\s\\S]*?" + END_ST, "gi")) || [];
+                var scMatches = txt.match(new RegExp(OPEN_SC + "\\b(?![^>]*\\bsrc=)[^>]*>[\\s\\S]*?" + END_SC, "gi")) || [];
+                if (stMatches.length || scMatches.length) {
+                    txt = stMatches.concat(scMatches).join("\n\n");
+                }
+            }
+
+            return txt.trim();
+        }
+
+        // Exact mirror of Cloud Uploader's smartParsePastedShieldCode()
+        function parseCodeLikeCloudUploader(rawCode) {
+            var str = String(rawCode || "").trim();
+            var cssParts = [];
+            var jsParts = [];
+            var htmlResidual = str;
+
+            var styleRe = new RegExp(OPEN_ST + "\\b[^>]*>([\\s\\S]*?)" + END_ST, "gi");
+            var scriptRe = new RegExp(OPEN_SC + "\\b([^>]*)>([\\s\\S]*?)" + END_SC, "gi");
+
+            if (new RegExp(OPEN_ST + "\\b|" + OPEN_SC + "\\b", "i").test(str)) {
+                htmlResidual = htmlResidual.replace(styleRe, function (_, inner) {
+                    if (inner && inner.trim()) cssParts.push(inner.trim());
+                    return "";
+                });
+                htmlResidual = htmlResidual.replace(scriptRe, function (_, attrs, inner) {
+                    if (/\bsrc\s*=/i.test(attrs || "")) return "";
+                    if (inner && inner.trim()) jsParts.push(inner.trim());
+                    return "";
+                });
+            } else {
+                var looksPureCss = !/\b(?:function|const|let|var|window\.|document\.|return|=>)\b/.test(str) &&
+                    /[.#@a-zA-Z0-9_-][^{]*\{[^}]*:[^}]*\}/.test(str);
+                if (looksPureCss) cssParts.push(str);
+                else if (str) jsParts.push(str);
+                htmlResidual = "";
+            }
+
+            return {
+                css: cssParts.join("\n\n").trim(),
+                js: jsParts.join("\n\n").trim(),
+                htmlResidual: htmlResidual.trim()
+            };
+        }
+
+        function setBadgeCheck(el, ok, label, warnOnly) {
+            if (!el) return;
+            if (ok === null) {
+                el.className = "px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold";
+                el.textContent = "⏳ " + label;
+            } else if (ok) {
+                el.className = "px-2.5 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/45 text-emerald-200 font-bold";
+                el.textContent = "✅ " + label;
+            } else if (warnOnly) {
+                el.className = "px-2.5 py-2 rounded-xl bg-amber-950/60 border border-amber-500/45 text-amber-200 font-bold";
+                el.textContent = "⚠️ " + label;
+            } else {
+                el.className = "px-2.5 py-2 rounded-xl bg-rose-950/70 border border-rose-500/55 text-rose-200 font-bold";
+                el.textContent = "❌ " + label;
+            }
+        }
+
+        function validateCodeForCloudUploader(rawCode) {
+            var code = String(rawCode || "").trim();
+            var mode = state.targetMode;
+
+            // Update size & line badge
+            var lineCount = code ? code.split("\n").length : 0;
+            var byteSize = getUtf8Bytes(code);
+            els.codeMetaBadge.textContent = lineCount + " Lines • " + formatKB(byteSize);
+
+            if (!code) {
+                setBadgeCheck(els.chkV8, null, "1. V8 JS Syntax");
+                setBadgeCheck(els.chkGuard, null, "2. Shield Auto-Detect");
+                setBadgeCheck(els.chkReact, null, "3. React & Login Safe");
+                setBadgeCheck(els.chkForbid, null, "4. No Alert / Import");
+                setBadgeCheck(els.chkTags, null, "5. Tag & Script Safe");
+                setBadgeCheck(els.chkReady, null, "6. Uploader Ready");
+                els.validatorDetails.classList.add("hidden");
+                els.uploaderDetectBar.classList.add("hidden");
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "खाली";
+                els.btnCopyForUploader.disabled = true;
+                els.btnCopyForUploader.classList.remove("pulse-ready");
+                els.btnSandboxPreview.disabled = true;
+                els.btnDownloadFile.disabled = true;
+                els.btnAiRepairNow.disabled = true;
+                state.lastValidation = null;
+                return null;
+            }
+
+            var parsed = parseCodeLikeCloudUploader(code);
+            var errors = [];
+            var warnings = [];
+
+            // CHECK 1: V8 JS Syntax Check (exact same check Cloud Uploader uses!)
+            var v8Ok = true;
+            var v8ErrMsg = "";
+            if (parsed.js) {
+                try {
+                    new Function(parsed.js);
+                } catch (err) {
+                    v8Ok = false;
+                    v8ErrMsg = err && err.message ? err.message : String(err);
+                    errors.push("V8 Syntax Error: " + v8ErrMsg);
+                }
+            } else if (!parsed.css) {
+                v8Ok = false;
+                errors.push("कोड में कोई वैध CSS या JavaScript नहीं मिला।");
+            }
+
+            // CHECK 2: Shield Auto-Detect Guard (window.__UG_...__ / initFn / ug-... style id)
+            var guardMatch = parsed.js.match(/window\.(__UG_[A-Z0-9_]+__)/);
+            var initFnMatch = parsed.js.match(/function\s+(init[A-Za-z0-9_]{4,55})\s*\(/);
+            var styleIdMatch = code.match(/id\s*=\s*["'](ug-[a-z0-9_-]{3,45})["']/i);
+            var detectedKey = (guardMatch && guardMatch[1]) || (initFnMatch && initFnMatch[1]) || (styleIdMatch && styleIdMatch[1]) || "";
+            var guardOk = mode === "page" ? true : !!detectedKey;
+            if (!guardOk) {
+                warnings.push("Cloud Uploader के बेहतर Auto-Detect के लिए 'window.__UG_FEATURE_V1__' गार्ड जोड़ना अनुशंसित है।");
+            }
+
+            // CHECK 3: React & Main Login / Firebase Safety
+            var reactSafe = true;
+            if (mode !== "page") {
+                if (/ReactDOM\.(?:createRoot|render)\s*\(/.test(parsed.js)) {
+                    reactSafe = false;
+                    errors.push("ReactDOM.createRoot/render पाया गया — Shield/Patch मोड में यह मुख्य वेबसाइट से टकराएगा।");
+                }
+                if (/document\.body\.innerHTML\s*=/.test(parsed.js) || /getElementById\(\s*["']root["']\s*\)\.innerHTML\s*=/.test(parsed.js)) {
+                    reactSafe = false;
+                    errors.push("document.body.innerHTML या #root.innerHTML ओवरराइट पाया गया — इससे मुख्य वेबसाइट मिट जाएगी!");
+                }
+                if (/\bfirebase\.initializeApp\s*\(/.test(parsed.js)) {
+                    reactSafe = false;
+                    errors.push("सीधा firebase.initializeApp() पाया गया — Permanent Main Lock के साथ window.loadFirebaseCoreModules() उपयोग करें।");
+                }
+            }
+
+            // CHECK 4: Forbidden APIs (alert / confirm / prompt / ES import-export in Shield mode)
+            var forbidOk = true;
+            if (/(?:^|[^\w$.])(?:alert|confirm|prompt)\s*\(/.test(parsed.js)) {
+                forbidOk = false;
+                errors.push("alert() / confirm() / prompt() पाया गया — इसके बजाय कस्टम इन-ऐप टोस्ट/मॉडल उपयोग करें।");
+            }
+            if (mode === "shield" && /^\s*(?:import|export)\b/m.test(parsed.js)) {
+                forbidOk = false;
+                errors.push("Shield Direct Paste मोड में ES 'import'/'export' नहीं चलता (new Function SyntaxError देगा)।");
+            }
+
+            // CHECK 5: Balanced Tags & Clean Format
+            var tagsOk = true;
+            var openScCount = (code.match(new RegExp(OPEN_SC + "\\b", "gi")) || []).length;
+            var closeScCount = (code.match(new RegExp(END_SC, "gi")) || []).length;
+            var openStCount = (code.match(new RegExp(OPEN_ST + "\\b", "gi")) || []).length;
+            var closeStCount = (code.match(new RegExp(END_ST, "gi")) || []).length;
+            if (openScCount !== closeScCount || openStCount !== closeStCount) {
+                tagsOk = false;
+                errors.push("HTML टैग असंतुलित हैं (<script>: " + openScCount + "/" + closeScCount + ", <style>: " + openStCount + "/" + closeStCount + ")।");
+            }
+            if (mode === "shield" && /<!doctype\s+html|<html\b/i.test(code)) {
+                tagsOk = false;
+                errors.push("Shield Direct Paste में <!DOCTYPE html>/<html> नहीं होना चाहिए — केवल <style> + <script> रखें।");
+            }
+
+            // CHECK 6: Overall Uploader Readiness
+            var overallOk = errors.length === 0;
+
+            setBadgeCheck(els.chkV8, v8Ok, "1. V8 JS Syntax");
+            setBadgeCheck(els.chkGuard, guardOk, "2. Shield Auto-Detect", !guardOk);
+            setBadgeCheck(els.chkReact, reactSafe, "3. React & Login Safe");
+            setBadgeCheck(els.chkForbid, forbidOk, "4. No Alert / Import");
+            setBadgeCheck(els.chkTags, tagsOk, "5. Tag & Script Safe");
+            setBadgeCheck(els.chkReady, overallOk, overallOk ? "6. Uploader Ready!" : "6. Fix Required");
+
+            // Show detected Shield metadata bar
+            els.uploaderDetectBar.classList.remove("hidden");
+            els.detectedGuardLabel.textContent = detectedKey || "Auto-Named Feature";
+            els.detectedPartsLabel.textContent =
+                "CSS: " + formatKB(getUtf8Bytes(parsed.css)) + " • JS: " + formatKB(getUtf8Bytes(parsed.js));
+
+            if (errors.length > 0) {
+                els.validatorDetails.className = "p-3 rounded-xl border bg-rose-950/70 border-rose-500/55 text-rose-200 text-xs font-bold leading-relaxed space-y-1";
+                els.validatorDetails.innerHTML = errors.map(function (e) { return "<div>❌ " + escapeHtml(e) + "</div>"; }).join("") +
+                    warnings.map(function (w) { return "<div class='text-amber-200'>⚠️ " + escapeHtml(w) + "</div>"; }).join("");
+                els.validatorDetails.classList.remove("hidden");
+
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-rose-500/20 text-rose-200 border border-rose-400/50 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "❌ " + errors.length + " Error(s)";
+                els.btnCopyForUploader.classList.remove("pulse-ready");
+            } else if (warnings.length > 0) {
+                els.validatorDetails.className = "p-3 rounded-xl border bg-amber-950/60 border-amber-500/45 text-amber-200 text-xs font-bold leading-relaxed space-y-1";
+                els.validatorDetails.innerHTML = "<div>✅ V8 Syntax 100% पास (0 Errors)!</div>" +
+                    warnings.map(function (w) { return "<div>⚠️ " + escapeHtml(w) + "</div>"; }).join("");
+                els.validatorDetails.classList.remove("hidden");
+
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "✅ 0 Errors (Ready)";
+                els.btnCopyForUploader.classList.add("pulse-ready");
+            } else {
+                els.validatorDetails.className = "p-3 rounded-xl border bg-emerald-950/60 border-emerald-500/45 text-emerald-200 text-xs font-bold";
+                els.validatorDetails.textContent = "✅ सभी 6/6 Cloud Uploader सुरक्षा जाँच पास! यह कोड सीधे Cloud Uploader में पेस्ट करने के लिए 100% तैयार है।";
+                els.validatorDetails.classList.remove("hidden");
+
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "✅ 0 Errors (6/6 PASS)";
+                els.btnCopyForUploader.classList.add("pulse-ready");
+            }
+
+            els.btnCopyForUploader.disabled = false;
+            els.btnSandboxPreview.disabled = false;
+            els.btnDownloadFile.disabled = false;
+            els.btnAiRepairNow.disabled = false;
+
+            var report = {
+                ok: overallOk,
+                errors: errors,
+                warnings: warnings,
+                parsed: parsed,
+                detectedKey: detectedKey
+            };
+            state.lastValidation = report;
+            return report;
+        }
+
+        function escapeHtml(s) {
+            return String(s || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // ============================================================
+        // 6. GENERATE & AUTO-REPAIR PIPELINE (ZERO-ERROR GUARANTEE)
+        // ============================================================
+        function setBusy(busy, labelText) {
+            state.isBusy = !!busy;
+            els.btnGenerateCode.disabled = !!busy;
+            els.btnAiRepairNow.disabled = !!busy || !els.codeOutputEditor.value.trim();
+            if (els.btnTestApi) els.btnTestApi.disabled = !!busy;
+            if (labelText) els.btnGenerateLabel.textContent = labelText;
+            else els.btnGenerateLabel.textContent = "Text से Error-Free Code Generate करें";
+        }
+
+        async function runAiRepairOnCurrentCode(maxRounds) {
+            var rounds = maxRounds || 2;
+            var currentCode = els.codeOutputEditor.value.trim();
+            if (!currentCode) return false;
+
+            var sysPrompt = buildSystemPrompt();
+            for (var r = 1; r <= rounds; r++) {
+                var chk = validateCodeForCloudUploader(currentCode);
+                if (chk && chk.ok) return true;
+
+                var errList = (chk && chk.errors.length) ? chk.errors.join("\n- ") : "Ensure strict V8 syntax & Cloud Uploader Shield compatibility.";
+                setGenStatus("🔧 AI Auto-Repair राउंड " + r + "/" + rounds + " — पकड़े गए एरर ठीक किए जा रहे हैं…", "info");
+
+                var fixPrompt = [
+                    "The code below failed Unlimited Gyan Cloud Uploader V8 validation.",
+                    "FIX ALL OF THESE ERRORS WITHOUT REMOVING FEATURES:",
+                    "- " + errList,
+                    "",
+                    "Return ONLY the complete corrected code (no markdown explanation).",
+                    "",
+                    "CODE TO FIX:",
+                    currentCode
+                ].join("\n");
+
+                var aiRes = await callActiveAiProvider(sysPrompt, fixPrompt);
+                currentCode = extractCleanCodeFromAiText(aiRes.text, state.targetMode);
+                els.codeOutputEditor.value = currentCode;
+                var recheck = validateCodeForCloudUploader(currentCode);
+                if (recheck && recheck.ok) {
+                    setGenStatus("✅ AI Auto-Repair (" + aiRes.usedModel + ") सफल! अब कोड में 0 Errors हैं और Cloud Uploader के लिए 100% तैयार है।", "ok");
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        async function handleGenerateClick() {
+            var req = els.textareaPrompt.value.trim();
+            if (!req) {
+                setGenStatus("⚠️ कृपया पहले लिखें कि आप वेबसाइट में कौन-सा फीचर या अपडेट बनवाना चाहते हैं।", "err");
+                els.textareaPrompt.focus();
+                return;
+            }
+
+            setBusy(true, "AI से कोड बन रहा है…");
+            setGenStatus("🤖 " + PROVIDERS[state.provider].name + " से Cloud Uploader Ready कोड जनरेट हो रहा है…", "info");
+
+            try {
+                var sysPrompt = buildSystemPrompt();
+                var usrPrompt = buildUserPrompt();
+                var res = await callActiveAiProvider(sysPrompt, usrPrompt);
+                var cleanCode = extractCleanCodeFromAiText(res.text, state.targetMode);
+
+                if (!cleanCode) {
+                    throw new Error("AI से वैध कोड नहीं मिला — कृपया दोबारा प्रयास करें या दूसरा मॉडल चुनें।");
+                }
+
+                els.codeOutputEditor.value = cleanCode;
+                var check = validateCodeForCloudUploader(cleanCode);
+
+                // Automatic Self-Healing if enabled and any error occurred
+                if (check && !check.ok && els.chkAutoV8Heal.checked) {
+                    var healed = await runAiRepairOnCurrentCode(2);
+                    if (healed) {
+                        saveToHistory(els.inputFeatureName.value.trim() || req.slice(0, 46), els.codeOutputEditor.value, res.usedModel);
+                        showToast("✅ 0-Error कोड तैयार! अब Copy करके Cloud Uploader में Paste करें।");
+                        return;
+                    }
+                }
+
+                saveToHistory(els.inputFeatureName.value.trim() || req.slice(0, 46), els.codeOutputEditor.value, res.usedModel);
+
+                if (check && check.ok) {
+                    setGenStatus("✅ सफलता! (" + res.usedModel + ") — 0 Syntax Errors के साथ Cloud Uploader Ready कोड तैयार है!", "ok");
+                    showToast("✅ 0-Error कोड तैयार है!");
+                } else {
+                    setGenStatus("⚠️ कोड जनरेट हुआ लेकिन कुछ त्रुटियाँ मिलीं — ऊपर 'AI Auto-Fix' दबाकर तुरंत ठीक करें।", "err");
+                }
+            } catch (err) {
+                setGenStatus("❌ त्रुटि: " + (err && err.message ? err.message : err), "err");
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        // ============================================================
+        // 7. LIVE SANDBOX PREVIEW (Simulated Unlimited Gyan Host App)
+        // ============================================================
+        var pvErrCount = 0;
+
+        function buildSandboxPreviewHtml(userCode, displayMode) {
+            var mode = state.targetMode;
+            if (mode === "page" && /<!doctype\s+html|<html\b/i.test(userCode)) {
+                // Inject runtime error monitor into standalone page
+                var monitor = OPEN_SC + '>(function(){window.addEventListener("error",function(e){window.parent.postMessage({__ugStudioErr:(e.message||"Error")+(e.lineno?(" (Line "+e.lineno+")"):"")},"*");});window.addEventListener("unhandledrejection",function(e){window.parent.postMessage({__ugStudioErr:String(e.reason&&(e.reason.message||e.reason)||"Promise Rejection")},"*");});})();' + END_SC;
+                return userCode.replace(/<head\b[^>]*>/i, function (m) { return m + "\n" + monitor; });
+            }
+
+            var parsed = parseCodeLikeCloudUploader(userCode);
+            var safeCss = parsed.css.replace(new RegExp(END_ST, "gi"), "<\\/style>");
+            var safeJs = parsed.js.replace(new RegExp(END_SC, "gi"), "<\\/script>");
+            var modeAttr = displayMode === "mobile" ? "mobile" : "desktop";
+
+            return [
+                "<!DOCTYPE html>",
+                '<html lang="hi" data-ug-mode="' + modeAttr + '" class="ug-mode-' + modeAttr + '">',
+                "<head>",
+                '  <meta charset="UTF-8">',
+                '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+                "  <title>Unlimited Gyan — Sandbox Preview</title>",
+                '  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
+                '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">',
+                '  ' + OPEN_SC + '>(function(){var w=console.warn;console.warn=function(){if(typeof arguments[0]==="string"&&arguments[0].indexOf("cdn.tailwindcss.com")!==-1)return;return w.apply(console,arguments);};})();' + END_SC,
+                '  ' + OPEN_SC + ' src="https://cdn.tailwindcss.com">' + END_SC,
+                '  ' + OPEN_SC + '>',
+                '    window.__UG_DISPLAY_MODE__ = "' + modeAttr + '";',
+                '    window.__UG_MAIN_AUTH_OK__ = true;',
+                '    window.__UG_MAIN_MASTER_EMAIL__ = "unlimitegyantest2.0@gmail.com";',
+                '    window.__UG_MAIN_AUTH_USER__ = { email: "unlimitegyantest2.0@gmail.com", displayName: "Unlimited Gyan Preview" };',
+                '    window.addEventListener("error", function (ev) {',
+                '      try { window.parent.postMessage({ __ugStudioErr: (ev.message || "Error") + (ev.lineno ? (" (Line " + ev.lineno + ")") : "") }, "*"); } catch (e) {}',
+                '    });',
+                '    window.addEventListener("unhandledrejection", function (ev) {',
+                '      try { window.parent.postMessage({ __ugStudioErr: String(ev.reason && (ev.reason.message || ev.reason) || "Unhandled Rejection") }, "*"); } catch (e) {}',
+                '    });',
+                '  ' + END_SC,
+                '  ' + OPEN_ST + '>',
+                '    body { margin: 0; font-family: "Noto Sans Devanagari", "Inter", Arial, sans-serif; background: #f1f5f9; color: #0f172a; }',
+                '    .mock-shell { display: flex; min-height: 100vh; }',
+                '    .mock-aside { width: 240px; background: #0f172a; color: #e2e8f0; padding: 16px; display: ' + (modeAttr === "mobile" ? "none" : "flex") + '; flex-direction: column; gap: 8px; flex-shrink: 0; }',
+                '    .mock-main { flex: 1; padding: 16px; min-width: 0; }',
+                '  ' + END_ST,
+                '  ' + OPEN_ST + ' id="ug-sandbox-generated-css">',
+                safeCss,
+                '  ' + END_ST,
+                "</head>",
+                '<body data-ug-mode="' + modeAttr + '">',
+                '  <div id="root">',
+                '    <div class="mock-shell">',
+                '      <aside class="mock-aside">',
+                '        <div style="font-size:16px;font-weight:900;color:#38bdf8;margin-bottom:8px;">Unlimited Gyan</div>',
+                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:#1e293b;color:#fff;font-size:13px;font-weight:700;border:none;">🏠 Dashboard</button>',
+                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">📘 RRB PYQ Tests</button>',
+                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">🎯 Mock Test Series</button>',
+                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">🛠️ Test Generator</button>',
+                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">👑 Admin ID Provider</button>',
+                '      </aside>',
+                '      <main class="mock-main">',
+                '        <header style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;">',
+                '          <strong style="font-size:15px;color:#0f172a;">Unlimited Gyan Test — Live Sandbox (' + modeAttr.toUpperCase() + ')</strong>',
+                '          <span style="font-size:11px;font-weight:800;background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:999px;">Preview Mode</span>',
+                '        </header>',
+                '        <div style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:18px;padding:20px;">',
+                '          <h2 style="margin:0 0 6px 0;font-size:18px;font-weight:900;">आपका नया Feature इस वेबसाइट वातावरण में लाइव टेस्ट हो रहा है!</h2>',
+                '          <p style="margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.6;">यदि आपने कोई फ्लोटिंग बटन, ड्रॉअर, बैनर या टूल बनाया है, तो वह आपको स्क्रीन पर दिखना और काम करना चाहिए।</p>',
+                '        </div>',
+                '      </main>',
+                '    </div>',
+                '  </div>',
+                parsed.htmlResidual ? ('  <div id="ug-sandbox-extra-html">' + parsed.htmlResidual + "</div>") : "",
+                '  ' + OPEN_SC + '>',
+                '    try {',
+                safeJs,
+                '    } catch (__sbErr) {',
+                '      window.parent.postMessage({ __ugStudioErr: "Runtime Error: " + (__sbErr && __sbErr.message ? __sbErr.message : __sbErr) }, "*");',
+                '    }',
+                '  ' + END_SC,
+                "</body>",
+                "</html>"
+            ].join("\n");
+        }
+
+        function renderSandboxPreview() {
+            var code = els.codeOutputEditor.value.trim();
+            if (!code) return;
+            pvErrCount = 0;
+            els.pvErrBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+            els.pvErrBadge.textContent = "✅ 0 Runtime Errors";
+            els.pvErrLog.classList.add("hidden");
+            els.pvErrLog.textContent = "";
+
+            els.pvIframe.style.maxWidth = state.pvMode === "mobile" ? "395px" : "100%";
+            els.btnPvDesktop.className = state.pvMode === "desktop"
+                ? "px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold transition"
+                : "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition";
+            els.btnPvMobile.className = state.pvMode === "mobile"
+                ? "px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold transition"
+                : "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition";
+
+            els.pvIframe.srcdoc = buildSandboxPreviewHtml(code, state.pvMode);
+        }
+
+        window.addEventListener("message", function (ev) {
+            if (!ev.data || !ev.data.__ugStudioErr || els.previewModal.classList.contains("hidden")) return;
+            pvErrCount++;
+            els.pvErrBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/50";
+            els.pvErrBadge.textContent = "❌ " + pvErrCount + " Runtime Error(s)";
+            els.pvErrLog.textContent = "Sandbox Error: " + String(ev.data.__ugStudioErr);
+            els.pvErrLog.classList.remove("hidden");
+        });
+
+        // ============================================================
+        // 8. HISTORY MANAGEMENT
+        // ============================================================
+        function saveToHistory(title, code, modelName) {
+            if (!code) return;
+            state.history.unshift({
+                id: "h_" + Date.now().toString(36),
+                title: title || "Generated Feature",
+                mode: state.targetMode,
+                model: modelName || getActiveModelId(),
+                code: code,
+                ts: Date.now()
+            });
+            if (state.history.length > 20) state.history = state.history.slice(0, 20);
+            try {
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(state.history));
+            } catch (e) {}
+            renderHistoryUI();
+        }
+
+        function renderHistoryUI() {
+            els.historyCountBadge.textContent = String(state.history.length);
+            if (!state.history.length) {
+                els.historyList.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">अभी कोई जनरेट किया हुआ कोड History में नहीं है।</div>';
+                return;
+            }
+            els.historyList.innerHTML = "";
+            state.history.forEach(function (item) {
+                var row = document.createElement("div");
+                row.className = "bg-slate-950/90 border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs";
+                var dateStr = "";
+                try { dateStr = new Date(item.ts).toLocaleString("hi-IN"); } catch (e) {}
+                row.innerHTML =
+                    '<div class="min-w-[180px] flex-1 space-y-0.5">' +
+                        '<div class="font-black text-white">' + escapeHtml(item.title) + '</div>' +
+                        '<div class="text-[10.5px] text-slate-400 font-code">' +
+                            escapeHtml(item.mode.toUpperCase()) + ' • ' + escapeHtml(item.model) + ' • ' + formatKB(getUtf8Bytes(item.code)) + ' • ' + escapeHtml(dateStr) +
+                        '</div>' +
+                    '</div>';
+
+                var acts = document.createElement("div");
+                acts.className = "flex items-center gap-1.5";
+
+                var btnLoad = document.createElement("button");
+                btnLoad.type = "button";
+                btnLoad.className = "px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-sky-200 font-bold text-[11px]";
+                btnLoad.textContent = "लोड करें";
+                btnLoad.onclick = function () {
+                    els.codeOutputEditor.value = item.code;
+                    validateCodeForCloudUploader(item.code);
+                    els.historyModal.classList.add("hidden");
+                    showToast("History से कोड लोड हो गया!");
+                };
+
+                var btnCp = document.createElement("button");
+                btnCp.type = "button";
+                btnCp.className = "px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-bold text-[11px]";
+                btnCp.textContent = "Copy";
+                btnCp.onclick = function () {
+                    copyTextSafe(item.code, "History कोड कॉपी हो गया!");
+                };
+
+                acts.appendChild(btnLoad);
+                acts.appendChild(btnCp);
+                row.appendChild(acts);
+                els.historyList.appendChild(row);
+            });
+        }
+
+        // ============================================================
+        // 9. EVENT LISTENERS & BOOTSTRAP
+        // ============================================================
+        // Provider selection
+        els.providerCards.forEach(function (card) {
+            card.addEventListener("click", function () {
+                state.provider = card.getAttribute("data-provider");
+                saveSettings();
+                renderProviderUI();
+            });
+        });
+
+        els.btnToggleApiPanel.addEventListener("click", function () {
+            els.apiPanelBody.classList.toggle("hidden");
+        });
+
+        els.btnToggleKeyEye.addEventListener("click", function () {
+            var isPw = els.inputApiKey.type === "password";
+            els.inputApiKey.type = isPw ? "text" : "password";
+            els.btnToggleKeyEye.innerHTML = isPw ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+        });
+
+        els.selectModel.addEventListener("change", function () {
+            state.models[state.provider] = els.selectModel.value;
+            els.customModelWrap.classList.toggle("hidden", els.selectModel.value !== "__custom__");
+            saveSettings();
+            updateProviderStatusPill();
+        });
+
+        els.inputCustomModel.addEventListener("input", function () {
+            state.customModels[state.provider] = els.inputCustomModel.value.trim();
+            saveSettings();
+            updateProviderStatusPill();
+        });
+
+        if (els.inputNvidiaEndpoint) {
+            els.inputNvidiaEndpoint.addEventListener("input", function () {
+                state.nvidiaEndpoint = els.inputNvidiaEndpoint.value.trim();
+                saveSettings();
+            });
+        }
+
+        if (els.selectNvidiaReasoning) {
+            els.selectNvidiaReasoning.addEventListener("change", function () {
+                state.nvidiaReasoningEffort = els.selectNvidiaReasoning.value;
+                saveSettings();
+            });
+        }
+
+        if (els.chkNvidiaStream) {
+            els.chkNvidiaStream.addEventListener("change", function () {
+                state.nvidiaStream = els.chkNvidiaStream.checked;
+                saveSettings();
+            });
+        }
+
+        if (els.btnCopyCfNvidiaProxy) {
+            els.btnCopyCfNvidiaProxy.addEventListener("click", function () {
+                var cfWorkerCode = [
+                    "// Cloudflare Worker CORS Proxy for NVIDIA NIM (Kimi K3.1 Pro — Supports Live SSE Stream)",
+                    "export default {",
+                    "  async fetch(request) {",
+                    "    const cors = {",
+                    '      "Access-Control-Allow-Origin": "*",',
+                    '      "Access-Control-Allow-Methods": "POST, OPTIONS",',
+                    '      "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept"',
+                    "    };",
+                    '    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });',
+                    '    if (request.method !== "POST") return new Response("POST only", { status: 405, headers: cors });',
+                    '    const auth = request.headers.get("Authorization") || "";',
+                    '    const accept = request.headers.get("Accept") || "application/json";',
+                    '    const upstream = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {',
+                    '      method: "POST",',
+                    '      headers: { "Content-Type": "application/json", "Authorization": auth, "Accept": accept },',
+                    "      body: await request.text()",
+                    "    });",
+                    "    const respHeaders = new Headers(upstream.headers);",
+                    "    Object.keys(cors).forEach(k => respHeaders.set(k, cors[k]));",
+                    "    return new Response(upstream.body, { status: upstream.status, headers: respHeaders });",
+                    "  }",
+                    "};"
+                ].join("\n");
+                copyTextSafe(cfWorkerCode, "✅ Cloudflare Worker CORS Proxy कोड कॉपी हो गया! Deploy कर उसका URL Endpoint बॉक्स में पेस्ट करें।");
+            });
+        }
+
+        if (els.inputRefImage) {
+            els.inputRefImage.addEventListener("change", function (e) {
+                var file = e.target.files && e.target.files[0];
+                e.target.value = "";
+                if (!file) return;
+                if (file.size > 4 * 1024 * 1024) {
+                    showToast("⚠️ कृपया 4 MB से छोटी इमेज चुनें।");
+                    return;
+                }
+                var reader = new FileReader();
+                reader.onload = function () {
+                    state.attachedImageDataUrl = String(reader.result || "");
+                    state.attachedImageMime = file.type || "image/png";
+                    state.attachedImageName = file.name || "ui_reference.png";
+                    if (els.refImageThumb) els.refImageThumb.src = state.attachedImageDataUrl;
+                    if (els.refImageName) els.refImageName.textContent = "📷 " + state.attachedImageName + " (Kimi K3.1 Pro Vision Ready)";
+                    if (els.refImagePreviewWrap) els.refImagePreviewWrap.classList.remove("hidden");
+                    if (els.btnClearRefImage) els.btnClearRefImage.classList.remove("hidden");
+                    showToast("📷 UI Reference Image जुड़ गई!");
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        if (els.btnClearRefImage) {
+            els.btnClearRefImage.addEventListener("click", function () {
+                state.attachedImageDataUrl = "";
+                state.attachedImageMime = "";
+                state.attachedImageName = "";
+                if (els.refImageThumb) els.refImageThumb.removeAttribute("src");
+                if (els.refImagePreviewWrap) els.refImagePreviewWrap.classList.add("hidden");
+                if (els.btnClearRefImage) els.btnClearRefImage.classList.add("hidden");
+                showToast("इमेज हटा दी गई।");
+            });
+        }
+
+        if (els.btnSaveApi) {
+            els.btnSaveApi.addEventListener("click", function () {
+                if (PROVIDERS[state.provider].needsKey) {
+                    state.keys[state.provider] = els.inputApiKey.value.trim();
+                }
+                state.models[state.provider] = els.selectModel.value;
+                if (els.selectModel.value === "__custom__") {
+                    state.customModels[state.provider] = els.inputCustomModel.value.trim();
+                }
+                if (els.inputNvidiaEndpoint && els.inputNvidiaEndpoint.value.trim()) {
+                    state.nvidiaEndpoint = els.inputNvidiaEndpoint.value.trim();
+                }
+                saveSettings();
+                updateProviderStatusPill();
+                showToast("✅ " + PROVIDERS[state.provider].name + " सेटिंग सेव हो गई!");
+            });
+        }
+
+        if (els.btnTestApi) {
+            els.btnTestApi.addEventListener("click", async function () {
+                if (els.btnSaveApi) els.btnSaveApi.click();
+                setBusy(true, "कनेक्शन जाँच जारी…");
+                setGenStatus("🔍 " + PROVIDERS[state.provider].name + " API कनेक्शन टेस्ट हो रहा है…", "info");
+                try {
+                    var r = await callActiveAiProvider("Reply strictly with: OK", "Test connection");
+                    setGenStatus("✅ कनेक्शन 100% सफल! (" + r.usedModel + ") — अब आप बिना किसी एरर के कोड जनरेट कर सकते हैं।", "ok");
+                    showToast("✅ API कनेक्शन सफल!");
+                } catch (err) {
+                    setGenStatus("❌ API Test विफल: " + (err && err.message ? err.message : err), "err");
+                } finally {
+                    setBusy(false);
+                }
+            });
+        }
+
+        // Target Mode Buttons
+        var MODE_DESCRIPTIONS = {
+            shield: 'सीधे Cloud Uploader के <strong>Permanent Main Lock Shield</strong> बॉक्स में पेस्ट करने के लिए शुद्ध <code class="font-code">&lt;style&gt; + &lt;script&gt;</code> तैयार होगा।',
+            patch: 'Cloud Uploader के <strong>स्टेप 3 (Feature / File जोड़ें)</strong> में ड्रैग-एंड-ड्रॉप करने के लिए Patch HTML फ़ाइल तैयार होगी।',
+            page: 'अलग सब-पेज (<code class="font-code">index.html?page=ID</code>) के रूप में चलाने के लिए पूरी स्टैंडअलोन HTML5 फ़ाइल तैयार होगी।'
+        };
+        els.targetModeBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                state.targetMode = btn.getAttribute("data-target-mode");
+                els.targetModeBtns.forEach(function (b) {
+                    b.classList.toggle("mode-pill-active", b === btn);
+                });
+                els.targetModeDesc.innerHTML = MODE_DESCRIPTIONS[state.targetMode] || "";
+                if (els.codeOutputEditor.value.trim()) {
+                    validateCodeForCloudUploader(els.codeOutputEditor.value);
+                }
+            });
+        });
+
+        // Create vs Update toggle
+        els.selectActionKind.addEventListener("change", function () {
+            var isUpd = els.selectActionKind.value === "update";
+            els.existingCodeWrap.classList.toggle("hidden", !isUpd);
+            if (isUpd) refreshLocalChipPicker();
+        });
+
+        els.selectLocalChip.addEventListener("change", function () {
+            var idx = els.selectLocalChip.value;
+            if (idx === "") return;
+            var chips = loadExistingUploaderChipsFromLocal();
+            var chip = chips[Number(idx)];
+            if (!chip) return;
+            var combined = [];
+            if (chip.css) combined.push(OPEN_ST + ' id="ug-' + slugify(chip.featureKey || chip.title) + '-style">\n' + chip.css + "\n" + END_ST);
+            if (chip.js) combined.push(OPEN_SC + ">\n" + chip.js + "\n" + END_SC);
+            els.textareaExistingCode.value = combined.join("\n\n");
+            els.inputFeatureName.value = chip.title || chip.featureKey || "";
+            showToast("📦 '" + (chip.title || chip.featureKey) + "' लोड हो गया — अब बदलाव लिखें!");
+        });
+
+        // Quick Starter Prompts
+        QUICK_PROMPTS.forEach(function (qp) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "px-2.5 py-1 rounded-full bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400/50 text-[11px] font-bold text-slate-300 hover:text-emerald-200 transition";
+            b.textContent = qp.label;
+            b.onclick = function () {
+                els.inputFeatureName.value = qp.name;
+                els.textareaPrompt.value = qp.text;
+                showToast("⚡ टेम्पलेट भरा गया — अब Generate दबाएँ!");
+            };
+            els.quickPromptsWrap.appendChild(b);
+        });
+
+        // Main Generate & Claude Prompt Export
+        els.btnGenerateCode.addEventListener("click", function () { void handleGenerateClick(); });
+
+        els.btnCopyClaudePrompt.addEventListener("click", function () {
+            var req = els.textareaPrompt.value.trim();
+            if (!req) {
+                setGenStatus("⚠️ पहले ऊपर लिखें कि आपको कौन-सा Feature बनवाना है, फिर Claude Master Prompt कॉपी करें।", "err");
+                els.textareaPrompt.focus();
+                return;
+            }
+            var masterPrompt = buildSystemPrompt() + "\n\n====================================\n" + buildUserPrompt();
+            copyTextSafe(masterPrompt, "✅ Claude Code / Claude.ai Master Prompt कॉपी हो गया! Claude से मिला कोड यहाँ दाईं तरफ पेस्ट कर Validate करें।");
+        });
+
+        // Code Editor & Actions
+        els.codeOutputEditor.addEventListener("input", function () {
+            validateCodeForCloudUploader(els.codeOutputEditor.value);
+        });
+
+        els.btnValidateNow.addEventListener("click", function () {
+            var r = validateCodeForCloudUploader(els.codeOutputEditor.value);
+            if (!r) {
+                showToast("पहले कोड जनरेट या पेस्ट करें।");
+            } else if (r.ok) {
+                showToast("✅ 0 Syntax Errors — Cloud Uploader में Paste के लिए 100% तैयार!");
+            } else {
+                showToast("❌ " + r.errors.length + " त्रुटि मिली — 'AI Auto-Fix' दबाएँ!");
+            }
+        });
+
+        els.btnAiRepairNow.addEventListener("click", async function () {
+            if (!els.codeOutputEditor.value.trim()) return;
+            setBusy(true, "AI Auto-Fix जारी…");
+            try {
+                var ok = await runAiRepairOnCurrentCode(2);
+                if (!ok) {
+                    setGenStatus("⚠️ कुछ त्रुटियाँ शेष हैं — आप ऊपर दूसरा मॉडल चुनकर दोबारा AI Auto-Fix दबा सकते हैं।", "err");
+                } else {
+                    showToast("✅ सभी त्रुटियाँ AI से ठीक हो गईं (0 Errors)!");
+                }
+            } catch (err) {
+                setGenStatus("❌ AI Auto-Fix त्रुटि: " + (err && err.message ? err.message : err), "err");
+            } finally {
+                setBusy(false);
+            }
+        });
+
+               els.btnCopyForUploader.addEventListener("click", function () {
+            var code = els.codeOutputEditor.value.trim();
+            if (!code) return;
+            copyTextSafe(code, "✅ कोड कॉपी हो गया और सीधे Cloud Uploader के Shield बॉक्स में भेज दिया गया!");
+            if (window.parent && window.parent !== window) {
+                try {
+                    window.parent.postMessage({ __ugStudioSendToShield: code }, "*");
+                } catch (e) {}
+            }
+        });
+
+        els.btnDownloadFile.addEventListener("click", function () {
+            var code = els.codeOutputEditor.value.trim();
+            if (!code) return;
+            var fileName = slugify(els.inputFeatureName.value || (state.lastValidation && state.lastValidation.detectedKey) || "ug_feature") + ".html";
+            var blob = new Blob([code], { type: "text/html;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+            showToast("⬇️ '" + fileName + "' डाउनलोड हो गई!");
+        });
+
+        els.btnClearOutput.addEventListener("click", function () {
+            els.codeOutputEditor.value = "";
+            validateCodeForCloudUploader("");
+            setGenStatus("", "info");
+        });
+
+        // Modals
+        els.btnSandboxPreview.addEventListener("click", function () {
+            if (!els.codeOutputEditor.value.trim()) return;
+            els.previewModal.classList.remove("hidden");
+            renderSandboxPreview();
+        });
+        els.btnPvDesktop.addEventListener("click", function () { state.pvMode = "desktop"; renderSandboxPreview(); });
+        els.btnPvMobile.addEventListener("click", function () { state.pvMode = "mobile"; renderSandboxPreview(); });
+        els.btnPvReload.addEventListener("click", renderSandboxPreview);
+        els.btnPvClose.addEventListener("click", function () {
+            els.previewModal.classList.add("hidden");
+            els.pvIframe.removeAttribute("srcdoc");
+        });
+
+        els.btnOpenGuide.addEventListener("click", function () { els.guideModal.classList.remove("hidden"); });
+        els.btnCloseGuide.addEventListener("click", function () { els.guideModal.classList.add("hidden"); });
+        els.guideModal.addEventListener("click", function (e) { if (e.target === els.guideModal) els.guideModal.classList.add("hidden"); });
+
+        els.btnOpenHistory.addEventListener("click", function () {
+            renderHistoryUI();
+            els.historyModal.classList.remove("hidden");
+        });
+        els.btnCloseHistory.addEventListener("click", function () { els.historyModal.classList.add("hidden"); });
+        els.historyModal.addEventListener("click", function (e) { if (e.target === els.historyModal) els.historyModal.classList.add("hidden"); });
+        els.btnClearHistory.addEventListener("click", function () {
+            state.history = [];
+            try { localStorage.removeItem(STORAGE_KEY_HISTORY); } catch (e) {}
+            renderHistoryUI();
+            showToast("History साफ़ हो गई!");
+        });
+
+        window.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                els.previewModal.classList.add("hidden");
+                els.guideModal.classList.add("hidden");
+                els.historyModal.classList.add("hidden");
+            }
+        });
+
+        // Init
+        loadSettings();
+        renderProviderUI();
+        renderHistoryUI();
+        refreshLocalChipPicker();
+    })();
+    </script>
+</body>
+</html>
