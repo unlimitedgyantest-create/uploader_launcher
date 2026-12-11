@@ -61,13 +61,6 @@
             background: rgba(14, 165, 233, 0.2) !important;
             color: #e0f2fe !important;
         }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.38); }
-            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-        }
-        .pulse-ready {
-            animation: pulseGlow 2.2s infinite;
-        }
     </style>
 </head>
 <body class="text-slate-100 p-3 sm:p-5 flex justify-center overflow-x-hidden">
@@ -80,27 +73,27 @@
                 <div class="space-y-2 max-w-3xl">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-extrabold px-3 py-1 rounded-full">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI TEXT-TO-CODE STUDIO v1.0
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI TEXT-TO-CODE STUDIO v1.3
                         </span>
                         <span class="text-[11px] font-mono bg-sky-500/15 text-sky-300 border border-sky-400/40 px-2.5 py-1 rounded-full">
-                            Unlimited Gyan Cloud Uploader Compatible
+                            Unlimited Gyan Cloud Uploader Direct
                         </span>
                         <span class="text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full">
-                            Auto V8 0-Error Verification
+                            V8 0-Error Verification + HTTP 405 Guard
                         </span>
                     </div>
                     <h1 class="text-xl sm:text-2xl font-black text-white leading-snug">
                         Text लिखें → सीधे <span class="text-emerald-300">Cloud Uploader</span> में Paste करने लायक Error-Free Code पाएँ
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        यह सिस्टम आपकी वेबसाइट (<code class="font-code text-sky-300">index1.html</code> + <code class="font-code text-emerald-300">Permanent Main Lock Shield</code>) के पूरे नियमों को पहले से जानता है। जनरेट होने वाला हर कोड <strong>Chrome V8 Compiler</strong> से सत्यापित होकर आता है ताकि Cloud Uploader में पेस्ट करते समय <strong>0 Syntax Errors</strong> आएँ।
+                        यह सिस्टम आपकी वेबसाइट (<code class="font-code text-sky-300">index1.html</code> + <code class="font-code text-emerald-300">Permanent Main Lock Shield</code>) के नियमों के अनुसार कोड तैयार करता है और <strong>Chrome V8 Compiler</strong> से 0-Error सत्यापित करता है।
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="btn-open-guide" type="button"
                         class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 text-amber-200 text-xs font-extrabold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-key"></i> Free API Key व Claude गाइड
+                        <i class="fa-solid fa-key"></i> NVIDIA 405/CORS व API गाइड
                     </button>
                     <button id="btn-open-history" type="button"
                         class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-extrabold transition flex items-center gap-1.5">
@@ -114,7 +107,7 @@
         <section class="bg-slate-900/95 border border-indigo-500/40 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <h2 class="text-sm sm:text-base font-extrabold text-indigo-300 flex items-center gap-2">
-                    <i class="fa-solid fa-microchip"></i> 1. AI Engine व Free API Key चुनें
+                    <i class="fa-solid fa-microchip"></i> 1. AI Engine व API Key चुनें
                 </h2>
                 <div class="flex flex-wrap items-center gap-2">
                     <span id="provider-status-pill" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
@@ -130,13 +123,31 @@
             <div id="api-panel-body" class="space-y-4">
                 <!-- 6 Provider Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+                    <button type="button" data-provider="nvidia"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-lime-400/70 transition space-y-1 provider-active">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-lime-300"><i class="fa-solid fa-microchip"></i> NVIDIA NIM</span>
+                            <span class="text-[9.5px] font-black bg-lime-500/20 text-lime-200 px-1.5 py-0.5 rounded">KIMI K3.1</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Kimi K3.1 Pro, MiniMax M3.1 Flash व Nemotron (Proxy सहित)।</p>
+                    </button>
+
                     <button type="button" data-provider="gemini"
-                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-emerald-400/70 transition space-y-1 provider-active">
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-emerald-400/70 transition space-y-1">
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-xs font-black text-emerald-300"><i class="fa-solid fa-bolt"></i> Google Gemini</span>
                             <span class="text-[9.5px] font-black bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded">100% FREE</span>
                         </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Free API Key (AI Studio) — बेस्ट कोडिंग व Uploader से ऑटो-सिंक Key।</p>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Free API Key (AI Studio) — बिना Proxy/CORS के तुरंत चलता है।</p>
+                    </button>
+
+                    <button type="button" data-provider="ug_proxy"
+                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-cyan-400/70 transition space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-black text-cyan-300"><i class="fa-solid fa-cloud"></i> UG Free Proxy</span>
+                            <span class="text-[9.5px] font-black bg-cyan-500/20 text-cyan-200 px-1.5 py-0.5 rounded">0 SETUP</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">आपकी वेबसाइट का बना-बनाया Cloudflare Proxy (बिना API Key)।</p>
                     </button>
 
                     <button type="button" data-provider="openrouter"
@@ -145,16 +156,7 @@
                             <span class="text-xs font-black text-sky-300"><i class="fa-solid fa-network-wired"></i> OpenRouter</span>
                             <span class="text-[9.5px] font-black bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded">FREE + CLAUDE</span>
                         </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Free Qwen3 Coder / DeepSeek / Llama + क्रेडिट होने पर Claude Sonnet।</p>
-                    </button>
-
-                    <button type="button" data-provider="nvidia"
-                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-lime-400/70 transition space-y-1">
-                        <div class="flex items-center justify-between gap-1">
-                            <span class="text-xs font-black text-lime-300"><i class="fa-solid fa-microchip"></i> NVIDIA NIM</span>
-                            <span class="text-[9.5px] font-black bg-lime-500/20 text-lime-200 px-1.5 py-0.5 rounded">FREE NIM</span>
-                        </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Kimi K3.1 Pro, MiniMax M3.1 Flash व Nemotron 3 Ultra (Free Endpoint)।</p>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Free Qwen3 Coder / DeepSeek + क्रेडिट होने पर Claude Sonnet।</p>
                     </button>
 
                     <button type="button" data-provider="groq"
@@ -172,23 +174,14 @@
                             <span class="text-xs font-black text-fuchsia-300"><i class="fa-solid fa-robot"></i> Claude API</span>
                             <span class="text-[9.5px] font-black bg-fuchsia-500/20 text-fuchsia-200 px-1.5 py-0.5 rounded">ANTHROPIC</span>
                         </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Anthropic Key (`sk-ant-...`) — या बिना Key के Free Claude Prompt कॉपी करें।</p>
-                    </button>
-
-                    <button type="button" data-provider="ug_proxy"
-                        class="provider-card text-left p-3 rounded-2xl border-2 border-slate-700 bg-slate-950/85 hover:border-cyan-400/70 transition space-y-1">
-                        <div class="flex items-center justify-between gap-1">
-                            <span class="text-xs font-black text-cyan-300"><i class="fa-solid fa-cloud"></i> UG Free Proxy</span>
-                            <span class="text-[9.5px] font-black bg-cyan-500/20 text-cyan-200 px-1.5 py-0.5 rounded">NO KEY</span>
-                        </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">आपकी वेबसाइट का बना-बनाया Cloudflare Gemini Proxy (बिना API Key)।</p>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Anthropic Key (`sk-ant-...`) — या Free Claude Prompt कॉपी करें।</p>
                     </button>
                 </div>
 
-                <!-- Important Info Banner for Selected Provider -->
+                <!-- Provider Hint Banner -->
                 <div id="provider-hint-banner" class="p-3 rounded-2xl bg-slate-950/90 border border-slate-700/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
                     <span id="provider-hint-text"></span>
-                    <a id="provider-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer"
+                    <a id="provider-key-link" href="https://build.nvidia.com/models" target="_blank" rel="noopener noreferrer"
                         class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-extrabold text-[11px] transition shrink-0">
                         <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> API Key लें
                     </a>
@@ -198,11 +191,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                     <div id="api-key-field-wrap" class="md:col-span-5">
                         <label for="input-api-key" class="block text-xs font-bold text-slate-300 mb-1">
-                            API Key (<span id="label-key-prefix" class="font-code text-emerald-300">AIza...</span>)
+                            API Key (<span id="label-key-prefix" class="font-code text-emerald-300">nvapi-...</span>)
                         </label>
                         <div class="relative">
                             <input id="input-api-key" type="password" autocomplete="off"
-                                placeholder="अपनी Free API Key यहाँ पेस्ट करें…"
+                                placeholder="अपनी API Key यहाँ पेस्ट करें…"
                                 class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl pl-3.5 pr-10 py-2.5 font-code text-xs text-emerald-300 outline-none transition">
                             <button id="btn-toggle-key-eye" type="button" aria-label="API Key दिखाएँ या छिपाएँ"
                                 class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
@@ -230,32 +223,57 @@
                     </div>
                 </div>
 
-                <!-- Optional Custom Model Input (for OpenRouter / Claude / Gemini / NVIDIA) -->
+                <!-- Optional Custom Model Input -->
                 <div id="custom-model-wrap" class="hidden">
                     <label for="input-custom-model" class="block text-xs font-bold text-slate-300 mb-1">Custom Model ID दर्ज करें:</label>
                     <input id="input-custom-model" type="text" placeholder="जैसे: moonshotai/kimi-k3.1-pro या minimaxai/minimax-m3.1-flash"
                         class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2 font-code text-xs text-sky-300 outline-none">
                 </div>
 
-                <!-- Optional NVIDIA Endpoint / Proxy URL (for Browser CORS Bypass if needed) -->
-                <div id="nvidia-endpoint-wrap" class="hidden bg-lime-950/30 border border-lime-500/35 rounded-xl p-3 space-y-2.5">
+                <!-- NVIDIA Endpoint / Proxy URL & 1-Click CORS / 405 Helpers -->
+                <div id="nvidia-endpoint-wrap" class="bg-lime-950/30 border border-lime-500/35 rounded-xl p-3.5 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <label for="input-nvidia-endpoint" class="block text-xs font-extrabold text-lime-300">
-                            <i class="fa-solid fa-bolt mr-1"></i>NVIDIA NIM — <code class="font-code text-white">moonshotai/kimi-k3.1-pro</code> सेटिंग्स:
+                            <i class="fa-solid fa-bolt mr-1"></i>NVIDIA NIM (<code class="font-code text-white">moonshotai/kimi-k3.1-pro</code>) — CORS &amp; HTTP 405 Fix:
                         </label>
-                        <button id="btn-copy-cf-nvidia-proxy" type="button"
-                            class="px-2.5 py-1 rounded-lg bg-lime-500/20 hover:bg-lime-500/35 border border-lime-400/50 text-lime-200 text-[11px] font-black transition flex items-center gap-1">
-                            <i class="fa-regular fa-copy"></i> Cloudflare CORS Proxy कोड कॉपी करें
-                        </button>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="btn-copy-local-py-proxy" type="button"
+                                class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] font-black transition flex items-center gap-1"
+                                title="VS Code Terminal में 10 सेकंड में चलाने के लिए Python CORS Proxy कॉपी करें">
+                                <i class="fa-brands fa-python"></i> VS Code Local Proxy (nvidia_proxy.py) कॉपी करें
+                            </button>
+                            <button id="btn-copy-cf-nvidia-proxy" type="button"
+                                class="px-2.5 py-1 rounded-lg bg-lime-500/20 hover:bg-lime-500/35 border border-lime-400/50 text-lime-200 text-[11px] font-black transition flex items-center gap-1"
+                                title="Cloudflare Worker में Deploy करने के लिए CORS Proxy कॉपी करें">
+                                <i class="fa-regular fa-copy"></i> Cloudflare CORS Proxy कॉपी करें
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
                         <div class="md:col-span-6">
                             <label for="input-nvidia-endpoint" class="block text-[11px] font-bold text-slate-300 mb-1">
-                                Endpoint / Proxy URL (CORS आए तो Cloudflare Worker URL डालें):
+                                Proxy / Endpoint URL (Cloudflare Worker <code class="font-code text-lime-300">.../nvidia</code> या <code class="font-code text-amber-300">127.0.0.1:8787</code>):
                             </label>
-                            <input id="input-nvidia-endpoint" type="text" value="https://integrate.api.nvidia.com/v1/chat/completions"
-                                class="w-full bg-slate-950 border border-slate-700 focus:border-lime-400 rounded-xl px-3 py-2 font-code text-xs text-lime-200 outline-none">
+                            <div class="flex flex-wrap sm:flex-nowrap gap-1.5">
+                                <input id="input-nvidia-endpoint" type="text" value="https://uploader-launcher.unlimitedgyantest.workers.dev/nvidia"
+                                    class="flex-1 min-w-[180px] bg-slate-950 border border-slate-700 focus:border-lime-400 rounded-xl px-3 py-2 font-code text-xs text-lime-200 outline-none">
+                                <button id="btn-set-cf-worker-url" type="button"
+                                    class="px-2.5 py-2 rounded-xl bg-lime-500/20 hover:bg-lime-500/35 border border-lime-400/50 text-lime-200 font-code text-[11px] font-bold transition shrink-0"
+                                    title="आपका Cloudflare Worker URL (uploader-launcher.../nvidia) सेट करें">
+                                    CF Worker
+                                </button>
+                                <button id="btn-set-local-proxy-url" type="button"
+                                    class="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/45 text-amber-200 font-code text-[11px] font-bold transition shrink-0"
+                                    title="Local VS Code Proxy URL (http://127.0.0.1:8787) सेट करें">
+                                    127.0.0.1:8787
+                                </button>
+                                <button id="btn-set-direct-nvidia-url" type="button"
+                                    class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-code text-[11px] font-bold transition shrink-0"
+                                    title="Direct NVIDIA Endpoint सेट करें">
+                                    Direct
+                                </button>
+                            </div>
                         </div>
 
                         <div class="md:col-span-3">
@@ -276,6 +294,10 @@
                                 <span>Live Stream (SSE)</span>
                             </label>
                         </div>
+                    </div>
+
+                    <div class="text-[11px] text-amber-200/90 bg-slate-950/75 border border-amber-500/30 rounded-xl px-3 py-2 leading-relaxed">
+                        <strong>💡 <code class="font-code text-lime-300">uploader-launcher.unlimitedgyantest.workers.dev</code> पर HTTP 405 क्यों आया?</strong> क्योंकि अभी वह Worker केवल स्टैटिक HTML (<code class="font-code">GET</code>) दिखा रहा है और <code class="font-code">POST</code> API कॉल को ब्लॉक कर रहा है। ऊपर हरा <strong>"Cloudflare CORS Proxy कॉपी करें"</strong> बटन दबाएँ → Cloudflare में <code class="font-code text-white">uploader-launcher</code> Worker के <strong>Edit Code</strong> में पेस्ट करके <strong>Deploy</strong> कर दें — उसके बाद <code class="font-code text-emerald-300">kimi-k3.1-pro</code> 100% बिना 405/CORS के चलेगा!
                     </div>
                 </div>
             </div>
@@ -354,7 +376,7 @@
                     </div>
                 </div>
 
-                <!-- Existing Code Box (Shown when 'update' is selected) -->
+                <!-- Existing Code Box -->
                 <div id="existing-code-wrap" class="hidden space-y-2 bg-slate-950/90 border border-amber-500/35 rounded-2xl p-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <label for="textarea-existing-code" class="text-xs font-extrabold text-amber-300">
@@ -373,7 +395,7 @@
                     <div id="quick-prompts-wrap" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
-                <!-- Optional UI Screenshot / Image Input (Multimodal Kimi K3.1 Pro & Gemini) -->
+                <!-- Optional UI Screenshot / Image Input -->
                 <div class="bg-slate-950/85 border border-slate-700/80 rounded-2xl p-3 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <label for="input-ref-image" class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5 cursor-pointer">
@@ -422,8 +444,7 @@
                     </button>
 
                     <button id="btn-copy-claude-prompt" type="button"
-                        class="w-full bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-400/45 text-fuchsia-200 font-extrabold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2"
-                        title="यदि आप Claude.ai Free Web या Claude Code CLI उपयोग कर रहे हैं, तो यह Master System Prompt कॉपी कर वहाँ पेस्ट करें">
+                        class="w-full bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-400/45 text-fuchsia-200 font-extrabold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2">
                         <i class="fa-regular fa-copy"></i>
                         <span>Claude Code / Claude.ai (Free) के लिए Master Prompt कॉपी करें</span>
                     </button>
@@ -482,7 +503,7 @@
                 <!-- Generated / Editable Code Editor -->
                 <div class="relative">
                     <textarea id="code-output-editor" rows="17" spellcheck="false"
-                        placeholder="// यहाँ आपका Cloud Uploader Ready कोड दिखाई देगा...&#10;// आप Claude Code / Claude.ai से मिला कोड भी यहाँ पेस्ट करके '🔍 Validate' या '🤖 AI Auto-Fix' कर सकते हैं!"
+                        placeholder="// यहाँ आपका Cloud Uploader Ready कोड दिखाई देगा...&#10;// आप Claude Code / Claude.ai से मिला कोड भी यहाँ पेस्ट करके 'Validate' या 'AI Auto-Fix' कर सकते हैं!"
                         class="w-full bg-slate-950 border-2 border-slate-700 focus:border-sky-400 rounded-2xl p-3.5 font-code text-xs text-emerald-200 leading-relaxed outline-none custom-scroll"></textarea>
                 </div>
 
@@ -524,7 +545,7 @@
                 <!-- Direct Paste Step-by-Step Mini Strip -->
                 <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 text-[11px] text-slate-300 leading-relaxed">
                     <strong class="text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Cloud Uploader में Paste करने का सही तरीका (0 Errors):</strong>
-                    ऊपर हरा <strong>Copy</strong> बटन दबाएँ → अपना <strong>Cloud Uploader</strong> खोलें → <strong>Permanent Main Lock Shield</strong> के कोड बॉक्स (<code class="font-code text-sky-300">नया अपडेट कोड सीधे यहाँ पेस्ट करें</code>) में पेस्ट करें → <strong>"Auto-Detect करें व Permanent Shield में Sync करें"</strong> दबा दें!
+                    ऊपर हरा <strong>Copy</strong> बटन दबाएँ → अपना <strong>Cloud Uploader</strong> खोलें → <strong>Permanent Main Lock Shield</strong> के कोड बॉक्स में पेस्ट करें → <strong>"Auto-Detect करें व Permanent Shield में Sync करें"</strong> दबा दें!
                 </div>
             </section>
         </div>
@@ -564,39 +585,32 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL 2: FREE API KEY & CLAUDE CODE GUIDE ==================== -->
+    <!-- ==================== MODAL 2: NVIDIA 405/CORS & FREE API KEY GUIDE ==================== -->
     <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-950/88 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center overflow-y-auto">
         <div class="w-full max-w-2xl bg-slate-900 border border-amber-400/45 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info"></i> Claude API बनाम 100% Free API Keys — सही जानकारी
+                    <i class="fa-solid fa-circle-info"></i> NVIDIA HTTP 405 / CORS Fix व Free API गाइड
                 </h3>
                 <button id="btn-close-guide" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">✕</button>
             </div>
 
             <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                <div class="p-3.5 rounded-2xl bg-fuchsia-950/40 border border-fuchsia-500/40">
-                    <strong class="text-fuchsia-300">1. क्या Claude Code / Anthropic API फ्री होती है?</strong>
-                    <p class="mt-1 text-xs text-slate-300">
-                        आधिकारिक <strong>Anthropic Claude API</strong> (<code class="font-code">sk-ant-...</code>) में स्थायी Free Tier नहीं होता (इसके लिए Console में क्रेडिट चाहिए)। लेकिन यदि आप <strong>Claude.ai Free Chat</strong> या <strong>Claude Code</strong> का उपयोग करना चाहते हैं, तो इस टूल का <strong>"Claude Code / Claude.ai के लिए Master Prompt कॉपी करें"</strong> बटन दबाएँ → Claude में पेस्ट करें → मिले कोड को वापस यहाँ पेस्ट करके <strong>Validate</strong> कर लें!
-                    </p>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-emerald-950/45 border border-emerald-500/40 space-y-2">
-                    <strong class="text-emerald-300">2. 100% Free API Key कैसे लें (ऑटोमैटिक Text-to-Code के लिए):</strong>
-                    <ul class="list-disc pl-5 space-y-1.5 text-xs">
-                        <li><strong>Google Gemini (सबसे बेस्ट व 100% Free):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">aistudio.google.com/apikey</a> पर जाएँ → <em>Create API Key</em> दबाएँ → Key (<code class="font-code">AIza...</code>) यहाँ पेस्ट करें। (कोई कार्ड नहीं चाहिए!)</li>
-                        <li><strong>OpenRouter Free Coding Models:</strong> <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">openrouter.ai/keys</a> पर फ्री अकाउंट बनाकर Key (<code class="font-code">sk-or-v1-...</code>) लें और <code class="font-code">:free</code> वाले Qwen3 Coder / DeepSeek / Llama मॉडल मुफ्त चलाएँ।</li>
-                        <li><strong>Groq Free API:</strong> <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">console.groq.com/keys</a> से सुपर-फास्ट फ्री Key (<code class="font-code">gsk_...</code>) लें।</li>
-                        <li><strong>UG Free Proxy (0 Setup):</strong> यदि आपके पास अभी कोई Key नहीं है, तो सीधे <strong>UG Free Proxy</strong> चुनें — यह आपकी वेबसाइट के Cloudflare Worker से बिना API Key के कोड बना देगा!</li>
+                <div class="p-3.5 rounded-2xl bg-lime-950/40 border border-lime-500/40 space-y-1.5">
+                    <strong class="text-lime-300">1. NVIDIA NIM (`kimi-k3.1-pro`) में HTTP 405 या CORS क्यों आता है?</strong>
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-200">
+                        <li><strong>HTTP 405 का कारण:</strong> यदि Endpoint बॉक्स में VS Code Live Server (<code class="font-code">127.0.0.1:5500</code>) या अधूरा URL (<code class="font-code">integrate.api.nvidia.com</code> बिना <code class="font-code">/v1/chat/completions</code> के) डाला जाए, तो POST रिक्वेस्ट रिजेक्ट होकर <strong>HTTP 405</strong> देती है।</li>
+                        <li><strong>CORS का कारण:</strong> Chrome ब्राउज़र सीधे <code class="font-code">integrate.api.nvidia.com</code> को ब्लॉक करता है।</li>
+                        <li><strong>10-सेकंड का पक्का हल:</strong> NVIDIA बॉक्स में <strong>"VS Code Local Proxy (nvidia_proxy.py) कॉपी करें"</strong> दबाएँ → VS Code में <code class="font-code">nvidia_proxy.py</code> सेव करें → Terminal में <code class="font-code">python nvidia_proxy.py</code> चलाएँ और Endpoint <code class="font-code">http://127.0.0.1:8787</code> रखें।</li>
                     </ul>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-sky-950/45 border border-sky-500/40 text-xs">
-                    <strong class="text-sky-300">3. बिना एरर के Cloud Uploader में कैसे पेस्ट करें?</strong>
-                    <p class="mt-1">
-                        जब यहाँ <strong>6/6 Green Checks (0 Errors)</strong> दिख जाएँ, तो <strong>"Cloud Uploader में Paste करने के लिए Copy करें"</strong> दबाएँ और सीधे अपने Cloud Uploader के <strong>Permanent Main Lock Shield</strong> वाले कोड बॉक्स में पेस्ट करके <strong>Auto-Detect &amp; Sync</strong> दबा दें।
-                    </p>
+                <div class="p-3.5 rounded-2xl bg-emerald-950/45 border border-emerald-500/40 space-y-2">
+                    <strong class="text-emerald-300">2. बिना किसी Proxy के तुरंत चलने वाली 100% Free API Keys:</strong>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs">
+                        <li><strong>Google Gemini (100% Free):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">aistudio.google.com/apikey</a> से Key (<code class="font-code">AIza...</code>) लें।</li>
+                        <li><strong>UG Free Proxy (0 Setup):</strong> बिना API Key के सीधे आपकी वेबसाइट के Cloudflare Proxy से चलता है।</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -631,22 +645,39 @@
     (function initUgAiTextToCodeStudio() {
         "use strict";
 
-        // Safe HTML closing tags for dynamic generation (prevents HTML parser breakage)
         var OPEN_SC = "<" + "script";
         var END_SC = "<" + "/script>";
         var OPEN_ST = "<" + "style";
         var END_ST = "<" + "/style>";
 
         var CF_GEMINI_PROXY = "https://unlimitedgyan.unlimitedgyantest.workers.dev/stream";
+        var CF_NVIDIA_WORKER_URL = "https://uploader-launcher.unlimitedgyantest.workers.dev/nvidia";
+        var DIRECT_NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
+        var LOCAL_NVIDIA_PROXY_URL = "http://127.0.0.1:8787";
         var DEFAULT_NVIDIA_KEY = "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";
-        var STORAGE_KEY_SETTINGS = "ug_t2c_studio_settings_v2";
-        var STORAGE_KEY_SETTINGS_LEGACY = "ug_t2c_studio_settings_v1";
+        var STORAGE_KEY_SETTINGS = "ug_t2c_studio_settings_v4";
         var STORAGE_KEY_HISTORY = "ug_t2c_studio_history_v1";
         var UPLOADER_CHIPS_KEY = "ug_custom_shield_features_v1";
         var SHARED_GEMINI_KEYS = ["ug_ai_mob_gemini_key_v1", "ug_tgs_gemini_key_v1", "ug_gt_engine_key_v1", "ug_ai_pdf_gemini_key_v1"];
 
-        // Provider Registry
         var PROVIDERS = {
+            nvidia: {
+                id: "nvidia",
+                name: "NVIDIA NIM (Kimi K3.1 Pro)",
+                prefix: "nvapi-...",
+                keyUrl: "https://build.nvidia.com/models",
+                keyBtnLabel: "Free NVIDIA Key लें",
+                needsKey: true,
+                hint: "NVIDIA NIM (`moonshotai/kimi-k3.1-pro`) चलाने के लिए अपने Cloudflare Worker (`uploader-launcher.unlimitedgyantest.workers.dev`) में ऊपर कॉपी किया Dual-Mode CORS Proxy कोड Deploy करें — या VS Code में `python nvidia_proxy.py` चलाकर `127.0.0.1:8787` चुनें।",
+                models: [
+                    { id: "moonshotai/kimi-k3.1-pro", label: "🥇 moonshotai/kimi-k3.1-pro (Best Agentic Coding • 1M)" },
+                    { id: "minimaxai/minimax-m3.1-flash", label: "⚡ minimaxai/minimax-m3.1-flash (Fast Coding & UI)" },
+                    { id: "nvidia/nemotron-3-ultra-550b-a55b", label: "🧠 nvidia/nemotron-3-ultra-550b-a55b (Heavy Logic • 1M)" },
+                    { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", label: "🎯 nvidia/nemotron-3.5-super-vl-120b-a12b (Balanced)" },
+                    { id: "z-ai/glm-5-3-flash", label: "✨ z-ai/glm-5-3-flash (Fast Reasoning)" },
+                    { id: "__custom__", label: "✏️ Custom NVIDIA Model ID…" }
+                ]
+            },
             gemini: {
                 id: "gemini",
                 name: "Google Gemini (100% Free)",
@@ -654,13 +685,27 @@
                 keyUrl: "https://aistudio.google.com/apikey",
                 keyBtnLabel: "Free Gemini Key लें",
                 needsKey: true,
-                hint: "Google AI Studio से 100% मुफ्त Gemini API Key मिलती है। यदि आपने Cloud Uploader में पहले से Gemini Key सेव की है, तो यह स्वतः लोड हो जाएगी।",
+                hint: "Google AI Studio से 100% मुफ्त Gemini API Key मिलती है — यह बिना किसी Proxy या CORS ब्लॉक के सीधे Chrome से चलती है।",
                 models: [
                     { id: "gemini-2.5-flash", label: "gemini-2.5-flash (Best Balanced & Free)" },
                     { id: "gemini-2.5-pro", label: "gemini-2.5-pro (Highest Code Quality)" },
                     { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite (Ultra Fast Free)" },
                     { id: "gemini-2.0-flash", label: "gemini-2.0-flash (Stable Fallback)" },
                     { id: "__custom__", label: "✏️ Custom Model ID डालें…" }
+                ]
+            },
+            ug_proxy: {
+                id: "ug_proxy",
+                name: "Unlimited Gyan Free Proxy (No Key)",
+                prefix: "Key की ज़रूरत नहीं",
+                keyUrl: "https://aistudio.google.com/apikey",
+                keyBtnLabel: "Backup Free Key लें",
+                needsKey: false,
+                hint: "बिना किसी API Key और बिना CORS के आपकी वेबसाइट का Cloudflare Gemini Proxy सीधे कोड जनरेट करेगा!",
+                models: [
+                    { id: "gemini-2.5-flash", label: "gemini-2.5-flash (via UG Proxy)" },
+                    { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite (Fast Proxy)" },
+                    { id: "gemini-2.5-pro", label: "gemini-2.5-pro (Pro via Proxy)" }
                 ]
             },
             openrouter: {
@@ -670,7 +715,7 @@
                 keyUrl: "https://openrouter.ai/keys",
                 keyBtnLabel: "Free OpenRouter Key लें",
                 needsKey: true,
-                hint: "OpenRouter में फ्री अकाउंट से ':free' वाले टॉप कोडिंग मॉडल (Qwen3 Coder, DeepSeek, Llama) मुफ्त चलते हैं — और क्रेडिट होने पर Claude Sonnet भी!",
+                hint: "OpenRouter में फ्री अकाउंट से ':free' वाले टॉप कोडिंग मॉडल (Qwen3 Coder, DeepSeek, Llama) बिना CORS के मुफ्त चलते हैं!",
                 models: [
                     { id: "qwen/qwen3-coder:free", label: "Qwen3 Coder (Free Coding Best)" },
                     { id: "deepseek/deepseek-r1-0528:free", label: "DeepSeek R1 (Free Reasoning)" },
@@ -680,23 +725,6 @@
                     { id: "__custom__", label: "✏️ Custom OpenRouter Model ID…" }
                 ]
             },
-            nvidia: {
-                id: "nvidia",
-                name: "NVIDIA NIM (Free Endpoint)",
-                prefix: "nvapi-...",
-                keyUrl: "https://build.nvidia.com/models",
-                keyBtnLabel: "Free NVIDIA Key लें",
-                needsKey: true,
-                hint: "build.nvidia.com से Free API Key (nvapi-...) लें। कोडिंग के लिए Kimi K3.1 Pro (#1), MiniMax M3.1 Flash (#2) और Nemotron 3 Ultra (#3) सबसे बेहतरीन हैं। (यदि Chrome सीधे CORS ब्लॉक करे, तो ऊपर अपना Proxy URL या OpenRouter/Gemini उपयोग करें।)",
-                models: [
-                    { id: "moonshotai/kimi-k3.1-pro", label: "🥇 moonshotai/kimi-k3.1-pro (Best Agentic Coding • 1M)" },
-                    { id: "minimaxai/minimax-m3.1-flash", label: "⚡ minimaxai/minimax-m3.1-flash (Fast Coding & UI)" },
-                    { id: "nvidia/nemotron-3-ultra-550b-a55b", label: "🧠 nvidia/nemotron-3-ultra-550b-a55b (Heavy Logic • 1M)" },
-                    { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", label: "🎯 nvidia/nemotron-3.5-super-vl-120b-a12b (Balanced)" },
-                    { id: "z-ai/glm-5-3-flash", label: "✨ z-ai/glm-5-3-flash (Fast Reasoning)" },
-                    { id: "__custom__", label: "✏️ Custom NVIDIA Model ID (API टैब से कॉपी करें)…" }
-                ]
-            },
             groq: {
                 id: "groq",
                 name: "Groq Cloud (Free Super-Fast)",
@@ -704,7 +732,7 @@
                 keyUrl: "https://console.groq.com/keys",
                 keyBtnLabel: "Free Groq Key लें",
                 needsKey: true,
-                hint: "Groq Cloud 100% फ्री API Key देता है जो 2-3 सेकंड में कोड जनरेट कर देता है।",
+                hint: "Groq Cloud 100% फ्री API Key देता है जो बिना किसी Proxy के 2-3 सेकंड में कोड जनरेट कर देता है।",
                 models: [
                     { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B Versatile (Free Fast)" },
                     { id: "qwen-qwq-32b", label: "Qwen QwQ 32B (Free Reasoning)" },
@@ -725,20 +753,6 @@
                     { id: "claude-3-7-sonnet-20250219", label: "Claude 3.7 Sonnet" },
                     { id: "claude-3-5-haiku-20241022", label: "Claude 3.5 Haiku (Fast)" },
                     { id: "__custom__", label: "✏️ Custom Claude Model ID…" }
-                ]
-            },
-            ug_proxy: {
-                id: "ug_proxy",
-                name: "Unlimited Gyan Free Proxy (No Key)",
-                prefix: "Key की ज़रूरत नहीं",
-                keyUrl: "https://aistudio.google.com/apikey",
-                keyBtnLabel: "Backup Free Key लें",
-                needsKey: false,
-                hint: "बिना किसी API Key के आपकी वेबसाइट का Cloudflare Gemini Proxy सीधे कोड जनरेट करेगा! (सीमा आने पर ऊपर Google Gemini की अपनी Free Key लगा सकते हैं।)",
-                models: [
-                    { id: "gemini-2.5-flash", label: "gemini-2.5-flash (via UG Proxy)" },
-                    { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite (Fast Proxy)" },
-                    { id: "gemini-2.5-pro", label: "gemini-2.5-pro (Pro via Proxy)" }
                 ]
             }
         };
@@ -771,27 +785,26 @@
             }
         ];
 
-        // App State
         var state = {
             provider: "nvidia",
             keys: {
-                gemini: "",
-                openrouter: "",
                 nvidia: DEFAULT_NVIDIA_KEY,
+                gemini: "",
+                ug_proxy: "",
+                openrouter: "",
                 groq: "",
-                claude: "",
-                ug_proxy: ""
+                claude: ""
             },
             models: {
-                gemini: "gemini-2.5-flash",
-                openrouter: "qwen/qwen3-coder:free",
                 nvidia: "moonshotai/kimi-k3.1-pro",
+                gemini: "gemini-2.5-flash",
+                ug_proxy: "gemini-2.5-flash",
+                openrouter: "qwen/qwen3-coder:free",
                 groq: "llama-3.3-70b-versatile",
-                claude: "claude-sonnet-4-20250514",
-                ug_proxy: "gemini-2.5-flash"
+                claude: "claude-sonnet-4-20250514"
             },
             customModels: {},
-            nvidiaEndpoint: "https://integrate.api.nvidia.com/v1/chat/completions",
+            nvidiaEndpoint: CF_NVIDIA_WORKER_URL,
             nvidiaReasoningEffort: "low",
             nvidiaStream: true,
             attachedImageDataUrl: "",
@@ -804,7 +817,6 @@
             history: []
         };
 
-        // DOM Elements
         var els = {
             providerCards: Array.prototype.slice.call(document.querySelectorAll(".provider-card")),
             providerStatusPill: document.getElementById("provider-status-pill"),
@@ -821,8 +833,12 @@
             inputCustomModel: document.getElementById("input-custom-model"),
             nvidiaEndpointWrap: document.getElementById("nvidia-endpoint-wrap"),
             inputNvidiaEndpoint: document.getElementById("input-nvidia-endpoint"),
+            btnSetCfWorkerUrl: document.getElementById("btn-set-cf-worker-url"),
+            btnSetLocalProxyUrl: document.getElementById("btn-set-local-proxy-url"),
+            btnSetDirectNvidiaUrl: document.getElementById("btn-set-direct-nvidia-url"),
             selectNvidiaReasoning: document.getElementById("select-nvidia-reasoning"),
             chkNvidiaStream: document.getElementById("chk-nvidia-stream"),
+            btnCopyLocalPyProxy: document.getElementById("btn-copy-local-py-proxy"),
             btnCopyCfNvidiaProxy: document.getElementById("btn-copy-cf-nvidia-proxy"),
             btnSaveApi: document.getElementById("btn-save-api"),
             btnTestApi: document.getElementById("btn-test-api"),
@@ -896,7 +912,7 @@
         };
 
         // ============================================================
-        // 1. UTILITIES (Toast, Copy, Bytes, Safe Storage)
+        // 1. UTILITIES & URL NORMALIZER (HTTP 405 PREVENTION)
         // ============================================================
         var toastTimer = null;
         function showToast(msg) {
@@ -905,7 +921,7 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(function () {
                 els.toastBox.classList.add("hidden");
-            }, 3200);
+            }, 3400);
         }
 
         function copyTextSafe(text, toastMessage) {
@@ -932,6 +948,28 @@
                     });
                 }
             }
+        }
+
+        function normalizeNvidiaEndpointUrl(rawUrl) {
+            var u = String(rawUrl || "").trim();
+            if (!u) return CF_NVIDIA_WORKER_URL;
+            // यदि यूज़र ने uploader-launcher.unlimitedgyantest.workers.dev का रूट URL डाला हो, तो /nvidia जोड़ें
+            if (/^https?:\/\/uploader-launcher\.unlimitedgyantest\.workers\.dev\/?$/i.test(u)) {
+                return CF_NVIDIA_WORKER_URL;
+            }
+            // VS Code Live Server (:5500 / :5501) केवल GET लेता है और POST पर HTTP 405 देता है
+            if (/^https?:\/\/(?:127\.0\.0\.1|localhost):550\d/i.test(u)) {
+                return LOCAL_NVIDIA_PROXY_URL;
+            }
+            // यदि build.nvidia.com का वेब पेज लिंक पेस्ट हो गया हो
+            if (/^https?:\/\/build\.nvidia\.com/i.test(u)) {
+                return DIRECT_NVIDIA_URL;
+            }
+            // यदि integrate.api.nvidia.com अधूरा हो (बिना /v1/chat/completions के), तो 405 से बचाने हेतु पूरा करें
+            if (/^https?:\/\/integrate\.api\.nvidia\.com\/?(?:v1\/?)?$/i.test(u)) {
+                return DIRECT_NVIDIA_URL;
+            }
+            return u;
         }
 
         function getUtf8Bytes(str) {
@@ -974,6 +1012,8 @@
 
         function saveSettings() {
             try {
+                state.nvidiaEndpoint = normalizeNvidiaEndpointUrl(state.nvidiaEndpoint);
+                if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = state.nvidiaEndpoint;
                 localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
                     provider: state.provider,
                     keys: state.keys,
@@ -998,24 +1038,25 @@
                     if (parsed.keys) Object.assign(state.keys, parsed.keys);
                     if (parsed.models) Object.assign(state.models, parsed.models);
                     if (parsed.customModels) Object.assign(state.customModels, parsed.customModels);
-                    if (parsed.nvidiaEndpoint) state.nvidiaEndpoint = String(parsed.nvidiaEndpoint).trim();
+                    if (parsed.nvidiaEndpoint) state.nvidiaEndpoint = normalizeNvidiaEndpointUrl(parsed.nvidiaEndpoint);
                     if (parsed.nvidiaReasoningEffort) state.nvidiaReasoningEffort = String(parsed.nvidiaReasoningEffort);
                     if (typeof parsed.nvidiaStream === "boolean") state.nvidiaStream = parsed.nvidiaStream;
                 } else {
-                    // Migrate saved keys from v1 while keeping NVIDIA Kimi K3.1 Pro active by default
-                    var legacyRaw = localStorage.getItem(STORAGE_KEY_SETTINGS_LEGACY);
-                    if (legacyRaw) {
-                        var legacyParsed = JSON.parse(legacyRaw);
-                        if (legacyParsed && legacyParsed.keys) {
-                            ["gemini", "openrouter", "groq", "claude"].forEach(function (k) {
-                                if (legacyParsed.keys[k]) state.keys[k] = legacyParsed.keys[k];
-                            });
-                        }
-                    }
+                    // पुराने वर्ज़न (v3/v2) की API Keys सुरक्षित रूप से लाएँ और नया CF Worker URL डिफ़ॉल्ट रखें
+                    ["ug_t2c_studio_settings_v3", "ug_t2c_studio_settings_v2"].some(function (oldKey) {
+                        var oldRaw = localStorage.getItem(oldKey);
+                        if (!oldRaw) return false;
+                        try {
+                            var oldObj = JSON.parse(oldRaw);
+                            if (oldObj && oldObj.keys) Object.assign(state.keys, oldObj.keys);
+                            if (oldObj && oldObj.models) Object.assign(state.models, oldObj.models);
+                        } catch (e) {}
+                        return true;
+                    });
+                    state.nvidiaEndpoint = CF_NVIDIA_WORKER_URL;
                 }
                 if (!state.keys.nvidia) state.keys.nvidia = DEFAULT_NVIDIA_KEY;
                 if (!state.models.nvidia) state.models.nvidia = "moonshotai/kimi-k3.1-pro";
-                // Auto-import Gemini Key if user already saved one in Cloud Uploader on same origin
                 if (!state.keys.gemini) {
                     for (var i = 0; i < SHARED_GEMINI_KEYS.length; i++) {
                         var k = String(localStorage.getItem(SHARED_GEMINI_KEYS[i]) || "").trim();
@@ -1136,7 +1177,7 @@
                 els.nvidiaEndpointWrap.classList.toggle("hidden", state.provider !== "nvidia");
             }
             if (els.inputNvidiaEndpoint) {
-                els.inputNvidiaEndpoint.value = state.nvidiaEndpoint || "https://integrate.api.nvidia.com/v1/chat/completions";
+                els.inputNvidiaEndpoint.value = state.nvidiaEndpoint || CF_NVIDIA_WORKER_URL;
             }
             if (els.selectNvidiaReasoning) {
                 els.selectNvidiaReasoning.value = state.nvidiaReasoningEffort || "low";
@@ -1225,183 +1266,397 @@
                 roleRule,
                 featName ? ("PREFERRED FEATURE NAME: " + featName) : "Choose a clean descriptive feature name based on the user's request.",
                 "",
-                "=== OUTPUT RULE ===",
-                "Return ONLY the clean, complete, runnable code with NO conversational intro, NO explanation before or after the code, and NO placeholders ('// ...' or '// TODO')."
+                "RETURN ONLY RAW CODE (no markdown ``` fences, no conversational explanation before or after the code)."
             ].join("\n");
         }
 
-        function buildUserPrompt() {
-            var userReq = els.textareaPrompt.value.trim();
+        function buildUserMessage(promptText) {
             var isUpdate = els.selectActionKind.value === "update";
             var existingCode = els.textareaExistingCode.value.trim();
-
             if (isUpdate && existingCode) {
                 return [
-                    "TASK: UPDATE THE EXISTING UNLIMITED GYAN FEATURE CODE BELOW.",
-                    "IMPORTANT: Keep the SAME window.__UG_...__ guard key (or bump version cleanly within the same feature family) and style ID so Cloud Uploader updates the existing feature in-place instead of creating a duplicate.",
-                    "",
+                    "TASK: UPDATE EXISTING UNLIMITED GYAN FEATURE IN-PLACE.",
+                    "Keep the EXACT same window.__UG_...__ guard variable name and init... function name from the existing code so Cloud Uploader updates the existing chip instead of creating a duplicate.",
                     "REQUESTED CHANGES:",
-                    userReq,
+                    promptText,
                     "",
-                    "EXISTING CODE TO UPDATE:",
+                    "EXISTING CODE TO MODIFY:",
                     existingCode
                 ].join("\n");
             }
-            return "USER REQUEST:\n" + userReq;
+            return [
+                "TASK: CREATE NEW UNLIMITED GYAN FEATURE.",
+                "USER REQUIREMENT:",
+                promptText
+            ].join("\n");
         }
 
         // ============================================================
-        // 4. MULTI-PROVIDER AI API CALLER (Gemini, OpenRouter, Groq, Claude, UG Proxy)
+        // 4. CODE CLEANER & 6-POINT CLOUD UPLOADER VALIDATOR
         // ============================================================
-        function parseSseOrJsonGemini(rawText) {
-            var textOut = "";
-            if (rawText.indexOf("data:") !== -1) {
-                rawText.split(/\r?\n/).forEach(function (line) {
-                    var tr = line.trim();
-                    if (tr.indexOf("data:") !== 0) return;
-                    var dataStr = tr.slice(5).trim();
-                    if (!dataStr || dataStr === "[DONE]") return;
+        function stripMarkdownFences(raw) {
+            var s = String(raw || "").trim();
+            if (/^```[a-zA-Z0-9_-]*\s*\n/.test(s)) {
+                s = s.replace(/^```[a-zA-Z0-9_-]*\s*\n/, "");
+            }
+            if (/\n```\s*$/.test(s)) {
+                s = s.replace(/\n```\s*$/, "");
+            }
+            var firstTag = s.search(/<(?:!doctype|html|style|script|div)\b/i);
+            if (firstTag > 0 && firstTag < 400 && !/[{};]/.test(s.slice(0, firstTag))) {
+                s = s.slice(firstTag);
+            }
+            var lastClose = Math.max(
+                s.toLowerCase().lastIndexOf(END_SC),
+                s.toLowerCase().lastIndexOf("</html>"),
+                s.toLowerCase().lastIndexOf(END_ST)
+            );
+            if (lastClose !== -1) {
+                var after = s.slice(lastClose).replace(/^<\/(?:script|html|style)>/i, "").trim();
+                if (after && !after.startsWith("<")) {
+                    s = s.slice(0, lastClose + (s.slice(lastClose).match(/^<\/(?:script|html|style)>/i)[0].length));
+                }
+            }
+            return s.trim();
+        }
+
+        function extractStyleAndScriptParts(rawCode) {
+            var s = String(rawCode || "").trim();
+            var styleRe = new RegExp(OPEN_ST + "\\b[^>]*>([\\s\\S]*?)" + END_ST, "gi");
+            var scriptRe = new RegExp(OPEN_SC + "\\b([^>]*)>([\\s\\S]*?)" + END_SC, "gi");
+
+            var cssParts = [];
+            var jsParts = [];
+            var moduleScripts = 0;
+
+            var m;
+            while ((m = styleRe.exec(s)) !== null) {
+                if (m[1] && m[1].trim()) cssParts.push(m[1].trim());
+            }
+            while ((m = scriptRe.exec(s)) !== null) {
+                var attrs = String(m[1] || "");
+                if (/\bsrc\s*=/i.test(attrs)) continue;
+                if (/\btype\s*=\s*["']module["']/i.test(attrs)) moduleScripts++;
+                if (m[2] && m[2].trim()) jsParts.push(m[2].trim());
+            }
+
+            if (cssParts.length === 0 && jsParts.length === 0 && s.length > 0) {
+                var looksCss = !/\b(?:function|const|let|var|window\.|document\.|return|=>)\b/.test(s) &&
+                    /[.#@a-zA-Z0-9_-][^{]*\{[^}]*:[^}]*\}/.test(s);
+                if (looksCss) cssParts.push(s);
+                else jsParts.push(s);
+            }
+
+            return {
+                css: cssParts.join("\n\n"),
+                js: jsParts.join("\n\n"),
+                moduleScripts: moduleScripts
+            };
+        }
+
+        function detectUploaderFeatureMeta(css, js) {
+            var combined = String(css || "").slice(0, 3000) + "\n" + String(js || "").slice(0, 6000);
+            var guardMatch = combined.match(/window\.(__UG_[A-Z0-9_]+__)/);
+            if (guardMatch && guardMatch[1]) {
+                return { detected: true, key: guardMatch[1] };
+            }
+            var fnMatch = combined.match(/function\s+(init[A-Za-z0-9_]{4,55})\s*\(/);
+            if (fnMatch && fnMatch[1]) {
+                return { detected: true, key: fnMatch[1] + "()" };
+            }
+            var styleMatch = String(css || "").match(/id\s*=\s*["'](ug-[a-z0-9_-]+)["']/i);
+            if (styleMatch && styleMatch[1]) {
+                return { detected: true, key: "#" + styleMatch[1] };
+            }
+            return { detected: false, key: "Generic Custom Feature" };
+        }
+
+        function setCheckPill(el, ok, label) {
+            if (!el) return;
+            el.className = "px-2.5 py-2 rounded-xl border font-bold " +
+                (ok
+                    ? "bg-emerald-950/60 border-emerald-500/45 text-emerald-200"
+                    : "bg-rose-950/65 border-rose-500/55 text-rose-200");
+            el.textContent = (ok ? "✅ " : "❌ ") + label;
+        }
+
+        function validateCodeForCloudUploader(rawCode) {
+            var code = String(rawCode || "").trim();
+            var lines = code ? code.split("\n").length : 0;
+            var bytes = getUtf8Bytes(code);
+            els.codeMetaBadge.textContent = lines + " Lines • " + formatKB(bytes);
+
+            if (!code) {
+                [els.chkV8, els.chkGuard, els.chkReact, els.chkForbid, els.chkTags, els.chkReady].forEach(function (el, idx) {
+                    var labels = ["1. V8 JS Syntax", "2. Shield Auto-Detect", "3. React & Login Safe", "4. No Alert / Import", "5. Tag & Script Safe", "6. Uploader Ready"];
+                    el.className = "px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold";
+                    el.textContent = "⏳ " + labels[idx];
+                });
+                els.validatorDetails.classList.add("hidden");
+                els.uploaderDetectBar.classList.add("hidden");
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "तैयार";
+                els.btnCopyForUploader.disabled = true;
+                els.btnSandboxPreview.disabled = true;
+                els.btnDownloadFile.disabled = true;
+                els.btnAiRepairNow.disabled = true;
+                state.lastValidation = null;
+                return null;
+            }
+
+            var parts = extractStyleAndScriptParts(code);
+            var errors = [];
+            var warnings = [];
+
+            // 1. V8 JS Syntax Check
+            var v8Ok = true;
+            if (parts.js) {
+                try {
+                    new Function(parts.js);
+                } catch (err) {
+                    v8Ok = false;
+                    errors.push("V8 Syntax Error: " + (err && err.message ? err.message : String(err)));
+                }
+            } else if (!parts.css) {
+                v8Ok = false;
+                errors.push("कोड में कोई वैध JavaScript या CSS नहीं मिला।");
+            }
+
+            // 2. Shield Auto-Detect Guard Check
+            var meta = detectUploaderFeatureMeta(parts.css, parts.js);
+            var guardOk = meta.detected || state.targetMode === "page";
+            if (!guardOk) {
+                warnings.push("सुझाव: JS में 'if (window.__UG_MY_FEATURE_V1__) return; window.__UG_MY_FEATURE_V1__ = true;' जोड़ें ताकि Cloud Uploader इसे ऑटो-पहचान सके।");
+            }
+
+            // 3. React & Main Firebase Lock Safety
+            var reactOk = true;
+            if (/ReactDOM\.(?:createRoot|render)\s*\(/.test(parts.js) && state.targetMode !== "page") {
+                reactOk = false;
+                errors.push("ReactDOM.createRoot/render मिला — यह मुख्य वेबसाइट को ओवरराइट कर देगा।");
+            }
+            if (/getElementById\(\s*["']root["']\s*\)\.innerHTML\s*=/.test(parts.js) && state.targetMode !== "page") {
+                reactOk = false;
+                errors.push("#root.innerHTML को बदलना वर्जित है — document.body में अलग कंटेनर जोड़ें।");
+            }
+            if (/\bfirebase\.initializeApp\s*\(/.test(parts.js) && state.targetMode !== "page") {
+                reactOk = false;
+                errors.push("सीधे firebase.initializeApp() न चलाएँ — window.loadFirebaseCoreModules() का उपयोग करें।");
+            }
+
+            // 4. Forbidden Patterns (ES6 import/export, alert/confirm/prompt)
+            var forbidOk = true;
+            if (/^\s*(?:import|export)\b/m.test(parts.js) || parts.moduleScripts > 0) {
+                forbidOk = false;
+                errors.push("ES6 import/export मिला — Cloud Uploader इसे new Function() से ब्लॉक कर देगा।");
+            }
+            if (/\b(?:window\.)?(?:alert|confirm|prompt)\s*\(/.test(parts.js)) {
+                forbidOk = false;
+                errors.push("alert()/confirm()/prompt() मिला — इसकी जगह कस्टम टोस्ट/मॉडल उपयोग करें।");
+            }
+
+            // 5. Tag & Script Balance Check
+            var tagsOk = true;
+            var openScCount = (code.match(new RegExp(OPEN_SC + "\\b", "gi")) || []).length;
+            var closeScCount = (code.match(new RegExp(END_SC, "gi")) || []).length;
+            var openStCount = (code.match(new RegExp(OPEN_ST + "\\b", "gi")) || []).length;
+            var closeStCount = (code.match(new RegExp(END_ST, "gi")) || []).length;
+            if (openScCount !== closeScCount || openStCount !== closeStCount) {
+                tagsOk = false;
+                errors.push("HTML टैग असंतुलित हैं (<script>: " + openScCount + "/" + closeScCount + ", <style>: " + openStCount + "/" + closeStCount + ")।");
+            }
+            if (state.targetMode === "shield" && /<!doctype\s+html|<html\b|<body\b/i.test(code)) {
+                tagsOk = false;
+                errors.push("Shield Direct Paste मोड में <!DOCTYPE>/<html>/<body> नहीं होना चाहिए — केवल <style> व <script> रखें।");
+            }
+
+            // 6. Overall Ready
+            var readyOk = v8Ok && reactOk && forbidOk && tagsOk;
+
+            setCheckPill(els.chkV8, v8Ok, "1. V8 JS Syntax");
+            setCheckPill(els.chkGuard, guardOk, "2. Shield Auto-Detect");
+            setCheckPill(els.chkReact, reactOk, "3. React & Login Safe");
+            setCheckPill(els.chkForbid, forbidOk, "4. No Alert / Import");
+            setCheckPill(els.chkTags, tagsOk, "5. Tag & Script Safe");
+            setCheckPill(els.chkReady, readyOk, "6. Uploader Ready");
+
+            els.uploaderDetectBar.classList.remove("hidden");
+            els.detectedGuardLabel.textContent = meta.key;
+            els.detectedPartsLabel.textContent =
+                (parts.css ? ("CSS: " + formatKB(getUtf8Bytes(parts.css))) : "No CSS") +
+                " • " +
+                (parts.js ? ("JS: " + formatKB(getUtf8Bytes(parts.js))) : "No JS");
+
+            if (errors.length > 0) {
+                els.validatorDetails.className = "p-3 rounded-xl border bg-rose-950/75 border-rose-500/60 text-rose-200 text-xs font-bold leading-relaxed space-y-1";
+                els.validatorDetails.innerHTML = errors.map(function (e) {
+                    return '<div>❌ ' + e.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</div>';
+                }).join("");
+                els.validatorDetails.classList.remove("hidden");
+
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-rose-500/20 text-rose-200 border border-rose-400/50 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "❌ " + errors.length + " Error(s)";
+            } else if (warnings.length > 0) {
+                els.validatorDetails.className = "p-3 rounded-xl border bg-amber-950/65 border-amber-500/50 text-amber-200 text-xs font-bold leading-relaxed space-y-1";
+                els.validatorDetails.innerHTML = warnings.map(function (w) {
+                    return '<div>⚠️ ' + w.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</div>';
+                }).join("");
+                els.validatorDetails.classList.remove("hidden");
+
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "✅ 0 Errors (Ready)";
+            } else {
+                els.validatorDetails.className = "p-3 rounded-xl border bg-emerald-950/60 border-emerald-500/45 text-emerald-200 text-xs font-bold";
+                els.validatorDetails.textContent = "✅ 6/6 Checks Passed! यह कोड सीधे Cloud Uploader में पेस्ट करने के लिए 100% सुरक्षित है।";
+                els.validatorDetails.classList.remove("hidden");
+
+                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 px-2.5 py-1 rounded-full";
+                els.codeVerdictBadge.textContent = "✅ 0 Errors (100% Safe)";
+            }
+
+            els.btnCopyForUploader.disabled = !readyOk;
+            els.btnSandboxPreview.disabled = !v8Ok;
+            els.btnDownloadFile.disabled = !readyOk;
+            els.btnAiRepairNow.disabled = readyOk;
+
+            state.lastValidation = {
+                ok: readyOk,
+                v8Ok: v8Ok,
+                errors: errors,
+                warnings: warnings,
+                parts: parts,
+                meta: meta
+            };
+            return state.lastValidation;
+        }
+
+        // ============================================================
+        // 5. MULTI-PROVIDER AI API CALLER (WITH NVIDIA 405/CORS AUTO-FALLBACK)
+        // ============================================================
+        async function readNvidiaSseStream(response) {
+            if (!response.body || typeof response.body.getReader !== "function") {
+                var plainTxt = await response.text();
+                return parseSseOrJsonText(plainTxt);
+            }
+            var reader = response.body.getReader();
+            var decoder = new TextDecoder("utf-8");
+            var buffer = "";
+            var fullContent = "";
+            var chunkCount = 0;
+
+            while (true) {
+                var step = await reader.read();
+                if (step.done) break;
+                buffer += decoder.decode(step.value, { stream: true });
+                var lines = buffer.split(/\r?\n/);
+                buffer = lines.pop() || "";
+
+                for (var i = 0; i < lines.length; i++) {
+                    var line = lines[i].trim();
+                    if (!line || line.indexOf("data:") !== 0) continue;
+                    var dataStr = line.slice(5).trim();
+                    if (dataStr === "[DONE]") continue;
                     try {
-                        var j = JSON.parse(dataStr);
-                        var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
-                        parts.forEach(function (p) {
-                            if (p && !p.thought && typeof p.text === "string") textOut += p.text;
-                        });
+                        var json = JSON.parse(dataStr);
+                        var delta = json && json.choices && json.choices[0] && json.choices[0].delta;
+                        if (delta && typeof delta.content === "string") {
+                            fullContent += delta.content;
+                            chunkCount++;
+                            if (chunkCount % 12 === 0) {
+                                setGenStatus("⚡ Kimi K3.1 Pro लाइव कोड लिख रहा है… (" + formatKB(getUtf8Bytes(fullContent)) + ")", "info");
+                            }
+                        }
+                    } catch (e) {}
+                }
+            }
+            if (buffer.trim()) {
+                fullContent += parseSseOrJsonText(buffer);
+            }
+            return fullContent;
+        }
+
+        function parseSseOrJsonText(rawText) {
+            var s = String(rawText || "").trim();
+            if (!s) return "";
+            if (s.indexOf("data:") !== -1) {
+                var out = "";
+                s.split(/\r?\n/).forEach(function (ln) {
+                    var tr = ln.trim();
+                    if (tr.indexOf("data:") !== 0) return;
+                    var d = tr.slice(5).trim();
+                    if (!d || d === "[DONE]") return;
+                    try {
+                        var j = JSON.parse(d);
+                        var c = j && j.choices && j.choices[0] && ((j.choices[0].delta && j.choices[0].delta.content) || (j.choices[0].message && j.choices[0].message.content));
+                        if (typeof c === "string") out += c;
                     } catch (e) {}
                 });
-            } else {
-                var parsed = JSON.parse(rawText);
-                var parts0 = (parsed.candidates && parsed.candidates[0] && parsed.candidates[0].content && parsed.candidates[0].content.parts) || [];
-                parts0.forEach(function (p) {
-                    if (p && !p.thought && typeof p.text === "string") textOut += p.text;
-                });
+                if (out) return out;
             }
-            return textOut.trim();
+            try {
+                var obj = JSON.parse(s);
+                return (obj && obj.choices && obj.choices[0] && obj.choices[0].message && obj.choices[0].message.content) || "";
+            } catch (e) {
+                return "";
+            }
         }
 
-        async function callActiveAiProvider(systemPrompt, userPrompt) {
+        async function postNvidiaWithEndpoint(targetUrl, apiKey, payload, useStream) {
+            var resp = await fetch(targetUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + apiKey,
+                    "Accept": useStream ? "text/event-stream" : "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (resp.status === 405) {
+                var e405 = new Error(
+                    "HTTP 405 (Method Not Allowed): '" + targetUrl + "' अभी POST रिक्वेस्ट स्वीकार नहीं कर रहा है। " +
+                    "समाधान: ऊपर हरा 'Cloudflare CORS Proxy कॉपी करें' बटन दबाएँ → Cloudflare Dashboard में 'uploader-launcher' Worker के Edit Code में वह कोड पेस्ट करके Deploy करें (यह GET पर आपकी साइट और POST पर NVIDIA Kimi K3.1 Pro दोनों चलाएगा)!"
+                );
+                e405.httpStatus = 405;
+                throw e405;
+            }
+            if (!resp.ok) {
+                var errBody = await resp.text().catch(function () { return ""; });
+                throw new Error("NVIDIA NIM त्रुटि (HTTP " + resp.status + "): " + errBody.slice(0, 220));
+            }
+            var contentType = (resp.headers && resp.headers.get("content-type")) || "";
+            if (useStream && contentType.indexOf("application/json") === -1) {
+                return await readNvidiaSseStream(resp);
+            }
+            var rawBody = await resp.text();
+            return parseSseOrJsonText(rawBody);
+        }
+
+        async function callSelectedAiProvider(systemPrompt, userPrompt) {
             var provider = state.provider;
-            var apiKey = getActiveApiKey();
             var model = getActiveModelId();
+            var apiKey = getActiveApiKey();
 
-            if (PROVIDERS[provider].needsKey && !apiKey) {
-                throw new Error(PROVIDERS[provider].name + " की API Key खाली है! कृपया ऊपर स्टेप 1 में Free API Key डालें या 'UG Free Proxy' चुनें।");
-            }
             if (!model) {
-                throw new Error("कृपया एक वैध AI Model चुनें या Custom Model ID लिखें।");
+                throw new Error("कृपया एक वैध AI Model चुनें या Custom Model ID दर्ज करें।");
             }
-
-            if (provider === "gemini") {
-                var geminiModelsToTry = [model, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].filter(function (v, idx, arr) {
-                    return v && arr.indexOf(v) === idx;
-                });
-                var lastErr = "";
-                for (var i = 0; i < geminiModelsToTry.length; i++) {
-                    var gm = geminiModelsToTry[i];
-                    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(gm) + ":generateContent?key=" + encodeURIComponent(apiKey);
-                    var payload = {
-                        systemInstruction: { parts: [{ text: systemPrompt }] },
-                        contents: [{
-                            role: "user",
-                            parts: state.attachedImageDataUrl
-                                ? [
-                                    { text: userPrompt },
-                                    {
-                                        inlineData: {
-                                            mimeType: state.attachedImageMime || "image/png",
-                                            data: state.attachedImageDataUrl.split(",")[1] || ""
-                                        }
-                                    }
-                                ]
-                                : [{ text: userPrompt }]
-                        }],
-                        generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
-                    };
-                    var resp = await fetch(url, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload)
-                    });
-                    if (resp.ok) {
-                        var out = parseSseOrJsonGemini(await resp.text());
-                        if (out) return { text: out, usedModel: gm };
-                    } else {
-                        var errTxt = "";
-                        try {
-                            var ej = await resp.json();
-                            errTxt = (ej && ej.error && ej.error.message) || ("HTTP " + resp.status);
-                        } catch (e) {
-                            errTxt = "HTTP " + resp.status;
-                        }
-                        lastErr = gm + ": " + errTxt;
-                        if (resp.status === 400 || resp.status === 401 || resp.status === 403) break;
-                    }
-                }
-                throw new Error("Gemini API त्रुटि — " + (lastErr || "कोई उत्तर नहीं मिला।"));
-            }
-
-            if (provider === "ug_proxy") {
-                var proxyModels = [model, "gemini-2.5-flash", "gemini-2.5-flash-lite"].filter(function (v, idx, arr) {
-                    return v && arr.indexOf(v) === idx;
-                });
-                var lastProxyErr = "";
-                for (var p = 0; p < proxyModels.length; p++) {
-                    var pm = proxyModels[p];
-                    var pPayload = {
-                        systemInstruction: { parts: [{ text: systemPrompt }] },
-                        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-                        generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
-                    };
-                    var pResp = await fetch(CF_GEMINI_PROXY, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ model: pm, payload: pPayload })
-                    });
-                    if (pResp.ok) {
-                        var pOut = parseSseOrJsonGemini(await pResp.text());
-                        if (pOut) return { text: pOut, usedModel: pm + " (UG Proxy)" };
-                    } else {
-                        lastProxyErr = pm + ": HTTP " + pResp.status;
-                    }
-                }
-                throw new Error("UG Free Proxy त्रुटि — " + (lastProxyErr || "सर्वर से जवाब नहीं मिला। कृपया अपनी Free Gemini Key उपयोग करें।"));
-            }
-
-            if (provider === "openrouter") {
-                var orResp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": "Bearer " + apiKey,
-                        "HTTP-Referer": window.location.origin || "https://unlimited-gyan.local",
-                        "X-Title": "Unlimited Gyan AI Text-to-Code Studio"
-                    },
-                    body: JSON.stringify({
-                        model: model,
-                        temperature: 0.15,
-                        max_tokens: 8192,
-                        messages: [
-                            { role: "system", content: systemPrompt },
-                            { role: "user", content: userPrompt }
-                        ]
-                    })
-                });
-                var orJson = await orResp.json().catch(function () { return {}; });
-                if (!orResp.ok) {
-                    throw new Error("OpenRouter त्रुटि: " + ((orJson.error && orJson.error.message) || ("HTTP " + orResp.status)));
-                }
-                var orText = orJson && orJson.choices && orJson.choices[0] && orJson.choices[0].message && orJson.choices[0].message.content;
-                if (!orText) throw new Error("OpenRouter से खाली उत्तर मिला।");
-                return { text: String(orText).trim(), usedModel: model };
+            if (PROVIDERS[provider].needsKey && !apiKey) {
+                throw new Error(PROVIDERS[provider].name + " की API Key खाली है। ऊपर API Key डालें या 'UG Free Proxy' चुनें।");
             }
 
             if (provider === "nvidia") {
-                var nvUrl = String(state.nvidiaEndpoint || (els.inputNvidiaEndpoint && els.inputNvidiaEndpoint.value) || "https://integrate.api.nvidia.com/v1/chat/completions").trim();
-                var useStream = state.nvidiaStream !== false;
-                var reasoningEffort = state.nvidiaReasoningEffort || "low";
+                var rawEndpoint = (els.inputNvidiaEndpoint && els.inputNvidiaEndpoint.value.trim()) || state.nvidiaEndpoint || CF_NVIDIA_WORKER_URL;
+                var endpointUrl = normalizeNvidiaEndpointUrl(rawEndpoint);
+                if (endpointUrl !== rawEndpoint && els.inputNvidiaEndpoint) {
+                    els.inputNvidiaEndpoint.value = endpointUrl;
+                    state.nvidiaEndpoint = endpointUrl;
+                    saveSettings();
+                }
 
-                // Build Kimi K3.1 Pro compatible multimodal/text user content
-                var nvUserContent = state.attachedImageDataUrl
+                var reasoningEffort = (els.selectNvidiaReasoning && els.selectNvidiaReasoning.value) || state.nvidiaReasoningEffort || "low";
+                var useStream = els.chkNvidiaStream ? els.chkNvidiaStream.checked : true;
+
+                var userContentPayload = state.attachedImageDataUrl
                     ? [
                         { type: "text", text: userPrompt },
                         { type: "image_url", image_url: { url: state.attachedImageDataUrl } }
@@ -1412,122 +1667,244 @@
                     model: model,
                     messages: [
                         { role: "system", content: systemPrompt },
-                        { role: "user", content: nvUserContent }
+                        { role: "user", content: userContentPayload }
                     ],
                     max_tokens: 16384,
                     seed: 0,
                     stream: useStream
                 };
-
-                // Include reasoning_effort for Kimi K3.1 Pro & reasoning models
                 if (/kimi-k3|nemotron|glm/i.test(model)) {
                     nvPayload.reasoning_effort = reasoningEffort;
                 }
 
-                var nvResp;
-                try {
-                    nvResp = await fetch(nvUrl, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": "Bearer " + apiKey,
-                            "Accept": useStream ? "text/event-stream" : "application/json"
-                        },
-                        body: JSON.stringify(nvPayload)
-                    });
-                } catch (nvNetErr) {
-                    throw new Error("NVIDIA NIM ब्राउज़र CORS ब्लॉक: Chrome सीधे 'integrate.api.nvidia.com' को ब्लॉक करता है। समाधान: ऊपर हरा 'Cloudflare CORS Proxy कोड कॉपी करें' बटन दबाकर अपने Cloudflare Worker में 1 बार Deploy करें और उसका URL Endpoint बॉक्स में डालें (या तुरंत टेस्ट के लिए Google Gemini / UG Free Proxy चुनें)।");
+                // यदि Cloudflare Worker पर /nvidia बनाम / में से किसी एक पर 405 आए तो दूसरा पथ अपने-आप जाँचें
+                var candidateUrls = [endpointUrl];
+                if (/\.workers\.dev\/nvidia\/?$/i.test(endpointUrl)) {
+                    candidateUrls.push(endpointUrl.replace(/\/nvidia\/?$/i, "/"));
+                } else if (/\.workers\.dev\/?$/i.test(endpointUrl)) {
+                    candidateUrls.push(endpointUrl.replace(/\/?$/, "/nvidia"));
                 }
 
-                if (!nvResp.ok) {
-                    var errRaw = await nvResp.text().catch(function () { return ""; });
-                    var nvErrMsg = "HTTP " + nvResp.status;
+                var lastNvErr = null;
+                for (var cIdx = 0; cIdx < candidateUrls.length; cIdx++) {
+                    var tryUrl = candidateUrls[cIdx];
                     try {
-                        var ej = JSON.parse(errRaw);
-                        nvErrMsg = (ej.error && (ej.error.message || ej.error)) || ej.detail || ej.title || nvErrMsg;
-                    } catch (e) {
-                        if (errRaw) nvErrMsg += " — " + errRaw.slice(0, 160);
+                        var replyTxt = await postNvidiaWithEndpoint(tryUrl, apiKey, nvPayload, useStream);
+                        if (tryUrl !== state.nvidiaEndpoint) {
+                            state.nvidiaEndpoint = tryUrl;
+                            if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = tryUrl;
+                            saveSettings();
+                        }
+                        return replyTxt;
+                    } catch (err) {
+                        lastNvErr = err;
+                        if (err && err.httpStatus === 405 && cIdx < candidateUrls.length - 1) {
+                            continue;
+                        }
+                        break;
                     }
-                    throw new Error("NVIDIA NIM त्रुटि (" + model + "): " + nvErrMsg);
                 }
 
-                var contentType = (nvResp.headers && nvResp.headers.get("content-type")) || "";
-                if (useStream && nvResp.body && contentType.indexOf("application/json") === -1) {
-                    var reader = nvResp.body.getReader();
-                    var decoder = new TextDecoder("utf-8");
-                    var sseBuf = "";
-                    var collectedText = "";
-                    var reasoningChars = 0;
-                    var lastUiTick = 0;
+                var msg = String(lastNvErr && lastNvErr.message ? lastNvErr.message : lastNvErr);
+                var isCorsOrNet = lastNvErr instanceof TypeError || /Failed to fetch|NetworkError|CORS/i.test(msg);
 
-                    while (true) {
-                        var chunk = await reader.read();
-                        if (chunk.done) break;
-                        sseBuf += decoder.decode(chunk.value, { stream: true });
-                        var lines = sseBuf.split(/\r?\n/);
-                        sseBuf = lines.pop() || "";
-
-                        for (var li = 0; li < lines.length; li++) {
-                            var ln = lines[li].trim();
-                            if (!ln || ln.indexOf("data:") !== 0) continue;
-                            var dataPart = ln.slice(5).trim();
-                            if (!dataPart || dataPart === "[DONE]") continue;
-                            try {
-                                var parsedChunk = JSON.parse(dataPart);
-                                var delta = parsedChunk && parsedChunk.choices && parsedChunk.choices[0] && parsedChunk.choices[0].delta;
-                                if (delta) {
-                                    if (typeof delta.content === "string") collectedText += delta.content;
-                                    if (typeof delta.reasoning_content === "string") reasoningChars += delta.reasoning_content.length;
-                                }
-                            } catch (e) {}
-                        }
-
-                        var nowTick = Date.now();
-                        if (nowTick - lastUiTick > 220) {
-                            lastUiTick = nowTick;
-                            setGenStatus(
-                                "⚡ " + model + " (Live Stream): कोड जनरेट हो रहा है… (" +
-                                collectedText.length + " chars" +
-                                (reasoningChars > 0 ? (" • Thinking: " + reasoningChars + " chars") : "") + ")",
-                                "info"
-                            );
-                        }
-                    }
-
-                    if (!collectedText.trim()) throw new Error("NVIDIA NIM Stream से खाली उत्तर मिला।");
-                    return { text: collectedText.trim(), usedModel: model + " (NVIDIA Stream)" };
+                // यदि Direct/Worker URL पर नेटवर्क/CORS आया तो स्वतः Local Proxy (127.0.0.1:8787) आज़माएँ
+                if (isCorsOrNet && endpointUrl !== LOCAL_NVIDIA_PROXY_URL) {
+                    try {
+                        setGenStatus("🔄 Proxy ऑटो-प्रयास (" + LOCAL_NVIDIA_PROXY_URL + ")…", "info");
+                        var resFallback = await postNvidiaWithEndpoint(LOCAL_NVIDIA_PROXY_URL, apiKey, nvPayload, useStream);
+                        state.nvidiaEndpoint = LOCAL_NVIDIA_PROXY_URL;
+                        if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = LOCAL_NVIDIA_PROXY_URL;
+                        saveSettings();
+                        return resFallback;
+                    } catch (localErr) {}
                 }
 
-                var nvJson = await nvResp.json().catch(function () { return {}; });
-                var nvText = nvJson && nvJson.choices && nvJson.choices[0] && nvJson.choices[0].message && nvJson.choices[0].message.content;
-                if (!nvText) throw new Error("NVIDIA NIM से खाली उत्तर मिला।");
-                return { text: String(nvText).trim(), usedModel: model + " (NVIDIA NIM)" };
+                if (isCorsOrNet) {
+                    throw new Error(
+                        "NVIDIA NIM कनेक्शन / CORS त्रुटि: '" + endpointUrl + "' तक पहुँच नहीं हो सकी। " +
+                        "समाधान: (1) ऊपर 'Cloudflare CORS Proxy कॉपी करें' दबाकर अपने uploader-launcher Worker में Deploy करें, या (2) VS Code में 'python nvidia_proxy.py' चलाकर 127.0.0.1:8787 चुनें।"
+                    );
+                }
+                throw lastNvErr;
+            }
+            if (!resp.ok) {
+                var errBody = await resp.text().catch(function () { return ""; });
+                throw new Error("NVIDIA NIM त्रुटि (HTTP " + resp.status + "): " + errBody.slice(0, 220));
+            }
+            if (useStream) {
+                return await readNvidiaSseStream(resp);
+            }
+            var j = await resp.json();
+            return (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+        }
+
+        async function callSelectedAiProvider(systemPrompt, userPrompt) {
+            var provider = state.provider;
+            var model = getActiveModelId();
+            var apiKey = getActiveApiKey();
+
+            if (!model) {
+                throw new Error("कृपया एक वैध AI Model चुनें या Custom Model ID दर्ज करें।");
+            }
+            if (PROVIDERS[provider].needsKey && !apiKey) {
+                throw new Error(PROVIDERS[provider].name + " की API Key खाली है। ऊपर API Key डालें या 'UG Free Proxy' चुनें।");
             }
 
-            if (provider === "groq") {
-                var gResp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            if (provider === "nvidia") {
+                var rawEndpoint = (els.inputNvidiaEndpoint && els.inputNvidiaEndpoint.value.trim()) || state.nvidiaEndpoint || LOCAL_NVIDIA_PROXY_URL;
+                var endpointUrl = normalizeNvidiaEndpointUrl(rawEndpoint);
+                if (endpointUrl !== rawEndpoint && els.inputNvidiaEndpoint) {
+                    els.inputNvidiaEndpoint.value = endpointUrl;
+                    state.nvidiaEndpoint = endpointUrl;
+                    saveSettings();
+                }
+
+                var reasoningEffort = (els.selectNvidiaReasoning && els.selectNvidiaReasoning.value) || state.nvidiaReasoningEffort || "low";
+                var useStream = els.chkNvidiaStream ? els.chkNvidiaStream.checked : true;
+
+                var userContentPayload = state.attachedImageDataUrl
+                    ? [
+                        { type: "text", text: userPrompt },
+                        { type: "image_url", image_url: { url: state.attachedImageDataUrl } }
+                    ]
+                    : userPrompt;
+
+                var nvPayload = {
+                    model: model,
+                    messages: [
+                        { role: "system", content: systemPrompt },
+                        { role: "user", content: userContentPayload }
+                    ],
+                    max_tokens: 16384,
+                    seed: 0,
+                    stream: useStream,
+                    reasoning_effort: reasoningEffort
+                };
+
+                try {
+                    return await postNvidiaWithEndpoint(endpointUrl, apiKey, nvPayload, useStream);
+                } catch (err) {
+                    var msg = String(err && err.message ? err.message : err);
+                    var isCorsOrNet = err instanceof TypeError || /Failed to fetch|NetworkError|CORS/i.test(msg);
+
+                    // यदि Direct URL पर CORS आया तो स्वतः Local Proxy (127.0.0.1:8787) आज़माएँ
+                    if (isCorsOrNet && endpointUrl !== LOCAL_NVIDIA_PROXY_URL) {
+                        try {
+                            setGenStatus("🔄 Direct NVIDIA CORS ब्लॉक मिला — Local Proxy (" + LOCAL_NVIDIA_PROXY_URL + ") पर ऑटो-प्रयास जारी…", "info");
+                            var resFallback = await postNvidiaWithEndpoint(LOCAL_NVIDIA_PROXY_URL, apiKey, nvPayload, useStream);
+                            state.nvidiaEndpoint = LOCAL_NVIDIA_PROXY_URL;
+                            if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = LOCAL_NVIDIA_PROXY_URL;
+                            saveSettings();
+                            return resFallback;
+                        } catch (localErr) {}
+                    }
+
+                    if (isCorsOrNet) {
+                        throw new Error(
+                            "NVIDIA NIM कनेक्शन / CORS त्रुटि: '" + endpointUrl + "' तक पहुँच नहीं हो सकी। " +
+                            "समाधान: (1) ऊपर 'VS Code Local Proxy (nvidia_proxy.py) कॉपी करें' दबाकर VS Code Terminal में 'python nvidia_proxy.py' चलाएँ और Endpoint http://127.0.0.1:8787 रखें, या (2) तुरंत 0-Setup के लिए Google Gemini / UG Free Proxy चुनें।"
+                        );
+                    }
+                    throw err;
+                }
+            }
+
+            if (provider === "gemini") {
+                var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+                var userParts = [{ text: userPrompt }];
+                if (state.attachedImageDataUrl && state.attachedImageMime) {
+                    var b64Data = state.attachedImageDataUrl.split(",")[1] || "";
+                    if (b64Data) {
+                        userParts.push({ inlineData: { mimeType: state.attachedImageMime, data: b64Data } });
+                    }
+                }
+                var resp = await fetch(url, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": "Bearer " + apiKey
-                    },
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        contents: [{ role: "user", parts: userParts }],
+                        generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
+                    })
+                });
+                if (!resp.ok) {
+                    var errTxt = await resp.text().catch(function () { return ""; });
+                    throw new Error("Gemini API त्रुटि (HTTP " + resp.status + "): " + errTxt.slice(0, 220));
+                }
+                var data = await resp.json();
+                var parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+                return parts.map(function (p) { return (p && !p.thought && typeof p.text === "string") ? p.text : ""; }).join("");
+            }
+
+            if (provider === "ug_proxy") {
+                var pResp = await fetch(CF_GEMINI_PROXY, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         model: model,
-                        temperature: 0.15,
-                        max_tokens: 8192,
+                        payload: {
+                            systemInstruction: { parts: [{ text: systemPrompt }] },
+                            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                            generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
+                        }
+                    })
+                });
+                if (!pResp.ok) {
+                    throw new Error("UG Free Proxy त्रुटि (HTTP " + pResp.status + ")");
+                }
+                var rawStream = await pResp.text();
+                if (rawStream.indexOf("data:") !== -1) {
+                    var out = "";
+                    rawStream.split(/\r?\n/).forEach(function (ln) {
+                        var tr = ln.trim();
+                        if (tr.indexOf("data:") !== 0) return;
+                        var ds = tr.slice(5).trim();
+                        if (!ds || ds === "[DONE]") return;
+                        try {
+                            var j = JSON.parse(ds);
+                            var ps = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+                            ps.forEach(function (p) { if (p && !p.thought && typeof p.text === "string") out += p.text; });
+                        } catch (e) {}
+                    });
+                    return out;
+                }
+                var j0 = JSON.parse(rawStream);
+                var ps0 = (j0 && j0.candidates && j0.candidates[0] && j0.candidates[0].content && j0.candidates[0].content.parts) || [];
+                return ps0.map(function (p) { return (p && !p.thought && typeof p.text === "string") ? p.text : ""; }).join("");
+            }
+
+            if (provider === "openrouter" || provider === "groq") {
+                var endpoint = provider === "openrouter"
+                    ? "https://openrouter.ai/api/v1/chat/completions"
+                    : "https://api.groq.com/openai/v1/chat/completions";
+                var headers = {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + apiKey
+                };
+                if (provider === "openrouter") {
+                    headers["HTTP-Referer"] = window.location.origin || "https://unlimitedgyan.app";
+                    headers["X-Title"] = "Unlimited Gyan AI Studio";
+                }
+                var oResp = await fetch(endpoint, {
+                    method: "POST",
+                    headers: headers,
+                    body: JSON.stringify({
+                        model: model,
                         messages: [
                             { role: "system", content: systemPrompt },
                             { role: "user", content: userPrompt }
-                        ]
+                        ],
+                        temperature: 0.15,
+                        max_tokens: 8192
                     })
                 });
-                var gJson = await gResp.json().catch(function () { return {}; });
-                if (!gResp.ok) {
-                    throw new Error("Groq API त्रुटि: " + ((gJson.error && gJson.error.message) || ("HTTP " + gResp.status)));
+                if (!oResp.ok) {
+                    var oErr = await oResp.text().catch(function () { return ""; });
+                    throw new Error(PROVIDERS[provider].name + " त्रुटि (HTTP " + oResp.status + "): " + oErr.slice(0, 220));
                 }
-                var gText = gJson && gJson.choices && gJson.choices[0] && gJson.choices[0].message && gJson.choices[0].message.content;
-                if (!gText) throw new Error("Groq से खाली उत्तर मिला।");
-                return { text: String(gText).trim(), usedModel: model };
+                var oJson = await oResp.json();
+                return (oJson && oJson.choices && oJson.choices[0] && oJson.choices[0].message && oJson.choices[0].message.content) || "";
             }
 
             if (provider === "claude") {
@@ -1547,593 +1924,259 @@
                         messages: [{ role: "user", content: userPrompt }]
                     })
                 });
-                var cJson = await cResp.json().catch(function () { return {}; });
                 if (!cResp.ok) {
-                    throw new Error("Anthropic Claude API त्रुटि: " + ((cJson.error && cJson.error.message) || ("HTTP " + cResp.status)));
+                    var cErr = await cResp.text().catch(function () { return ""; });
+                    throw new Error("Claude API त्रुटि (HTTP " + cResp.status + "): " + cErr.slice(0, 220));
                 }
-                var cBlocks = Array.isArray(cJson.content) ? cJson.content : [];
-                var cText = cBlocks.map(function (b) { return (b && b.type === "text") ? b.text : ""; }).join("\n").trim();
-                if (!cText) throw new Error("Claude API से खाली उत्तर मिला।");
-                return { text: cText, usedModel: model };
+                var cJson = await cResp.json();
+                var cBlocks = (cJson && cJson.content) || [];
+                return cBlocks.map(function (b) { return (b && b.type === "text") ? b.text : ""; }).join("");
             }
 
-            throw new Error("अमान्य AI Provider चुना गया।");
+            throw new Error("अज्ञात AI Provider चुना गया है।");
         }
 
         // ============================================================
-        // 5. SMART AI OUTPUT EXTRACTOR + 6-POINT CLOUD UPLOADER VALIDATOR
+        // 6. GENERATE & AUTO SELF-HEAL PIPELINE
         // ============================================================
-        function extractCleanCodeFromAiText(rawAiText, targetMode) {
-            var txt = String(rawAiText || "").trim();
-            if (!txt) return "";
-
-            // Remove <think>...</think> blocks produced by reasoning models (DeepSeek R1 / QwQ)
-            txt = txt.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-
-            // Extract markdown fenced blocks if present
-            var fences = [];
-            var fenceRe = /```([a-zA-Z0-9_-]*)\s*\r?\n([\s\S]*?)```/g;
-            var m;
-            while ((m = fenceRe.exec(txt)) !== null) {
-                fences.push({ lang: (m[1] || "").toLowerCase(), body: (m[2] || "").trim() });
-            }
-
-            if (fences.length === 1) {
-                var f0 = fences[0];
-                if (targetMode === "shield" && (f0.lang === "js" || f0.lang === "javascript") && f0.body.indexOf(OPEN_SC) === -1) {
-                    txt = OPEN_SC + ">\n" + f0.body + "\n" + END_SC;
-                } else if (targetMode === "shield" && f0.lang === "css" && f0.body.indexOf(OPEN_ST) === -1) {
-                    txt = OPEN_ST + ' id="ug-custom-style">\n' + f0.body + "\n" + END_ST;
-                } else {
-                    txt = f0.body;
-                }
-            } else if (fences.length > 1 && targetMode !== "page") {
-                var cssBlocks = [];
-                var jsBlocks = [];
-                var htmlBlocks = [];
-                fences.forEach(function (f) {
-                    if (f.lang === "css") cssBlocks.push(f.body);
-                    else if (f.lang === "js" || f.lang === "javascript") jsBlocks.push(f.body);
-                    else htmlBlocks.push(f.body);
-                });
-                if (cssBlocks.length || jsBlocks.length) {
-                    var joined = [];
-                    if (cssBlocks.length) joined.push(OPEN_ST + ' id="ug-custom-style">\n' + cssBlocks.join("\n\n") + "\n" + END_ST);
-                    if (htmlBlocks.length) joined.push(htmlBlocks.join("\n\n"));
-                    if (jsBlocks.length) joined.push(OPEN_SC + ">\n" + jsBlocks.join("\n\n") + "\n" + END_SC);
-                    txt = joined.join("\n\n");
-                } else {
-                    txt = htmlBlocks.join("\n\n");
-                }
-            } else if (fences.length > 1 && targetMode === "page") {
-                // Pick the longest HTML block
-                fences.sort(function (a, b) { return b.body.length - a.body.length; });
-                txt = fences[0].body;
-            }
-
-            // In Shield Direct Paste mode, strip accidental <!DOCTYPE>/<html>/<head>/<body> wrappers
-            if (targetMode === "shield" && /<!doctype\s+html|<html\b/i.test(txt)) {
-                var stMatches = txt.match(new RegExp(OPEN_ST + "\\b[^>]*>[\\s\\S]*?" + END_ST, "gi")) || [];
-                var scMatches = txt.match(new RegExp(OPEN_SC + "\\b(?![^>]*\\bsrc=)[^>]*>[\\s\\S]*?" + END_SC, "gi")) || [];
-                if (stMatches.length || scMatches.length) {
-                    txt = stMatches.concat(scMatches).join("\n\n");
-                }
-            }
-
-            return txt.trim();
-        }
-
-        // Exact mirror of Cloud Uploader's smartParsePastedShieldCode()
-        function parseCodeLikeCloudUploader(rawCode) {
-            var str = String(rawCode || "").trim();
-            var cssParts = [];
-            var jsParts = [];
-            var htmlResidual = str;
-
-            var styleRe = new RegExp(OPEN_ST + "\\b[^>]*>([\\s\\S]*?)" + END_ST, "gi");
-            var scriptRe = new RegExp(OPEN_SC + "\\b([^>]*)>([\\s\\S]*?)" + END_SC, "gi");
-
-            if (new RegExp(OPEN_ST + "\\b|" + OPEN_SC + "\\b", "i").test(str)) {
-                htmlResidual = htmlResidual.replace(styleRe, function (_, inner) {
-                    if (inner && inner.trim()) cssParts.push(inner.trim());
-                    return "";
-                });
-                htmlResidual = htmlResidual.replace(scriptRe, function (_, attrs, inner) {
-                    if (/\bsrc\s*=/i.test(attrs || "")) return "";
-                    if (inner && inner.trim()) jsParts.push(inner.trim());
-                    return "";
-                });
-            } else {
-                var looksPureCss = !/\b(?:function|const|let|var|window\.|document\.|return|=>)\b/.test(str) &&
-                    /[.#@a-zA-Z0-9_-][^{]*\{[^}]*:[^}]*\}/.test(str);
-                if (looksPureCss) cssParts.push(str);
-                else if (str) jsParts.push(str);
-                htmlResidual = "";
-            }
-
-            return {
-                css: cssParts.join("\n\n").trim(),
-                js: jsParts.join("\n\n").trim(),
-                htmlResidual: htmlResidual.trim()
-            };
-        }
-
-        function setBadgeCheck(el, ok, label, warnOnly) {
-            if (!el) return;
-            if (ok === null) {
-                el.className = "px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-bold";
-                el.textContent = "⏳ " + label;
-            } else if (ok) {
-                el.className = "px-2.5 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/45 text-emerald-200 font-bold";
-                el.textContent = "✅ " + label;
-            } else if (warnOnly) {
-                el.className = "px-2.5 py-2 rounded-xl bg-amber-950/60 border border-amber-500/45 text-amber-200 font-bold";
-                el.textContent = "⚠️ " + label;
-            } else {
-                el.className = "px-2.5 py-2 rounded-xl bg-rose-950/70 border border-rose-500/55 text-rose-200 font-bold";
-                el.textContent = "❌ " + label;
-            }
-        }
-
-        function validateCodeForCloudUploader(rawCode) {
-            var code = String(rawCode || "").trim();
-            var mode = state.targetMode;
-
-            // Update size & line badge
-            var lineCount = code ? code.split("\n").length : 0;
-            var byteSize = getUtf8Bytes(code);
-            els.codeMetaBadge.textContent = lineCount + " Lines • " + formatKB(byteSize);
-
-            if (!code) {
-                setBadgeCheck(els.chkV8, null, "1. V8 JS Syntax");
-                setBadgeCheck(els.chkGuard, null, "2. Shield Auto-Detect");
-                setBadgeCheck(els.chkReact, null, "3. React & Login Safe");
-                setBadgeCheck(els.chkForbid, null, "4. No Alert / Import");
-                setBadgeCheck(els.chkTags, null, "5. Tag & Script Safe");
-                setBadgeCheck(els.chkReady, null, "6. Uploader Ready");
-                els.validatorDetails.classList.add("hidden");
-                els.uploaderDetectBar.classList.add("hidden");
-                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-full";
-                els.codeVerdictBadge.textContent = "खाली";
-                els.btnCopyForUploader.disabled = true;
-                els.btnCopyForUploader.classList.remove("pulse-ready");
-                els.btnSandboxPreview.disabled = true;
-                els.btnDownloadFile.disabled = true;
-                els.btnAiRepairNow.disabled = true;
-                state.lastValidation = null;
-                return null;
-            }
-
-            var parsed = parseCodeLikeCloudUploader(code);
-            var errors = [];
-            var warnings = [];
-
-            // CHECK 1: V8 JS Syntax Check (exact same check Cloud Uploader uses!)
-            var v8Ok = true;
-            var v8ErrMsg = "";
-            if (parsed.js) {
-                try {
-                    new Function(parsed.js);
-                } catch (err) {
-                    v8Ok = false;
-                    v8ErrMsg = err && err.message ? err.message : String(err);
-                    errors.push("V8 Syntax Error: " + v8ErrMsg);
-                }
-            } else if (!parsed.css) {
-                v8Ok = false;
-                errors.push("कोड में कोई वैध CSS या JavaScript नहीं मिला।");
-            }
-
-            // CHECK 2: Shield Auto-Detect Guard (window.__UG_...__ / initFn / ug-... style id)
-            var guardMatch = parsed.js.match(/window\.(__UG_[A-Z0-9_]+__)/);
-            var initFnMatch = parsed.js.match(/function\s+(init[A-Za-z0-9_]{4,55})\s*\(/);
-            var styleIdMatch = code.match(/id\s*=\s*["'](ug-[a-z0-9_-]{3,45})["']/i);
-            var detectedKey = (guardMatch && guardMatch[1]) || (initFnMatch && initFnMatch[1]) || (styleIdMatch && styleIdMatch[1]) || "";
-            var guardOk = mode === "page" ? true : !!detectedKey;
-            if (!guardOk) {
-                warnings.push("Cloud Uploader के बेहतर Auto-Detect के लिए 'window.__UG_FEATURE_V1__' गार्ड जोड़ना अनुशंसित है।");
-            }
-
-            // CHECK 3: React & Main Login / Firebase Safety
-            var reactSafe = true;
-            if (mode !== "page") {
-                if (/ReactDOM\.(?:createRoot|render)\s*\(/.test(parsed.js)) {
-                    reactSafe = false;
-                    errors.push("ReactDOM.createRoot/render पाया गया — Shield/Patch मोड में यह मुख्य वेबसाइट से टकराएगा।");
-                }
-                if (/document\.body\.innerHTML\s*=/.test(parsed.js) || /getElementById\(\s*["']root["']\s*\)\.innerHTML\s*=/.test(parsed.js)) {
-                    reactSafe = false;
-                    errors.push("document.body.innerHTML या #root.innerHTML ओवरराइट पाया गया — इससे मुख्य वेबसाइट मिट जाएगी!");
-                }
-                if (/\bfirebase\.initializeApp\s*\(/.test(parsed.js)) {
-                    reactSafe = false;
-                    errors.push("सीधा firebase.initializeApp() पाया गया — Permanent Main Lock के साथ window.loadFirebaseCoreModules() उपयोग करें।");
-                }
-            }
-
-            // CHECK 4: Forbidden APIs (alert / confirm / prompt / ES import-export in Shield mode)
-            var forbidOk = true;
-            if (/(?:^|[^\w$.])(?:alert|confirm|prompt)\s*\(/.test(parsed.js)) {
-                forbidOk = false;
-                errors.push("alert() / confirm() / prompt() पाया गया — इसके बजाय कस्टम इन-ऐप टोस्ट/मॉडल उपयोग करें।");
-            }
-            if (mode === "shield" && /^\s*(?:import|export)\b/m.test(parsed.js)) {
-                forbidOk = false;
-                errors.push("Shield Direct Paste मोड में ES 'import'/'export' नहीं चलता (new Function SyntaxError देगा)।");
-            }
-
-            // CHECK 5: Balanced Tags & Clean Format
-            var tagsOk = true;
-            var openScCount = (code.match(new RegExp(OPEN_SC + "\\b", "gi")) || []).length;
-            var closeScCount = (code.match(new RegExp(END_SC, "gi")) || []).length;
-            var openStCount = (code.match(new RegExp(OPEN_ST + "\\b", "gi")) || []).length;
-            var closeStCount = (code.match(new RegExp(END_ST, "gi")) || []).length;
-            if (openScCount !== closeScCount || openStCount !== closeStCount) {
-                tagsOk = false;
-                errors.push("HTML टैग असंतुलित हैं (<script>: " + openScCount + "/" + closeScCount + ", <style>: " + openStCount + "/" + closeStCount + ")।");
-            }
-            if (mode === "shield" && /<!doctype\s+html|<html\b/i.test(code)) {
-                tagsOk = false;
-                errors.push("Shield Direct Paste में <!DOCTYPE html>/<html> नहीं होना चाहिए — केवल <style> + <script> रखें।");
-            }
-
-            // CHECK 6: Overall Uploader Readiness
-            var overallOk = errors.length === 0;
-
-            setBadgeCheck(els.chkV8, v8Ok, "1. V8 JS Syntax");
-            setBadgeCheck(els.chkGuard, guardOk, "2. Shield Auto-Detect", !guardOk);
-            setBadgeCheck(els.chkReact, reactSafe, "3. React & Login Safe");
-            setBadgeCheck(els.chkForbid, forbidOk, "4. No Alert / Import");
-            setBadgeCheck(els.chkTags, tagsOk, "5. Tag & Script Safe");
-            setBadgeCheck(els.chkReady, overallOk, overallOk ? "6. Uploader Ready!" : "6. Fix Required");
-
-            // Show detected Shield metadata bar
-            els.uploaderDetectBar.classList.remove("hidden");
-            els.detectedGuardLabel.textContent = detectedKey || "Auto-Named Feature";
-            els.detectedPartsLabel.textContent =
-                "CSS: " + formatKB(getUtf8Bytes(parsed.css)) + " • JS: " + formatKB(getUtf8Bytes(parsed.js));
-
-            if (errors.length > 0) {
-                els.validatorDetails.className = "p-3 rounded-xl border bg-rose-950/70 border-rose-500/55 text-rose-200 text-xs font-bold leading-relaxed space-y-1";
-                els.validatorDetails.innerHTML = errors.map(function (e) { return "<div>❌ " + escapeHtml(e) + "</div>"; }).join("") +
-                    warnings.map(function (w) { return "<div class='text-amber-200'>⚠️ " + escapeHtml(w) + "</div>"; }).join("");
-                els.validatorDetails.classList.remove("hidden");
-
-                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-rose-500/20 text-rose-200 border border-rose-400/50 px-2.5 py-1 rounded-full";
-                els.codeVerdictBadge.textContent = "❌ " + errors.length + " Error(s)";
-                els.btnCopyForUploader.classList.remove("pulse-ready");
-            } else if (warnings.length > 0) {
-                els.validatorDetails.className = "p-3 rounded-xl border bg-amber-950/60 border-amber-500/45 text-amber-200 text-xs font-bold leading-relaxed space-y-1";
-                els.validatorDetails.innerHTML = "<div>✅ V8 Syntax 100% पास (0 Errors)!</div>" +
-                    warnings.map(function (w) { return "<div>⚠️ " + escapeHtml(w) + "</div>"; }).join("");
-                els.validatorDetails.classList.remove("hidden");
-
-                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 px-2.5 py-1 rounded-full";
-                els.codeVerdictBadge.textContent = "✅ 0 Errors (Ready)";
-                els.btnCopyForUploader.classList.add("pulse-ready");
-            } else {
-                els.validatorDetails.className = "p-3 rounded-xl border bg-emerald-950/60 border-emerald-500/45 text-emerald-200 text-xs font-bold";
-                els.validatorDetails.textContent = "✅ सभी 6/6 Cloud Uploader सुरक्षा जाँच पास! यह कोड सीधे Cloud Uploader में पेस्ट करने के लिए 100% तैयार है।";
-                els.validatorDetails.classList.remove("hidden");
-
-                els.codeVerdictBadge.className = "font-code text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 px-2.5 py-1 rounded-full";
-                els.codeVerdictBadge.textContent = "✅ 0 Errors (6/6 PASS)";
-                els.btnCopyForUploader.classList.add("pulse-ready");
-            }
-
-            els.btnCopyForUploader.disabled = false;
-            els.btnSandboxPreview.disabled = false;
-            els.btnDownloadFile.disabled = false;
-            els.btnAiRepairNow.disabled = false;
-
-            var report = {
-                ok: overallOk,
-                errors: errors,
-                warnings: warnings,
-                parsed: parsed,
-                detectedKey: detectedKey
-            };
-            state.lastValidation = report;
-            return report;
-        }
-
-        function escapeHtml(s) {
-            return String(s || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        // ============================================================
-        // 6. GENERATE & AUTO-REPAIR PIPELINE (ZERO-ERROR GUARANTEE)
-        // ============================================================
-        function setBusy(busy, labelText) {
+        function setBusy(busy) {
             state.isBusy = !!busy;
             els.btnGenerateCode.disabled = !!busy;
-            els.btnAiRepairNow.disabled = !!busy || !els.codeOutputEditor.value.trim();
             if (els.btnTestApi) els.btnTestApi.disabled = !!busy;
-            if (labelText) els.btnGenerateLabel.textContent = labelText;
-            else els.btnGenerateLabel.textContent = "Text से Error-Free Code Generate करें";
+            els.btnGenerateLabel.textContent = busy
+                ? "AI कोड तैयार कर रहा है (कृपया प्रतीक्षा करें)…"
+                : "Text से Error-Free Code Generate करें";
         }
 
-        async function runAiRepairOnCurrentCode(maxRounds) {
-            var rounds = maxRounds || 2;
-            var currentCode = els.codeOutputEditor.value.trim();
-            if (!currentCode) return false;
-
-            var sysPrompt = buildSystemPrompt();
-            for (var r = 1; r <= rounds; r++) {
-                var chk = validateCodeForCloudUploader(currentCode);
-                if (chk && chk.ok) return true;
-
-                var errList = (chk && chk.errors.length) ? chk.errors.join("\n- ") : "Ensure strict V8 syntax & Cloud Uploader Shield compatibility.";
-                setGenStatus("🔧 AI Auto-Repair राउंड " + r + "/" + rounds + " — पकड़े गए एरर ठीक किए जा रहे हैं…", "info");
-
-                var fixPrompt = [
-                    "The code below failed Unlimited Gyan Cloud Uploader V8 validation.",
-                    "FIX ALL OF THESE ERRORS WITHOUT REMOVING FEATURES:",
-                    "- " + errList,
-                    "",
-                    "Return ONLY the complete corrected code (no markdown explanation).",
-                    "",
-                    "CODE TO FIX:",
-                    currentCode
-                ].join("\n");
-
-                var aiRes = await callActiveAiProvider(sysPrompt, fixPrompt);
-                currentCode = extractCleanCodeFromAiText(aiRes.text, state.targetMode);
-                els.codeOutputEditor.value = currentCode;
-                var recheck = validateCodeForCloudUploader(currentCode);
-                if (recheck && recheck.ok) {
-                    setGenStatus("✅ AI Auto-Repair (" + aiRes.usedModel + ") सफल! अब कोड में 0 Errors हैं और Cloud Uploader के लिए 100% तैयार है।", "ok");
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        async function handleGenerateClick() {
-            var req = els.textareaPrompt.value.trim();
-            if (!req) {
-                setGenStatus("⚠️ कृपया पहले लिखें कि आप वेबसाइट में कौन-सा फीचर या अपडेट बनवाना चाहते हैं।", "err");
+        async function runTextToCodePipeline() {
+            var promptText = els.textareaPrompt.value.trim();
+            if (!promptText) {
+                setGenStatus("कृपया पहले लिखें कि वेबसाइट में क्या बनवाना या बदलवाना है।", "err");
                 els.textareaPrompt.focus();
                 return;
             }
 
-            setBusy(true, "AI से कोड बन रहा है…");
-            setGenStatus("🤖 " + PROVIDERS[state.provider].name + " से Cloud Uploader Ready कोड जनरेट हो रहा है…", "info");
+            saveSettings();
+            setBusy(true);
+            setGenStatus("🤖 " + PROVIDERS[state.provider].name + " (" + getActiveModelId() + ") को आर्किटेक्चर नियम भेजे जा रहे हैं…", "info");
 
             try {
                 var sysPrompt = buildSystemPrompt();
-                var usrPrompt = buildUserPrompt();
-                var res = await callActiveAiProvider(sysPrompt, usrPrompt);
-                var cleanCode = extractCleanCodeFromAiText(res.text, state.targetMode);
+                var usrPrompt = buildUserMessage(promptText);
+                var rawReply = await callSelectedAiProvider(sysPrompt, usrPrompt);
+                var cleanCode = stripMarkdownFences(rawReply);
 
                 if (!cleanCode) {
-                    throw new Error("AI से वैध कोड नहीं मिला — कृपया दोबारा प्रयास करें या दूसरा मॉडल चुनें।");
+                    throw new Error("AI से खाली उत्तर मिला। कृपया दोबारा प्रयास करें।");
                 }
 
                 els.codeOutputEditor.value = cleanCode;
                 var check = validateCodeForCloudUploader(cleanCode);
 
-                // Automatic Self-Healing if enabled and any error occurred
                 if (check && !check.ok && els.chkAutoV8Heal.checked) {
-                    var healed = await runAiRepairOnCurrentCode(2);
-                    if (healed) {
-                        saveToHistory(els.inputFeatureName.value.trim() || req.slice(0, 46), els.codeOutputEditor.value, res.usedModel);
-                        showToast("✅ 0-Error कोड तैयार! अब Copy करके Cloud Uploader में Paste करें।");
-                        return;
+                    for (var round = 1; round <= 2; round++) {
+                        setGenStatus("🔧 Auto 0-Error Self-Heal राउंड " + round + "/2 — त्रुटियाँ ठीक की जा रही हैं…", "info");
+                        var repairPrompt = [
+                            "The code you generated failed Unlimited Gyan Cloud Uploader validation with these errors:",
+                            check.errors.join("\n"),
+                            "",
+                            "Fix ALL errors strictly following the system rules and return ONLY the complete repaired code:",
+                            cleanCode
+                        ].join("\n");
+
+                        var fixedReply = await callSelectedAiProvider(sysPrompt, repairPrompt);
+                        var fixedCode = stripMarkdownFences(fixedReply);
+                        if (fixedCode) {
+                            cleanCode = fixedCode;
+                            els.codeOutputEditor.value = cleanCode;
+                            check = validateCodeForCloudUploader(cleanCode);
+                            if (check && check.ok) break;
+                        }
                     }
                 }
 
-                saveToHistory(els.inputFeatureName.value.trim() || req.slice(0, 46), els.codeOutputEditor.value, res.usedModel);
+                addToHistory({
+                    title: els.inputFeatureName.value.trim() || (check && check.meta && check.meta.key) || promptText.slice(0, 42),
+                    prompt: promptText,
+                    code: cleanCode,
+                    provider: PROVIDERS[state.provider].name,
+                    model: getActiveModelId(),
+                    mode: state.targetMode,
+                    ok: !!(check && check.ok),
+                    ts: Date.now()
+                });
 
                 if (check && check.ok) {
-                    setGenStatus("✅ सफलता! (" + res.usedModel + ") — 0 Syntax Errors के साथ Cloud Uploader Ready कोड तैयार है!", "ok");
-                    showToast("✅ 0-Error कोड तैयार है!");
+                    setGenStatus("✅ सफलता! 0 Syntax Errors के साथ कोड तैयार है — अब हरा 'Copy' बटन दबाकर सीधे Cloud Uploader में पेस्ट करें!", "ok");
+                    showToast("✅ Error-Free कोड तैयार! अब Copy दबाकर Cloud Uploader में पेस्ट करें।");
                 } else {
-                    setGenStatus("⚠️ कोड जनरेट हुआ लेकिन कुछ त्रुटियाँ मिलीं — ऊपर 'AI Auto-Fix' दबाकर तुरंत ठीक करें।", "err");
+                    setGenStatus("⚠️ कोड जनरेट हुआ लेकिन कुछ चेतावनी बाकी हैं — ऊपर लाल बॉक्स पढ़ें या 'AI Auto-Fix' दबाएँ।", "err");
                 }
             } catch (err) {
-                setGenStatus("❌ त्रुटि: " + (err && err.message ? err.message : err), "err");
+                setGenStatus("❌ त्रुटि: " + (err && err.message ? err.message : String(err)), "err");
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        async function repairCurrentEditorCode() {
+            var currentCode = els.codeOutputEditor.value.trim();
+            if (!currentCode) return;
+            var check = validateCodeForCloudUploader(currentCode);
+            if (check && check.ok) {
+                showToast("✅ इस कोड में पहले से 0 Errors हैं!");
+                return;
+            }
+
+            setBusy(true);
+            setGenStatus("🔧 AI Auto-Fixer कोड की त्रुटियाँ ठीक कर रहा है…", "info");
+            try {
+                var sysPrompt = buildSystemPrompt();
+                var repairPrompt = [
+                    "Fix ALL syntax and Cloud Uploader compatibility errors in the following code:",
+                    (check && check.errors ? check.errors.join("\n") : "Ensure 0 V8 syntax errors and valid <style> + <script> format."),
+                    "",
+                    "CODE TO FIX:",
+                    currentCode
+                ].join("\n");
+                var reply = await callSelectedAiProvider(sysPrompt, repairPrompt);
+                var fixed = stripMarkdownFences(reply);
+                if (fixed) {
+                    els.codeOutputEditor.value = fixed;
+                    var after = validateCodeForCloudUploader(fixed);
+                    if (after && after.ok) {
+                        setGenStatus("✅ AI Auto-Fix सफल! अब कोड में 0 Errors हैं।", "ok");
+                    } else {
+                        setGenStatus("⚠️ अभी भी कुछ त्रुटि शेष है — कृपया विवरण बॉक्स देखें।", "err");
+                    }
+                }
+            } catch (err) {
+                setGenStatus("❌ Auto-Fix त्रुटि: " + (err && err.message ? err.message : String(err)), "err");
             } finally {
                 setBusy(false);
             }
         }
 
         // ============================================================
-        // 7. LIVE SANDBOX PREVIEW (Simulated Unlimited Gyan Host App)
+        // 7. SANDBOX LIVE PREVIEW
         // ============================================================
-        var pvErrCount = 0;
-
-        function buildSandboxPreviewHtml(userCode, displayMode) {
-            var mode = state.targetMode;
-            if (mode === "page" && /<!doctype\s+html|<html\b/i.test(userCode)) {
-                // Inject runtime error monitor into standalone page
-                var monitor = OPEN_SC + '>(function(){window.addEventListener("error",function(e){window.parent.postMessage({__ugStudioErr:(e.message||"Error")+(e.lineno?(" (Line "+e.lineno+")"):"")},"*");});window.addEventListener("unhandledrejection",function(e){window.parent.postMessage({__ugStudioErr:String(e.reason&&(e.reason.message||e.reason)||"Promise Rejection")},"*");});})();' + END_SC;
-                return userCode.replace(/<head\b[^>]*>/i, function (m) { return m + "\n" + monitor; });
+        function buildSandboxPreviewHtml(userCode) {
+            var code = String(userCode || "").trim();
+            if (/<!doctype\s+html|<html\b/i.test(code)) {
+                return code;
             }
-
-            var parsed = parseCodeLikeCloudUploader(userCode);
-            var safeCss = parsed.css.replace(new RegExp(END_ST, "gi"), "<\\/style>");
-            var safeJs = parsed.js.replace(new RegExp(END_SC, "gi"), "<\\/script>");
-            var modeAttr = displayMode === "mobile" ? "mobile" : "desktop";
-
             return [
                 "<!DOCTYPE html>",
-                '<html lang="hi" data-ug-mode="' + modeAttr + '" class="ug-mode-' + modeAttr + '">',
+                '<html lang="hi" data-ug-mode="' + (state.pvMode === "mobile" ? "mobile" : "desktop") + '">',
                 "<head>",
                 '  <meta charset="UTF-8">',
                 '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
-                "  <title>Unlimited Gyan — Sandbox Preview</title>",
-                '  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">',
+                "  <title>Unlimited Gyan — Live Feature Sandbox</title>",
+                '  <script src="https://cdn.tailwindcss.com">' + END_SC,
+                '  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">',
                 '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">',
-                '  ' + OPEN_SC + '>(function(){var w=console.warn;console.warn=function(){if(typeof arguments[0]==="string"&&arguments[0].indexOf("cdn.tailwindcss.com")!==-1)return;return w.apply(console,arguments);};})();' + END_SC,
-                '  ' + OPEN_SC + ' src="https://cdn.tailwindcss.com">' + END_SC,
-                '  ' + OPEN_SC + '>',
-                '    window.__UG_DISPLAY_MODE__ = "' + modeAttr + '";',
-                '    window.__UG_MAIN_AUTH_OK__ = true;',
+                '  <style>body{margin:0;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;background:#f1f5f9;color:#0f172a;}</style>',
+                '  <script>',
                 '    window.__UG_MAIN_MASTER_EMAIL__ = "unlimitegyantest2.0@gmail.com";',
-                '    window.__UG_MAIN_AUTH_USER__ = { email: "unlimitegyantest2.0@gmail.com", displayName: "Unlimited Gyan Preview" };',
+                '    window.__UG_MAIN_AUTH_OK__ = true;',
                 '    window.addEventListener("error", function (ev) {',
-                '      try { window.parent.postMessage({ __ugStudioErr: (ev.message || "Error") + (ev.lineno ? (" (Line " + ev.lineno + ")") : "") }, "*"); } catch (e) {}',
+                '      try { window.parent.postMessage({ __ugSandboxErr: (ev && ev.message ? ev.message : "Runtime Error") + (ev && ev.lineno ? " (Line " + ev.lineno + ")" : "") }, "*"); } catch (e) {}',
                 '    });',
                 '    window.addEventListener("unhandledrejection", function (ev) {',
-                '      try { window.parent.postMessage({ __ugStudioErr: String(ev.reason && (ev.reason.message || ev.reason) || "Unhandled Rejection") }, "*"); } catch (e) {}',
+                '      try { window.parent.postMessage({ __ugSandboxErr: ev && ev.reason ? (ev.reason.message || String(ev.reason)) : "Unhandled Promise Error" }, "*"); } catch (e) {}',
                 '    });',
                 '  ' + END_SC,
-                '  ' + OPEN_ST + '>',
-                '    body { margin: 0; font-family: "Noto Sans Devanagari", "Inter", Arial, sans-serif; background: #f1f5f9; color: #0f172a; }',
-                '    .mock-shell { display: flex; min-height: 100vh; }',
-                '    .mock-aside { width: 240px; background: #0f172a; color: #e2e8f0; padding: 16px; display: ' + (modeAttr === "mobile" ? "none" : "flex") + '; flex-direction: column; gap: 8px; flex-shrink: 0; }',
-                '    .mock-main { flex: 1; padding: 16px; min-width: 0; }',
-                '  ' + END_ST,
-                '  ' + OPEN_ST + ' id="ug-sandbox-generated-css">',
-                safeCss,
-                '  ' + END_ST,
                 "</head>",
-                '<body data-ug-mode="' + modeAttr + '">',
-                '  <div id="root">',
-                '    <div class="mock-shell">',
-                '      <aside class="mock-aside">',
-                '        <div style="font-size:16px;font-weight:900;color:#38bdf8;margin-bottom:8px;">Unlimited Gyan</div>',
-                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:#1e293b;color:#fff;font-size:13px;font-weight:700;border:none;">🏠 Dashboard</button>',
-                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">📘 RRB PYQ Tests</button>',
-                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">🎯 Mock Test Series</button>',
-                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">🛠️ Test Generator</button>',
-                '        <button type="button" style="text-align:left;padding:9px 12px;border-radius:10px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;border:none;">👑 Admin ID Provider</button>',
+                "<body>",
+                '  <div id="root" class="min-h-screen flex flex-col">',
+                '    <header class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow">',
+                '      <div class="font-black text-sm sm:text-base text-sky-400">Unlimited Gyan Test — Host Preview</div>',
+                '      <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-bold">Logged In: Student / Admin</span>',
+                '    </header>',
+                '    <div class="flex flex-1">',
+                '      <aside class="hidden md:flex w-60 bg-slate-950 text-slate-300 p-4 flex-col gap-2 text-xs font-bold border-r border-slate-800">',
+                '        <div class="px-3 py-2 rounded-lg bg-sky-500/20 text-sky-300">📊 Dashboard</div>',
+                '        <div class="px-3 py-2 rounded-lg">📘 RRB PYQ Tests</div>',
+                '        <div class="px-3 py-2 rounded-lg">⚡ ALP PSYCHO / Mock</div>',
+                '        <div class="px-3 py-2 rounded-lg">✨ Generate Test</div>',
                 '      </aside>',
-                '      <main class="mock-main">',
-                '        <header style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;">',
-                '          <strong style="font-size:15px;color:#0f172a;">Unlimited Gyan Test — Live Sandbox (' + modeAttr.toUpperCase() + ')</strong>',
-                '          <span style="font-size:11px;font-weight:800;background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:999px;">Preview Mode</span>',
-                '        </header>',
-                '        <div style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:18px;padding:20px;">',
-                '          <h2 style="margin:0 0 6px 0;font-size:18px;font-weight:900;">आपका नया Feature इस वेबसाइट वातावरण में लाइव टेस्ट हो रहा है!</h2>',
-                '          <p style="margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.6;">यदि आपने कोई फ्लोटिंग बटन, ड्रॉअर, बैनर या टूल बनाया है, तो वह आपको स्क्रीन पर दिखना और काम करना चाहिए।</p>',
+                '      <main class="flex-1 p-4 sm:p-6 space-y-4">',
+                '        <div class="bg-white rounded-2xl p-5 shadow border border-slate-200">',
+                '          <h2 class="text-base sm:text-lg font-black text-slate-900">आपका नया Feature इस मुख्य वेबसाइट के ऊपर लाइव टेस्ट हो रहा है</h2>',
+                '          <p class="text-xs text-slate-600 mt-1">यदि आपने कोई फ्लोटिंग बटन, टॉप बार, ड्रॉअर या पॉपअप बनवाया है तो वह स्क्रीन पर तुरंत दिखेगा।</p>',
                 '        </div>',
                 '      </main>',
                 '    </div>',
                 '  </div>',
-                parsed.htmlResidual ? ('  <div id="ug-sandbox-extra-html">' + parsed.htmlResidual + "</div>") : "",
-                '  ' + OPEN_SC + '>',
-                '    try {',
-                safeJs,
-                '    } catch (__sbErr) {',
-                '      window.parent.postMessage({ __ugStudioErr: "Runtime Error: " + (__sbErr && __sbErr.message ? __sbErr.message : __sbErr) }, "*");',
-                '    }',
-                '  ' + END_SC,
+                code,
                 "</body>",
                 "</html>"
             ].join("\n");
         }
 
-        function renderSandboxPreview() {
+        function openSandboxPreview() {
             var code = els.codeOutputEditor.value.trim();
             if (!code) return;
-            pvErrCount = 0;
             els.pvErrBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
             els.pvErrBadge.textContent = "✅ 0 Runtime Errors";
             els.pvErrLog.classList.add("hidden");
             els.pvErrLog.textContent = "";
-
             els.pvIframe.style.maxWidth = state.pvMode === "mobile" ? "395px" : "100%";
-            els.btnPvDesktop.className = state.pvMode === "desktop"
-                ? "px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold transition"
-                : "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition";
-            els.btnPvMobile.className = state.pvMode === "mobile"
-                ? "px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold transition"
-                : "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition";
-
-            els.pvIframe.srcdoc = buildSandboxPreviewHtml(code, state.pvMode);
+            els.pvIframe.srcdoc = buildSandboxPreviewHtml(code);
+            els.previewModal.classList.remove("hidden");
         }
-
-        window.addEventListener("message", function (ev) {
-            if (!ev.data || !ev.data.__ugStudioErr || els.previewModal.classList.contains("hidden")) return;
-            pvErrCount++;
-            els.pvErrBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/50";
-            els.pvErrBadge.textContent = "❌ " + pvErrCount + " Runtime Error(s)";
-            els.pvErrLog.textContent = "Sandbox Error: " + String(ev.data.__ugStudioErr);
-            els.pvErrLog.classList.remove("hidden");
-        });
 
         // ============================================================
         // 8. HISTORY MANAGEMENT
         // ============================================================
-        function saveToHistory(title, code, modelName) {
-            if (!code) return;
-            state.history.unshift({
-                id: "h_" + Date.now().toString(36),
-                title: title || "Generated Feature",
-                mode: state.targetMode,
-                model: modelName || getActiveModelId(),
-                code: code,
-                ts: Date.now()
-            });
+        function addToHistory(entry) {
+            state.history.unshift(entry);
             if (state.history.length > 20) state.history = state.history.slice(0, 20);
-            try {
-                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(state.history));
-            } catch (e) {}
-            renderHistoryUI();
+            try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(state.history)); } catch (e) {}
+            renderHistoryBadge();
         }
 
-        function renderHistoryUI() {
+        function renderHistoryBadge() {
             els.historyCountBadge.textContent = String(state.history.length);
+        }
+
+        function renderHistoryModal() {
+            els.historyList.innerHTML = "";
             if (!state.history.length) {
-                els.historyList.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">अभी कोई जनरेट किया हुआ कोड History में नहीं है।</div>';
+                els.historyList.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">अभी तक कोई कोड जनरेट नहीं किया गया है।</div>';
                 return;
             }
-            els.historyList.innerHTML = "";
             state.history.forEach(function (item) {
                 var row = document.createElement("div");
-                row.className = "bg-slate-950/90 border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs";
-                var dateStr = "";
-                try { dateStr = new Date(item.ts).toLocaleString("hi-IN"); } catch (e) {}
+                row.className = "bg-slate-950 border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs";
+                var dt = new Date(item.ts || Date.now()).toLocaleString("hi-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
                 row.innerHTML =
-                    '<div class="min-w-[180px] flex-1 space-y-0.5">' +
-                        '<div class="font-black text-white">' + escapeHtml(item.title) + '</div>' +
-                        '<div class="text-[10.5px] text-slate-400 font-code">' +
-                            escapeHtml(item.mode.toUpperCase()) + ' • ' + escapeHtml(item.model) + ' • ' + formatKB(getUtf8Bytes(item.code)) + ' • ' + escapeHtml(dateStr) +
-                        '</div>' +
+                    '<div class="min-w-[200px] flex-1 space-y-0.5">' +
+                        '<div class="font-black text-white">' + String(item.title || "Feature").replace(/</g, "&lt;") + '</div>' +
+                        '<div class="text-[11px] text-slate-400">' + String(item.provider || "") + ' • ' + dt + '</div>' +
                     '</div>';
-
-                var acts = document.createElement("div");
-                acts.className = "flex items-center gap-1.5";
-
                 var btnLoad = document.createElement("button");
                 btnLoad.type = "button";
-                btnLoad.className = "px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-sky-200 font-bold text-[11px]";
-                btnLoad.textContent = "लोड करें";
+                btnLoad.className = "px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-sky-200 font-extrabold text-xs transition";
+                btnLoad.textContent = "कोड लोड करें";
                 btnLoad.onclick = function () {
-                    els.codeOutputEditor.value = item.code;
-                    validateCodeForCloudUploader(item.code);
+                    els.textareaPrompt.value = item.prompt || "";
+                    els.codeOutputEditor.value = item.code || "";
+                    validateCodeForCloudUploader(item.code || "");
                     els.historyModal.classList.add("hidden");
-                    showToast("History से कोड लोड हो गया!");
+                    showToast("✅ पुराना कोड लोड हो गया!");
                 };
-
-                var btnCp = document.createElement("button");
-                btnCp.type = "button";
-                btnCp.className = "px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/45 text-emerald-200 font-bold text-[11px]";
-                btnCp.textContent = "Copy";
-                btnCp.onclick = function () {
-                    copyTextSafe(item.code, "History कोड कॉपी हो गया!");
-                };
-
-                acts.appendChild(btnLoad);
-                acts.appendChild(btnCp);
-                row.appendChild(acts);
+                row.appendChild(btnLoad);
                 els.historyList.appendChild(row);
             });
         }
 
         // ============================================================
-        // 9. EVENT LISTENERS & BOOTSTRAP
+        // 9. EVENT BINDINGS
         // ============================================================
-        // Provider selection
         els.providerCards.forEach(function (card) {
             card.addEventListener("click", function () {
-                state.provider = card.getAttribute("data-provider");
+                state.provider = card.getAttribute("data-provider") || "nvidia";
                 saveSettings();
                 renderProviderUI();
             });
@@ -2144,9 +2187,9 @@
         });
 
         els.btnToggleKeyEye.addEventListener("click", function () {
-            var isPw = els.inputApiKey.type === "password";
-            els.inputApiKey.type = isPw ? "text" : "password";
-            els.btnToggleKeyEye.innerHTML = isPw ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+            var hidden = els.inputApiKey.type === "password";
+            els.inputApiKey.type = hidden ? "text" : "password";
+            els.btnToggleKeyEye.innerHTML = hidden ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
         });
 
         els.selectModel.addEventListener("change", function () {
@@ -2158,24 +2201,44 @@
 
         els.inputCustomModel.addEventListener("input", function () {
             state.customModels[state.provider] = els.inputCustomModel.value.trim();
-            saveSettings();
             updateProviderStatusPill();
         });
 
         if (els.inputNvidiaEndpoint) {
             els.inputNvidiaEndpoint.addEventListener("input", function () {
                 state.nvidiaEndpoint = els.inputNvidiaEndpoint.value.trim();
-                saveSettings();
             });
         }
-
+        if (els.btnSetCfWorkerUrl) {
+            els.btnSetCfWorkerUrl.addEventListener("click", function () {
+                state.nvidiaEndpoint = CF_NVIDIA_WORKER_URL;
+                if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = CF_NVIDIA_WORKER_URL;
+                saveSettings();
+                showToast("✅ Cloudflare Worker URL (uploader-launcher.../nvidia) सेट हो गया!");
+            });
+        }
+        if (els.btnSetLocalProxyUrl) {
+            els.btnSetLocalProxyUrl.addEventListener("click", function () {
+                state.nvidiaEndpoint = LOCAL_NVIDIA_PROXY_URL;
+                if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = LOCAL_NVIDIA_PROXY_URL;
+                saveSettings();
+                showToast("✅ Local Proxy URL (http://127.0.0.1:8787) सेट हो गया!");
+            });
+        }
+        if (els.btnSetDirectNvidiaUrl) {
+            els.btnSetDirectNvidiaUrl.addEventListener("click", function () {
+                state.nvidiaEndpoint = DIRECT_NVIDIA_URL;
+                if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = DIRECT_NVIDIA_URL;
+                saveSettings();
+                showToast("✅ Direct NVIDIA Endpoint सेट हो गया!");
+            });
+        }
         if (els.selectNvidiaReasoning) {
             els.selectNvidiaReasoning.addEventListener("change", function () {
                 state.nvidiaReasoningEffort = els.selectNvidiaReasoning.value;
                 saveSettings();
             });
         }
-
         if (els.chkNvidiaStream) {
             els.chkNvidiaStream.addEventListener("change", function () {
                 state.nvidiaStream = els.chkNvidiaStream.checked;
@@ -2183,33 +2246,123 @@
             });
         }
 
+        if (els.btnCopyLocalPyProxy) {
+            els.btnCopyLocalPyProxy.addEventListener("click", function () {
+                var pyCode = [
+                    "from http.server import BaseHTTPRequestHandler, HTTPServer",
+                    "import urllib.request",
+                    "import urllib.error",
+                    "",
+                    "class NvidiaCorsProxy(BaseHTTPRequestHandler):",
+                    "    def _cors(self):",
+                    '        self.send_header("Access-Control-Allow-Origin", "*")',
+                    '        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")',
+                    '        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, Accept")',
+                    "",
+                    "    def do_OPTIONS(self):",
+                    "        self.send_response(204)",
+                    "        self._cors()",
+                    "        self.end_headers()",
+                    "",
+                    "    def do_GET(self):",
+                    "        self.send_response(200)",
+                    "        self._cors()",
+                    '        self.send_header("Content-Type", "application/json")',
+                    "        self.end_headers()",
+                    '        self.wfile.write(b\'{"status":"ok","proxy":"nvidia_nim"}\')',
+                    "",
+                    "    def do_POST(self):",
+                    '        length = int(self.headers.get("Content-Length", 0))',
+                    "        body = self.rfile.read(length)",
+                    "        req = urllib.request.Request(",
+                    '            "https://integrate.api.nvidia.com/v1/chat/completions",',
+                    "            data=body,",
+                    "            headers={",
+                    '                "Content-Type": "application/json",',
+                    '                "Authorization": self.headers.get("Authorization", ""),',
+                    '                "Accept": self.headers.get("Accept", "application/json"),',
+                    "            },",
+                    '            method="POST",',
+                    "        )",
+                    "        try:",
+                    "            with urllib.request.urlopen(req, timeout=180) as resp:",
+                    "                self.send_response(resp.status)",
+                    "                self._cors()",
+                    '                self.send_header("Content-Type", resp.headers.get("Content-Type", "application/json"))',
+                    "                self.end_headers()",
+                    "                while True:",
+                    "                    chunk = resp.read(1024)",
+                    "                    if not chunk:",
+                    "                        break",
+                    "                    self.wfile.write(chunk)",
+                    "                    self.wfile.flush()",
+                    "        except urllib.error.HTTPError as he:",
+                    "            err_body = he.read()",
+                    "            self.send_response(he.code)",
+                    "            self._cors()",
+                    '            self.send_header("Content-Type", "application/json")',
+                    "            self.end_headers()",
+                    "            self.wfile.write(err_body)",
+                    "        except Exception as e:",
+                    "            self.send_response(500)",
+                    "            self._cors()",
+                    '            self.send_header("Content-Type", "application/json")',
+                    "            self.end_headers()",
+                    '            self.wfile.write((\'{"error":"\' + str(e).replace(\'"\', "\'") + \'"}\').encode("utf-8"))',
+                    "",
+                    'print("NVIDIA Local Proxy चालू है: http://127.0.0.1:8787")',
+                    'HTTPServer(("127.0.0.1", 8787), NvidiaCorsProxy).serve_forever()'
+                ].join("\n");
+                state.nvidiaEndpoint = LOCAL_NVIDIA_PROXY_URL;
+                if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = LOCAL_NVIDIA_PROXY_URL;
+                saveSettings();
+                copyTextSafe(pyCode, "✅ nvidia_proxy.py कॉपी हो गया! VS Code में इसे सेव कर Terminal में 'python nvidia_proxy.py' चलाएँ।");
+            });
+        }
+
         if (els.btnCopyCfNvidiaProxy) {
             els.btnCopyCfNvidiaProxy.addEventListener("click", function () {
-                var cfWorkerCode = [
-                    "// Cloudflare Worker CORS Proxy for NVIDIA NIM (Kimi K3.1 Pro — Supports Live SSE Stream)",
+                var workerCode = [
+                    "// Dual-Mode Cloudflare Worker for uploader-launcher.unlimitedgyantest.workers.dev",
+                    "// 1) POST / या POST /nvidia  --> NVIDIA NIM (kimi-k3.1-pro) Live Stream + CORS Proxy",
+                    "// 2) GET /*                  --> आपकी Static Website (env.ASSETS) या OK Status",
                     "export default {",
-                    "  async fetch(request) {",
-                    "    const cors = {",
+                    "  async fetch(request, env) {",
+                    "    const corsHeaders = {",
                     '      "Access-Control-Allow-Origin": "*",',
-                    '      "Access-Control-Allow-Methods": "POST, OPTIONS",',
+                    '      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",',
                     '      "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept"',
                     "    };",
-                    '    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });',
-                    '    if (request.method !== "POST") return new Response("POST only", { status: 405, headers: cors });',
-                    '    const auth = request.headers.get("Authorization") || "";',
-                    '    const accept = request.headers.get("Accept") || "application/json";',
-                    '    const upstream = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {',
-                    '      method: "POST",',
-                    '      headers: { "Content-Type": "application/json", "Authorization": auth, "Accept": accept },',
-                    "      body: await request.text()",
+                    '    if (request.method === "OPTIONS") {',
+                    "      return new Response(null, { status: 204, headers: corsHeaders });",
+                    "    }",
+                    "    const url = new URL(request.url);",
+                    '    if (request.method === "POST" && (url.pathname === "/" || url.pathname === "/nvidia" || url.pathname === "/v1/chat/completions")) {',
+                    '      const bodyText = await request.text();',
+                    '      const resp = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {',
+                    '        method: "POST",',
+                    "        headers: {",
+                    '          "Content-Type": "application/json",',
+                    '          "Authorization": request.headers.get("Authorization") || "",',
+                    '          "Accept": request.headers.get("Accept") || "application/json"',
+                    "        },",
+                    "        body: bodyText",
+                    "      });",
+                    "      const outHeaders = new Headers(resp.headers);",
+                    "      Object.keys(corsHeaders).forEach((k) => outHeaders.set(k, corsHeaders[k]));",
+                    "      return new Response(resp.body, { status: resp.status, headers: outHeaders });",
+                    "    }",
+                    "    if (env && env.ASSETS) {",
+                    "      return env.ASSETS.fetch(request);",
+                    "    }",
+                    '    return new Response(JSON.stringify({ status: "ok", proxy: "nvidia-nim-ready", endpoint: url.origin + "/nvidia" }), {',
+                    "      status: 200,",
+                    '      headers: { ...corsHeaders, "Content-Type": "application/json" }',
                     "    });",
-                    "    const respHeaders = new Headers(upstream.headers);",
-                    "    Object.keys(cors).forEach(k => respHeaders.set(k, cors[k]));",
-                    "    return new Response(upstream.body, { status: upstream.status, headers: respHeaders });",
                     "  }",
                     "};"
                 ].join("\n");
-                copyTextSafe(cfWorkerCode, "✅ Cloudflare Worker CORS Proxy कोड कॉपी हो गया! Deploy कर उसका URL Endpoint बॉक्स में पेस्ट करें।");
+                copyTextSafe(workerCode, "✅ Dual-Mode Cloudflare Worker कोड कॉपी हो गया! इसे अपने 'uploader-launcher' Worker में Paste → Deploy करें।");
             });
         }
 
@@ -2219,19 +2372,19 @@
                 e.target.value = "";
                 if (!file) return;
                 if (file.size > 4 * 1024 * 1024) {
-                    showToast("⚠️ कृपया 4 MB से छोटी इमेज चुनें।");
+                    setGenStatus("⚠️ कृपया 4 MB से छोटी इमेज चुनें।", "err");
                     return;
                 }
                 var reader = new FileReader();
                 reader.onload = function () {
                     state.attachedImageDataUrl = String(reader.result || "");
                     state.attachedImageMime = file.type || "image/png";
-                    state.attachedImageName = file.name || "ui_reference.png";
+                    state.attachedImageName = file.name || "screenshot.png";
                     if (els.refImageThumb) els.refImageThumb.src = state.attachedImageDataUrl;
-                    if (els.refImageName) els.refImageName.textContent = "📷 " + state.attachedImageName + " (Kimi K3.1 Pro Vision Ready)";
+                    if (els.refImageName) els.refImageName.textContent = state.attachedImageName + " (" + formatKB(file.size) + ")";
                     if (els.refImagePreviewWrap) els.refImagePreviewWrap.classList.remove("hidden");
                     if (els.btnClearRefImage) els.btnClearRefImage.classList.remove("hidden");
-                    showToast("📷 UI Reference Image जुड़ गई!");
+                    showToast("🖼️ UI Screenshot अटैच हो गया!");
                 };
                 reader.readAsDataURL(file);
             });
@@ -2242,10 +2395,8 @@
                 state.attachedImageDataUrl = "";
                 state.attachedImageMime = "";
                 state.attachedImageName = "";
-                if (els.refImageThumb) els.refImageThumb.removeAttribute("src");
                 if (els.refImagePreviewWrap) els.refImagePreviewWrap.classList.add("hidden");
                 if (els.btnClearRefImage) els.btnClearRefImage.classList.add("hidden");
-                showToast("इमेज हटा दी गई।");
             });
         }
 
@@ -2258,8 +2409,9 @@
                 if (els.selectModel.value === "__custom__") {
                     state.customModels[state.provider] = els.inputCustomModel.value.trim();
                 }
-                if (els.inputNvidiaEndpoint && els.inputNvidiaEndpoint.value.trim()) {
-                    state.nvidiaEndpoint = els.inputNvidiaEndpoint.value.trim();
+                if (state.provider === "nvidia" && els.inputNvidiaEndpoint) {
+                    state.nvidiaEndpoint = normalizeNvidiaEndpointUrl(els.inputNvidiaEndpoint.value);
+                    els.inputNvidiaEndpoint.value = state.nvidiaEndpoint;
                 }
                 saveSettings();
                 updateProviderStatusPill();
@@ -2269,41 +2421,55 @@
 
         if (els.btnTestApi) {
             els.btnTestApi.addEventListener("click", async function () {
-                if (els.btnSaveApi) els.btnSaveApi.click();
-                setBusy(true, "कनेक्शन जाँच जारी…");
-                setGenStatus("🔍 " + PROVIDERS[state.provider].name + " API कनेक्शन टेस्ट हो रहा है…", "info");
+                if (PROVIDERS[state.provider].needsKey) {
+                    state.keys[state.provider] = els.inputApiKey.value.trim();
+                }
+                if (state.provider === "nvidia" && els.inputNvidiaEndpoint) {
+                    state.nvidiaEndpoint = normalizeNvidiaEndpointUrl(els.inputNvidiaEndpoint.value);
+                    els.inputNvidiaEndpoint.value = state.nvidiaEndpoint;
+                }
+                saveSettings();
+                updateProviderStatusPill();
+                setBusy(true);
+                setGenStatus("🔌 " + PROVIDERS[state.provider].name + " (" + getActiveModelId() + ") कनेक्शन टेस्ट हो रहा है…", "info");
                 try {
-                    var r = await callActiveAiProvider("Reply strictly with: OK", "Test connection");
-                    setGenStatus("✅ कनेक्शन 100% सफल! (" + r.usedModel + ") — अब आप बिना किसी एरर के कोड जनरेट कर सकते हैं।", "ok");
-                    showToast("✅ API कनेक्शन सफल!");
+                    var reply = await callSelectedAiProvider(
+                        "Reply with ONLY the exact word: OK",
+                        "Connection test"
+                    );
+                    if (reply && reply.trim().length > 0) {
+                        setGenStatus("✅ कनेक्शन 100% सफल! (" + PROVIDERS[state.provider].name + " • " + getActiveModelId() + ")", "ok");
+                        showToast("✅ API कनेक्शन सफल!");
+                    } else {
+                        throw new Error("खाली जवाब मिला।");
+                    }
                 } catch (err) {
-                    setGenStatus("❌ API Test विफल: " + (err && err.message ? err.message : err), "err");
+                    setGenStatus("❌ टेस्ट विफल: " + (err && err.message ? err.message : String(err)), "err");
                 } finally {
                     setBusy(false);
                 }
             });
         }
 
-        // Target Mode Buttons
-        var MODE_DESCRIPTIONS = {
-            shield: 'सीधे Cloud Uploader के <strong>Permanent Main Lock Shield</strong> बॉक्स में पेस्ट करने के लिए शुद्ध <code class="font-code">&lt;style&gt; + &lt;script&gt;</code> तैयार होगा।',
-            patch: 'Cloud Uploader के <strong>स्टेप 3 (Feature / File जोड़ें)</strong> में ड्रैग-एंड-ड्रॉप करने के लिए Patch HTML फ़ाइल तैयार होगी।',
-            page: 'अलग सब-पेज (<code class="font-code">index.html?page=ID</code>) के रूप में चलाने के लिए पूरी स्टैंडअलोन HTML5 फ़ाइल तैयार होगी।'
-        };
         els.targetModeBtns.forEach(function (btn) {
             btn.addEventListener("click", function () {
-                state.targetMode = btn.getAttribute("data-target-mode");
+                state.targetMode = btn.getAttribute("data-target-mode") || "shield";
                 els.targetModeBtns.forEach(function (b) {
                     b.classList.toggle("mode-pill-active", b === btn);
                 });
-                els.targetModeDesc.innerHTML = MODE_DESCRIPTIONS[state.targetMode] || "";
+                if (state.targetMode === "shield") {
+                    els.targetModeDesc.innerHTML = 'सीधे Cloud Uploader के <strong>Permanent Main Lock Shield</strong> बॉक्स में पेस्ट करने के लिए शुद्ध <code class="font-code">&lt;style&gt; + &lt;script&gt;</code> तैयार होगा।';
+                } else if (state.targetMode === "patch") {
+                    els.targetModeDesc.innerHTML = 'स्टेप 3 <strong>Feature / File जोड़ें</strong> में अपलोड करने के लिए मॉड्यूलर HTML पैच तैयार होगा।';
+                } else {
+                    els.targetModeDesc.innerHTML = 'उसी <code class="font-code">index.html?page=id</code> पर खुलने वाला पूरा अलग HTML पेज तैयार होगा।';
+                }
                 if (els.codeOutputEditor.value.trim()) {
                     validateCodeForCloudUploader(els.codeOutputEditor.value);
                 }
             });
         });
 
-        // Create vs Update toggle
         els.selectActionKind.addEventListener("change", function () {
             var isUpd = els.selectActionKind.value === "update";
             els.existingCodeWrap.classList.toggle("hidden", !isUpd);
@@ -2314,81 +2480,67 @@
             var idx = els.selectLocalChip.value;
             if (idx === "") return;
             var chips = loadExistingUploaderChipsFromLocal();
-            var chip = chips[Number(idx)];
-            if (!chip) return;
-            var combined = [];
-            if (chip.css) combined.push(OPEN_ST + ' id="ug-' + slugify(chip.featureKey || chip.title) + '-style">\n' + chip.css + "\n" + END_ST);
-            if (chip.js) combined.push(OPEN_SC + ">\n" + chip.js + "\n" + END_SC);
-            els.textareaExistingCode.value = combined.join("\n\n");
-            els.inputFeatureName.value = chip.title || chip.featureKey || "";
-            showToast("📦 '" + (chip.title || chip.featureKey) + "' लोड हो गया — अब बदलाव लिखें!");
+            var c = chips[Number(idx)];
+            if (!c) return;
+            var combined = "";
+            if (c.css && c.css.trim()) combined += OPEN_ST + ' id="ug-' + slugify(c.featureKey || c.title) + '-style">\n' + c.css.trim() + "\n" + END_ST + "\n\n";
+            if (c.js && c.js.trim()) combined += OPEN_SC + ">\n" + c.js.trim() + "\n" + END_SC;
+            els.textareaExistingCode.value = combined;
+            if (!els.inputFeatureName.value.trim() && c.title) els.inputFeatureName.value = c.title;
+            showToast("📦 '" + (c.title || c.featureKey) + "' का पुराना कोड लोड हो गया!");
         });
 
-        // Quick Starter Prompts
         QUICK_PROMPTS.forEach(function (qp) {
             var b = document.createElement("button");
             b.type = "button";
-            b.className = "px-2.5 py-1 rounded-full bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400/50 text-[11px] font-bold text-slate-300 hover:text-emerald-200 transition";
+            b.className = "px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400/60 text-slate-200 text-[11px] font-bold transition";
             b.textContent = qp.label;
             b.onclick = function () {
-                els.inputFeatureName.value = qp.name;
                 els.textareaPrompt.value = qp.text;
-                showToast("⚡ टेम्पलेट भरा गया — अब Generate दबाएँ!");
+                if (!els.inputFeatureName.value.trim()) els.inputFeatureName.value = qp.name;
+                showToast("⚡ टेम्पलेट भर गया — अब 'Generate' दबाएँ!");
             };
             els.quickPromptsWrap.appendChild(b);
         });
 
-        // Main Generate & Claude Prompt Export
-        els.btnGenerateCode.addEventListener("click", function () { void handleGenerateClick(); });
-
-        els.btnCopyClaudePrompt.addEventListener("click", function () {
-            var req = els.textareaPrompt.value.trim();
-            if (!req) {
-                setGenStatus("⚠️ पहले ऊपर लिखें कि आपको कौन-सा Feature बनवाना है, फिर Claude Master Prompt कॉपी करें।", "err");
-                els.textareaPrompt.focus();
-                return;
-            }
-            var masterPrompt = buildSystemPrompt() + "\n\n====================================\n" + buildUserPrompt();
-            copyTextSafe(masterPrompt, "✅ Claude Code / Claude.ai Master Prompt कॉपी हो गया! Claude से मिला कोड यहाँ दाईं तरफ पेस्ट कर Validate करें।");
+        els.btnGenerateCode.addEventListener("click", function () {
+            void runTextToCodePipeline();
         });
 
-        // Code Editor & Actions
+        els.btnCopyClaudePrompt.addEventListener("click", function () {
+            var userReq = els.textareaPrompt.value.trim() || "[यहाँ लिखें कि आपको वेबसाइट में क्या फीचर चाहिए]";
+            var combinedPrompt = [
+                buildSystemPrompt(),
+                "",
+                "==========================================",
+                buildUserMessage(userReq)
+            ].join("\n");
+            copyTextSafe(combinedPrompt, "✅ Claude Code / Claude.ai Master Prompt कॉपी हो गया! इसे Claude में पेस्ट करें और मिला कोड दाईं तरफ पेस्ट करें।");
+        });
+
         els.codeOutputEditor.addEventListener("input", function () {
             validateCodeForCloudUploader(els.codeOutputEditor.value);
         });
 
         els.btnValidateNow.addEventListener("click", function () {
-            var r = validateCodeForCloudUploader(els.codeOutputEditor.value);
-            if (!r) {
-                showToast("पहले कोड जनरेट या पेस्ट करें।");
-            } else if (r.ok) {
-                showToast("✅ 0 Syntax Errors — Cloud Uploader में Paste के लिए 100% तैयार!");
+            var res = validateCodeForCloudUploader(els.codeOutputEditor.value);
+            if (!res) {
+                showToast("पहले कोड बॉक्स में कोड जनरेट या पेस्ट करें।");
+            } else if (res.ok) {
+                showToast("✅ 6/6 Checks Passed — 0 Errors!");
             } else {
-                showToast("❌ " + r.errors.length + " त्रुटि मिली — 'AI Auto-Fix' दबाएँ!");
+                showToast("⚠️ " + res.errors.length + " त्रुटि मिली — नीचे लाल बॉक्स देखें या AI Auto-Fix दबाएँ।");
             }
         });
 
-        els.btnAiRepairNow.addEventListener("click", async function () {
-            if (!els.codeOutputEditor.value.trim()) return;
-            setBusy(true, "AI Auto-Fix जारी…");
-            try {
-                var ok = await runAiRepairOnCurrentCode(2);
-                if (!ok) {
-                    setGenStatus("⚠️ कुछ त्रुटियाँ शेष हैं — आप ऊपर दूसरा मॉडल चुनकर दोबारा AI Auto-Fix दबा सकते हैं।", "err");
-                } else {
-                    showToast("✅ सभी त्रुटियाँ AI से ठीक हो गईं (0 Errors)!");
-                }
-            } catch (err) {
-                setGenStatus("❌ AI Auto-Fix त्रुटि: " + (err && err.message ? err.message : err), "err");
-            } finally {
-                setBusy(false);
-            }
+        els.btnAiRepairNow.addEventListener("click", function () {
+            void repairCurrentEditorCode();
         });
 
-               els.btnCopyForUploader.addEventListener("click", function () {
+        els.btnCopyForUploader.addEventListener("click", function () {
             var code = els.codeOutputEditor.value.trim();
             if (!code) return;
-            copyTextSafe(code, "✅ कोड कॉपी हो गया और सीधे Cloud Uploader के Shield बॉक्स में भेज दिया गया!");
+            copyTextSafe(code, "✅ कोड कॉपी हो गया! अब Cloud Uploader के Permanent Shield बॉक्स में Paste करें।");
             if (window.parent && window.parent !== window) {
                 try {
                     window.parent.postMessage({ __ugStudioSendToShield: code }, "*");
@@ -2399,17 +2551,17 @@
         els.btnDownloadFile.addEventListener("click", function () {
             var code = els.codeOutputEditor.value.trim();
             if (!code) return;
-            var fileName = slugify(els.inputFeatureName.value || (state.lastValidation && state.lastValidation.detectedKey) || "ug_feature") + ".html";
+            var fname = slugify(els.inputFeatureName.value.trim() || (state.lastValidation && state.lastValidation.meta && state.lastValidation.meta.key)) + ".html";
             var blob = new Blob([code], { type: "text/html;charset=utf-8" });
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = fileName;
+            a.download = fname;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
-            showToast("⬇️ '" + fileName + "' डाउनलोड हो गई!");
+            showToast("⬇️ '" + fname + "' डाउनलोड हो गई!");
         });
 
         els.btnClearOutput.addEventListener("click", function () {
@@ -2418,18 +2570,31 @@
             setGenStatus("", "info");
         });
 
-        // Modals
-        els.btnSandboxPreview.addEventListener("click", function () {
-            if (!els.codeOutputEditor.value.trim()) return;
-            els.previewModal.classList.remove("hidden");
-            renderSandboxPreview();
-        });
-        els.btnPvDesktop.addEventListener("click", function () { state.pvMode = "desktop"; renderSandboxPreview(); });
-        els.btnPvMobile.addEventListener("click", function () { state.pvMode = "mobile"; renderSandboxPreview(); });
-        els.btnPvReload.addEventListener("click", renderSandboxPreview);
+        els.btnSandboxPreview.addEventListener("click", openSandboxPreview);
         els.btnPvClose.addEventListener("click", function () {
             els.previewModal.classList.add("hidden");
             els.pvIframe.removeAttribute("srcdoc");
+        });
+        els.btnPvReload.addEventListener("click", openSandboxPreview);
+        els.btnPvDesktop.addEventListener("click", function () {
+            state.pvMode = "desktop";
+            els.btnPvDesktop.className = "px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold transition";
+            els.btnPvMobile.className = "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition";
+            openSandboxPreview();
+        });
+        els.btnPvMobile.addEventListener("click", function () {
+            state.pvMode = "mobile";
+            els.btnPvMobile.className = "px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold transition";
+            els.btnPvDesktop.className = "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition";
+            openSandboxPreview();
+        });
+
+        window.addEventListener("message", function (ev) {
+            if (!ev.data || !ev.data.__ugSandboxErr || els.previewModal.classList.contains("hidden")) return;
+            els.pvErrBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40";
+            els.pvErrBadge.textContent = "❌ Runtime Error";
+            els.pvErrLog.textContent = "Sandbox Runtime Error: " + String(ev.data.__ugSandboxErr);
+            els.pvErrLog.classList.remove("hidden");
         });
 
         els.btnOpenGuide.addEventListener("click", function () { els.guideModal.classList.remove("hidden"); });
@@ -2437,7 +2602,7 @@
         els.guideModal.addEventListener("click", function (e) { if (e.target === els.guideModal) els.guideModal.classList.add("hidden"); });
 
         els.btnOpenHistory.addEventListener("click", function () {
-            renderHistoryUI();
+            renderHistoryModal();
             els.historyModal.classList.remove("hidden");
         });
         els.btnCloseHistory.addEventListener("click", function () { els.historyModal.classList.add("hidden"); });
@@ -2445,23 +2610,14 @@
         els.btnClearHistory.addEventListener("click", function () {
             state.history = [];
             try { localStorage.removeItem(STORAGE_KEY_HISTORY); } catch (e) {}
-            renderHistoryUI();
-            showToast("History साफ़ हो गई!");
+            renderHistoryBadge();
+            renderHistoryModal();
         });
 
-        window.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") {
-                els.previewModal.classList.add("hidden");
-                els.guideModal.classList.add("hidden");
-                els.historyModal.classList.add("hidden");
-            }
-        });
-
-        // Init
+        // Boot
         loadSettings();
         renderProviderUI();
-        renderHistoryUI();
-        refreshLocalChipPicker();
+        renderHistoryBadge();
     })();
     </script>
 </body>
