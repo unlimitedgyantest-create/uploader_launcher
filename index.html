@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>Unlimited Gyan — AI Text-to-Code Studio v2.0 (Permanent Shield Synced)</title>
+    <title>Unlimited Gyan — AI Text-to-Code Studio v2.1 (Permanent Shield Synced)</title>
 
     <!-- Tailwind CSS Warning Filter & CDN -->
     <script>
@@ -73,20 +73,20 @@
                 <div class="space-y-2 max-w-3xl">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-extrabold px-3 py-1 rounded-full">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI TEXT-TO-CODE STUDIO v2.0
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI TEXT-TO-CODE STUDIO v2.1
                         </span>
                         <span id="header-bridge-pill" class="text-[11px] font-mono bg-sky-500/15 text-sky-300 border border-sky-400/45 px-2.5 py-1 rounded-full">
                             🔗 Cloud Uploader Shield Ready
                         </span>
                         <span id="header-blueprint-pill" class="text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full">
-                            📦 v104 Blueprint (20 Modules Synced)
+                            📦 v104 Blueprint (17 Modules Synced)
                         </span>
                     </div>
                     <h1 class="text-xl sm:text-2xl font-black text-white leading-snug">
                         Text लिखें → सीधे <span class="text-emerald-300">Permanent Main Lock Shield</span> में Paste व Auto-Sync होने वाला 0-Error Code पाएँ
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        यह Studio आपके <code class="font-code text-sky-300">Cloud Uploader v2.4</code> व <code class="font-code text-emerald-300">Compiled Backup v104</code> के सभी 20 सक्रिय फ़ीचर्स, Guard Flags, DOM IDs और <strong>Chrome V8 8-Point Shield Rules</strong> के अनुसार 100% सटीक कोड बनाता है।
+                        यह Studio आपके <code class="font-code text-sky-300">Cloud Uploader v2.4</code> व <code class="font-code text-emerald-300">Compiled Backup v104</code> के सभी सक्रिय फ़ीचर्स, Guard Flags, DOM IDs और <strong>Chrome V8 8-Point Shield Rules</strong> के अनुसार 100% सटीक कोड बनाता है — साथ ही NVIDIA 503 होने पर Auto-Fallback भी करता है।
                     </p>
                 </div>
 
@@ -129,7 +129,7 @@
                             <span class="text-xs font-black text-lime-300"><i class="fa-solid fa-microchip"></i> NVIDIA NIM</span>
                             <span class="text-[9.5px] font-black bg-lime-500/20 text-lime-200 px-1.5 py-0.5 rounded">KIMI K3.1</span>
                         </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Kimi K3.1 Pro, MiniMax M3.1 Flash व Nemotron (CF Worker Live)।</p>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Kimi K3.1 Pro, MiniMax M3.1 Flash व Nemotron (503 Auto-Fallback सहित)।</p>
                     </button>
 
                     <button type="button" data-provider="gemini"
@@ -138,7 +138,7 @@
                             <span class="text-xs font-black text-emerald-300"><i class="fa-solid fa-bolt"></i> Google Gemini</span>
                             <span class="text-[9.5px] font-black bg-emerald-500/20 text-emerald-200 px-1.5 py-0.5 rounded">100% FREE</span>
                         </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Free API Key (AI Studio) — बिना Proxy/CORS के तुरंत चलता है।</p>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Free API Key (AI Studio) — Vision + Code बिना Proxy/CORS के।</p>
                     </button>
 
                     <button type="button" data-provider="ug_proxy"
@@ -147,7 +147,7 @@
                             <span class="text-xs font-black text-cyan-300"><i class="fa-solid fa-cloud"></i> UG Free Proxy</span>
                             <span class="text-[9.5px] font-black bg-cyan-500/20 text-cyan-200 px-1.5 py-0.5 rounded">0 SETUP</span>
                         </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">आपकी वेबसाइट का बना-बनाया Cloudflare Proxy (बिना API Key)।</p>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">आपकी वेबसाइट का Cloudflare Gemini Proxy (Vision + 0 Key)।</p>
                     </button>
 
                     <button type="button" data-provider="openrouter"
@@ -281,16 +281,20 @@
                             </select>
                         </div>
 
-                        <div class="md:col-span-3">
-                            <label class="flex items-center gap-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 cursor-pointer text-xs font-bold text-lime-200">
-                                <input id="chk-nvidia-stream" type="checkbox" checked class="w-4 h-4 accent-lime-400">
+                        <div class="md:col-span-3 space-y-1.5">
+                            <label class="flex items-center gap-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 cursor-pointer text-[11px] font-bold text-lime-200">
+                                <input id="chk-nvidia-stream" type="checkbox" checked class="w-3.5 h-3.5 accent-lime-400">
                                 <span>Live Stream (SSE)</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-950 border border-emerald-700/60 rounded-xl px-3 py-1.5 cursor-pointer text-[11px] font-bold text-emerald-200" title="NVIDIA 503 / Safety Screening Down होने पर ऑटो-बैकअप">
+                                <input id="chk-nvidia-auto-fallback" type="checkbox" checked class="w-3.5 h-3.5 accent-emerald-400">
+                                <span>503 Auto-Fallback (UG Proxy)</span>
                             </label>
                         </div>
                     </div>
 
                     <div class="text-[11px] text-emerald-200/95 bg-emerald-950/45 border border-emerald-500/35 rounded-xl px-3 py-2 leading-relaxed">
-                        <strong>✅ लाइव Cloudflare Worker कनेक्टेड:</strong> <code class="font-code text-lime-300">https://uploader-launcher.unlimitedgyantest.workers.dev/nvidia</code> सेट है। अब ऊपर <strong>Test</strong> दबाएँ और सीधे टेक्स्ट से Permanent Shield कोड जनरेट करें!
+                        <strong>✅ स्मार्ट 503 शील्ड सक्रिय:</strong> यदि NVIDIA सर्वर कभी <code class="font-code text-amber-300">HTTP 503 (content safety screening is temporarily unavailable)</code> भेजे, तो Studio पहले स्वतः री-ट्राई व वैकल्पिक मॉडल आज़माएगा और फिर सीधे आपके <strong>UG Free Proxy (Gemini 2.5 Flash Vision)</strong> से 0-Error कोड पूरा कर देगा!
                     </div>
                 </div>
             </div>
@@ -313,7 +317,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span id="shield-context-status" class="text-[11px] font-extrabold text-indigo-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                            <span>v104 Blueprint (17 Core + 3 Custom Modules) लोड है</span>
+                            <span>v104 Blueprint (17 Core Modules) लोड है</span>
                         </span>
                         <div class="flex items-center gap-1.5">
                             <button id="btn-sync-live-chips" type="button"
@@ -330,7 +334,7 @@
                         </div>
                     </div>
                     <p id="shield-context-sub" class="text-[10.5px] text-slate-300 leading-snug">
-                        AI को आपकी मुख्य वेबसाइट (<code class="font-code text-sky-300">unlimited-gyan1</code>), सभी 20 Permanent Shield चिप्स व Cloud Uploader ऑटो-डिटेक्ट नियमों की पूरी जानकारी ऑटोमैटिक भेजी जाएगी।
+                        AI को आपकी मुख्य वेबसाइट (<code class="font-code text-sky-300">unlimited-gyan1</code>), सभी Permanent Shield चिप्स व Cloud Uploader ऑटो-डिटेक्ट नियमों की पूरी जानकारी ऑटोमैटिक भेजी जाएगी।
                     </p>
                 </div>
 
@@ -421,7 +425,7 @@
                 <div class="bg-slate-950/85 border border-slate-700/80 rounded-2xl p-3 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <label for="input-ref-image" class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-regular fa-image"></i> UI Screenshot / Reference Image (वैकल्पिक — Kimi K3.1 Pro Vision)
+                            <i class="fa-regular fa-image"></i> UI Screenshot / Reference Image (वैकल्पिक — Vision Support)
                         </label>
                         <div class="flex items-center gap-1.5">
                             <label for="input-ref-image"
@@ -633,20 +637,20 @@
             </div>
 
             <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <div class="p-3.5 rounded-2xl bg-amber-950/45 border border-amber-500/40 space-y-1.5">
+                    <strong class="text-amber-300">1. NVIDIA HTTP 503 ("content safety screening is temporarily unavailable") क्या है?</strong>
+                    <p class="text-xs text-slate-200">
+                        यह NVIDIA के सर्वर पर होने वाला अस्थायी डाउनटाइम है (खासकर जब Screenshot/Image अटैच हो)। अब Studio v2.1 में <strong>503 Auto-Fallback</strong> जुड़ा है — 503 आने पर यह खुद री-ट्राई करके वैकल्पिक मॉडल या आपके <strong>UG Free Proxy (Gemini 2.5 Flash Vision)</strong> से कोड बना देगा!
+                    </p>
+                </div>
+
                 <div class="p-3.5 rounded-2xl bg-emerald-950/45 border border-emerald-500/40 space-y-1.5">
-                    <strong class="text-emerald-300">1. Permanent Main Lock Shield के लिए 0-Error नियम (ऑटो-लागू):</strong>
+                    <strong class="text-emerald-300">2. Permanent Main Lock Shield के लिए 0-Error नियम (ऑटो-लागू):</strong>
                     <ul class="list-disc pl-5 space-y-1 text-xs">
                         <li>हर कोड शुद्ध <code class="font-code">&lt;style id="ug-..."&gt;</code> + <code class="font-code">&lt;script&gt;(function initUg...(){ "use strict"; if (window.__UG_..._V1__) return; ... })();&lt;/script&gt;</code> में बनता है — इससे Cloud Uploader इसे सही नाम से ऑटो-पहचानता है।</li>
                         <li>यदि आप किसी पुराने Feature (जैसे <code class="font-code">tgs_gemini_extractor</code> या <code class="font-code">free_demo_section_promoter</code>) को अपडेट कर रहे हैं, तो ऊपर <strong>📦 Backup .html</strong> से अपनी <code class="font-code">UG_All_Features_Compiled_Backup_v104.html</code> चुनें और <strong>Safe Companion Patch</strong> या <strong>Full Update</strong> चुनें।</li>
                         <li><strong>Copy करें व Permanent Shield बॉक्स में Paste करें</strong> दबाते ही कोड सीधे Cloud Uploader के <code class="font-code">#shield-unified-code-input</code> में ऑटो-पेस्ट हो जाता है।</li>
                     </ul>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-lime-950/40 border border-lime-500/40 space-y-1.5">
-                    <strong class="text-lime-300">2. NVIDIA NIM Kimi K3.1 Pro Worker सक्रिय है!</strong>
-                    <p class="text-xs text-slate-200">
-                        आपका Cloudflare Worker <code class="font-code text-lime-300">https://uploader-launcher.unlimitedgyantest.workers.dev/nvidia</code> पहले से कनेक्ट है। साथ ही <strong>Google Gemini (Free)</strong> और <strong>UG Free Proxy</strong> भी तुरंत उपलब्ध हैं।
-                    </p>
                 </div>
             </div>
         </div>
@@ -676,9 +680,9 @@
         </div>
     </div>
 
-    <!-- ==================== MAIN STUDIO ENGINE v2.0 (SYNCED WITH CLOUD UPLOADER & BACKUP v104) ==================== -->
+    <!-- ==================== MAIN STUDIO ENGINE v2.1 (WITH HTTP 503 AUTO-RETRY & SMART FALLBACK) ==================== -->
     <script>
-    (function initUgAiTextToCodeStudioV2() {
+    (function initUgAiTextToCodeStudioV21() {
         "use strict";
 
         var OPEN_SC = "<" + "script";
@@ -695,9 +699,6 @@
         var UPLOADER_CHIPS_KEY = "ug_custom_shield_features_v1";
         var SHARED_GEMINI_KEYS = ["ug_ai_mob_gemini_key_v1", "ug_tgs_gemini_key_v1", "ug_gt_engine_key_v1", "ug_ai_pdf_gemini_key_v1"];
 
-        // ============================================================
-        // EXACT WEBSITE & PERMANENT SHIELD BLUEPRINT (FROM BACKUP v104 + CLOUD UPLOADER v2.4)
-        // ============================================================
         var UG_PLATFORM_META = {
             projectId: "unlimited-gyan1",
             appId: "unlimited-gyan-secure-app",
@@ -735,12 +736,12 @@
                 keyUrl: "https://build.nvidia.com/models",
                 keyBtnLabel: "Free NVIDIA Key लें",
                 needsKey: true,
-                hint: "आपका Cloudflare Worker (`uploader-launcher.unlimitedgyantest.workers.dev/nvidia`) सक्रिय है — अब सीधे `moonshotai/kimi-k3.1-pro` से लाइव स्ट्रीमिंग व Vision कोड जनरेट करें!",
+                hint: "आपका Cloudflare Worker (`uploader-launcher.unlimitedgyantest.workers.dev/nvidia`) सक्रिय है — NVIDIA पर HTTP 503 आने पर ऑटो-रीट्राई व UG Free Proxy Vision Fallback काम करेगा!",
                 models: [
                     { id: "moonshotai/kimi-k3.1-pro", label: "🥇 moonshotai/kimi-k3.1-pro (Best Agentic Coding • 1M)" },
                     { id: "minimaxai/minimax-m3.1-flash", label: "⚡ minimaxai/minimax-m3.1-flash (Fast Coding & UI)" },
                     { id: "nvidia/nemotron-3-ultra-550b-a55b", label: "🧠 nvidia/nemotron-3-ultra-550b-a55b (Heavy Logic • 1M)" },
-                    { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", label: "🎯 nvidia/nemotron-3.5-super-vl-120b-a12b (Balanced)" },
+                    { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", label: "🎯 nvidia/nemotron-3.5-super-vl-120b-a12b (Vision + Logic)" },
                     { id: "z-ai/glm-5-3-flash", label: "✨ z-ai/glm-5-3-flash (Fast Reasoning)" },
                     { id: "__custom__", label: "✏️ Custom NVIDIA Model ID…" }
                 ]
@@ -752,7 +753,7 @@
                 keyUrl: "https://aistudio.google.com/apikey",
                 keyBtnLabel: "Free Gemini Key लें",
                 needsKey: true,
-                hint: "Google AI Studio से 100% मुफ्त Gemini API Key मिलती है — यह बिना किसी Proxy या CORS ब्लॉक के सीधे Chrome से चलती है।",
+                hint: "Google AI Studio से 100% मुफ्त Gemini API Key मिलती है — Vision (Screenshot) + Coding बिना किसी Proxy या 503 के तुरंत चलती है।",
                 models: [
                     { id: "gemini-2.5-flash", label: "gemini-2.5-flash (Best Balanced & Free)" },
                     { id: "gemini-2.5-pro", label: "gemini-2.5-pro (Highest Code Quality)" },
@@ -768,9 +769,9 @@
                 keyUrl: "https://aistudio.google.com/apikey",
                 keyBtnLabel: "Backup Free Key लें",
                 needsKey: false,
-                hint: "बिना किसी API Key और बिना CORS के आपकी वेबसाइट का Cloudflare Gemini Proxy सीधे कोड जनरेट करेगा!",
+                hint: "बिना किसी API Key और बिना CORS के आपकी वेबसाइट का Cloudflare Gemini Proxy (UI Screenshot Vision सहित) सीधे 0-Error कोड जनरेट करेगा!",
                 models: [
-                    { id: "gemini-2.5-flash", label: "gemini-2.5-flash (via UG Proxy)" },
+                    { id: "gemini-2.5-flash", label: "gemini-2.5-flash (via UG Proxy • Vision)" },
                     { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite (Fast Proxy)" },
                     { id: "gemini-2.5-pro", label: "gemini-2.5-pro (Pro via Proxy)" }
                 ]
@@ -895,6 +896,8 @@
             nvidiaEndpoint: CF_NVIDIA_WORKER_URL,
             nvidiaReasoningEffort: "low",
             nvidiaStream: true,
+            nvidiaAutoFallback: true,
+            lastEngineUsed: "",
             attachedImageDataUrl: "",
             attachedImageMime: "",
             attachedImageName: "",
@@ -931,6 +934,7 @@
             btnSetLocalProxyUrl: document.getElementById("btn-set-local-proxy-url"),
             selectNvidiaReasoning: document.getElementById("select-nvidia-reasoning"),
             chkNvidiaStream: document.getElementById("chk-nvidia-stream"),
+            chkNvidiaAutoFallback: document.getElementById("chk-nvidia-auto-fallback"),
             btnCopyLocalPyProxy: document.getElementById("btn-copy-local-py-proxy"),
             btnCopyCfNvidiaProxy: document.getElementById("btn-copy-cf-nvidia-proxy"),
             btnSaveApi: document.getElementById("btn-save-api"),
@@ -1018,6 +1022,10 @@
         // ============================================================
         // 1. UTILITIES & URL NORMALIZER
         // ============================================================
+        function sleepMs(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, ms); });
+        }
+
         function escapeHtml(str) {
             return String(str || "")
                 .replace(/&/g, "&amp;")
@@ -1129,7 +1137,8 @@
                     customModels: state.customModels,
                     nvidiaEndpoint: state.nvidiaEndpoint,
                     nvidiaReasoningEffort: state.nvidiaReasoningEffort,
-                    nvidiaStream: state.nvidiaStream
+                    nvidiaStream: state.nvidiaStream,
+                    nvidiaAutoFallback: state.nvidiaAutoFallback
                 }));
                 if (state.keys.gemini && state.keys.gemini.length >= 16) {
                     localStorage.setItem("ug_ai_mob_gemini_key_v1", state.keys.gemini);
@@ -1149,6 +1158,7 @@
                     if (parsed.nvidiaEndpoint) state.nvidiaEndpoint = normalizeNvidiaEndpointUrl(parsed.nvidiaEndpoint);
                     if (parsed.nvidiaReasoningEffort) state.nvidiaReasoningEffort = String(parsed.nvidiaReasoningEffort);
                     if (typeof parsed.nvidiaStream === "boolean") state.nvidiaStream = parsed.nvidiaStream;
+                    if (typeof parsed.nvidiaAutoFallback === "boolean") state.nvidiaAutoFallback = parsed.nvidiaAutoFallback;
                 } else {
                     ["ug_t2c_studio_settings_v4", "ug_t2c_studio_settings_v3", "ug_t2c_studio_settings_v2"].some(function (oldKey) {
                         var oldRaw = localStorage.getItem(oldKey);
@@ -1442,6 +1452,7 @@
             if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = state.nvidiaEndpoint || CF_NVIDIA_WORKER_URL;
             if (els.selectNvidiaReasoning) els.selectNvidiaReasoning.value = state.nvidiaReasoningEffort || "low";
             if (els.chkNvidiaStream) els.chkNvidiaStream.checked = state.nvidiaStream !== false;
+            if (els.chkNvidiaAutoFallback) els.chkNvidiaAutoFallback.checked = state.nvidiaAutoFallback !== false;
 
             updateProviderStatusPill();
         }
@@ -1922,7 +1933,7 @@
         }
 
         // ============================================================
-        // 6. MULTI-PROVIDER AI API CALLER (SINGLE CLEAN ENGINE)
+        // 6. MULTI-PROVIDER AI API CALLER (WITH 503 AUTO-RETRY & UG VISION FALLBACK)
         // ============================================================
         function parseSseOrJsonText(rawText) {
             var s = String(rawText || "").trim();
@@ -1980,7 +1991,7 @@
                             fullContent += delta.content;
                             chunkCount++;
                             if (chunkCount % 10 === 0) {
-                                setGenStatus("⚡ Kimi K3.1 Pro लाइव Shield कोड लिख रहा है… (" + formatKB(getUtf8Bytes(fullContent)) + ")", "info");
+                                setGenStatus("⚡ NVIDIA NIM लाइव Shield कोड लिख रहा है… (" + formatKB(getUtf8Bytes(fullContent)) + ")", "info");
                             }
                         }
                     } catch (e) {}
@@ -2010,7 +2021,10 @@
             }
             if (!resp.ok) {
                 var errBody = await resp.text().catch(function () { return ""; });
-                throw new Error("NVIDIA NIM त्रुटि (HTTP " + resp.status + "): " + errBody.slice(0, 260));
+                var nvErr = new Error("NVIDIA NIM त्रुटि (HTTP " + resp.status + "): " + errBody.slice(0, 260));
+                nvErr.httpStatus = resp.status;
+                nvErr.rawBody = errBody;
+                throw nvErr;
             }
             var contentType = (resp.headers && resp.headers.get("content-type")) || "";
             if (useStream && contentType.indexOf("application/json") === -1) {
@@ -2020,10 +2034,54 @@
             return parseSseOrJsonText(rawBody);
         }
 
-        async function callSelectedAiProvider(systemPrompt, userPrompt) {
+        async function callUgGeminiProxyDirect(systemPrompt, userPrompt, modelOverride) {
+            var gModel = modelOverride || "gemini-2.5-flash";
+            var userParts = [{ text: userPrompt }];
+            if (state.attachedImageDataUrl && state.attachedImageMime) {
+                var b64Data = state.attachedImageDataUrl.split(",")[1] || "";
+                if (b64Data) userParts.push({ inlineData: { mimeType: state.attachedImageMime, data: b64Data } });
+            }
+            var pResp = await fetch(CF_GEMINI_PROXY, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    model: gModel,
+                    payload: {
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        contents: [{ role: "user", parts: userParts }],
+                        generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
+                    }
+                })
+            });
+            if (!pResp.ok) throw new Error("UG Free Proxy त्रुटि (HTTP " + pResp.status + ")");
+            var rawStream = await pResp.text();
+            if (rawStream.indexOf("data:") !== -1) {
+                var out = "";
+                rawStream.split(/\r?\n/).forEach(function (ln) {
+                    var tr = ln.trim();
+                    if (tr.indexOf("data:") !== 0) return;
+                    var ds = tr.slice(5).trim();
+                    if (!ds || ds === "[DONE]") return;
+                    try {
+                        var j = JSON.parse(ds);
+                        var ps = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+                        ps.forEach(function (p) { if (p && !p.thought && typeof p.text === "string") out += p.text; });
+                    } catch (e) {}
+                });
+                return out;
+            }
+            var j0 = JSON.parse(rawStream);
+            var ps0 = (j0 && j0.candidates && j0.candidates[0] && j0.candidates[0].content && j0.candidates[0].content.parts) || [];
+            return ps0.map(function (p) { return (p && !p.thought && typeof p.text === "string") ? p.text : ""; }).join("");
+        }
+
+        async function callSelectedAiProvider(systemPrompt, userPrompt, options) {
+            var opts = options || {};
             var provider = state.provider;
             var model = getActiveModelId();
             var apiKey = getActiveApiKey();
+
+            state.lastEngineUsed = PROVIDERS[provider].name + " • " + model;
 
             if (!model) {
                 throw new Error("कृपया एक वैध AI Model चुनें या Custom Model ID दर्ज करें।");
@@ -2043,26 +2101,29 @@
 
                 var reasoningEffort = (els.selectNvidiaReasoning && els.selectNvidiaReasoning.value) || state.nvidiaReasoningEffort || "low";
                 var useStream = els.chkNvidiaStream ? els.chkNvidiaStream.checked : true;
+                var allowFallback = !opts.isTest && (els.chkNvidiaAutoFallback ? els.chkNvidiaAutoFallback.checked : true);
 
-                var userContentPayload = state.attachedImageDataUrl
-                    ? [
-                        { type: "text", text: userPrompt },
-                        { type: "image_url", image_url: { url: state.attachedImageDataUrl } }
-                    ]
-                    : userPrompt;
-
-                var nvPayload = {
-                    model: model,
-                    messages: [
-                        { role: "system", content: systemPrompt },
-                        { role: "user", content: userContentPayload }
-                    ],
-                    max_tokens: 16384,
-                    seed: 0,
-                    stream: useStream
-                };
-                if (/kimi-k3|nemotron|glm/i.test(model)) {
-                    nvPayload.reasoning_effort = reasoningEffort;
+                function buildNvPayload(targetModel, includeImage) {
+                    var content = (includeImage && state.attachedImageDataUrl)
+                        ? [
+                            { type: "text", text: userPrompt },
+                            { type: "image_url", image_url: { url: state.attachedImageDataUrl } }
+                        ]
+                        : userPrompt;
+                    var pl = {
+                        model: targetModel,
+                        messages: [
+                            { role: "system", content: systemPrompt },
+                            { role: "user", content: content }
+                        ],
+                        max_tokens: 16384,
+                        seed: 0,
+                        stream: useStream
+                    };
+                    if (/kimi-k3|nemotron|glm/i.test(targetModel)) {
+                        pl.reasoning_effort = reasoningEffort;
+                    }
+                    return pl;
                 }
 
                 var candidateUrls = [endpointUrl];
@@ -2072,36 +2133,92 @@
                     candidateUrls.push(endpointUrl.replace(/\/?$/, "/nvidia"));
                 }
 
-                var lastNvErr = null;
-                for (var cIdx = 0; cIdx < candidateUrls.length; cIdx++) {
-                    var tryUrl = candidateUrls[cIdx];
-                    try {
-                        var replyTxt = await postNvidiaWithEndpoint(tryUrl, apiKey, nvPayload, useStream);
-                        if (tryUrl !== state.nvidiaEndpoint) {
-                            state.nvidiaEndpoint = tryUrl;
-                            if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = tryUrl;
-                            saveSettings();
+                async function tryNvidiaModel(targetModel, includeImage) {
+                    var pl = buildNvPayload(targetModel, includeImage);
+                    var lastErr = null;
+                    for (var cIdx = 0; cIdx < candidateUrls.length; cIdx++) {
+                        var tryUrl = candidateUrls[cIdx];
+                        try {
+                            var replyTxt = await postNvidiaWithEndpoint(tryUrl, apiKey, pl, useStream);
+                            if (tryUrl !== state.nvidiaEndpoint) {
+                                state.nvidiaEndpoint = tryUrl;
+                                if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = tryUrl;
+                                saveSettings();
+                            }
+                            state.lastEngineUsed = "NVIDIA NIM • " + targetModel;
+                            return replyTxt;
+                        } catch (err) {
+                            lastErr = err;
+                            if (err && err.httpStatus === 405 && cIdx < candidateUrls.length - 1) continue;
+                            break;
                         }
-                        return replyTxt;
-                    } catch (err) {
-                        lastNvErr = err;
-                        if (err && err.httpStatus === 405 && cIdx < candidateUrls.length - 1) continue;
-                        break;
+                    }
+                    throw lastErr;
+                }
+
+                var lastNvErr = null;
+                try {
+                    return await tryNvidiaModel(model, true);
+                } catch (firstErr) {
+                    lastNvErr = firstErr;
+                }
+
+                var errMsg = String(lastNvErr && lastNvErr.message ? lastNvErr.message : lastNvErr);
+                var statusCode = lastNvErr && lastNvErr.httpStatus ? Number(lastNvErr.httpStatus) : 0;
+                var isTransient5xx = statusCode === 503 || statusCode === 502 || statusCode === 504 || statusCode === 429 || /content safety screening|temporarily unavailable/i.test(errMsg);
+                var isCorsOrNet = lastNvErr instanceof TypeError || /Failed to fetch|NetworkError|CORS/i.test(errMsg);
+
+                // Auto-Retry once on transient 503 / safety screening glitch
+                if (isTransient5xx && !opts.isTest) {
+                    setGenStatus("⚠️ NVIDIA सर्वर पर अस्थायी HTTP " + (statusCode || 503) + " (Safety Screening Busy) — 1.5 सेकंड में री-ट्राई किया जा रहा है…", "info");
+                    await sleepMs(1500);
+                    try {
+                        return await tryNvidiaModel(model, true);
+                    } catch (retryErr) {
+                        lastNvErr = retryErr;
                     }
                 }
 
-                var msg = String(lastNvErr && lastNvErr.message ? lastNvErr.message : lastNvErr);
-                var isCorsOrNet = lastNvErr instanceof TypeError || /Failed to fetch|NetworkError|CORS/i.test(msg);
+                // If image was attached and safety screening failed, try alternate NVIDIA Vision model
+                if (isTransient5xx && allowFallback) {
+                    var altNvModel = state.attachedImageDataUrl
+                        ? (model !== "nvidia/nemotron-3.5-super-vl-120b-a12b" ? "nvidia/nemotron-3.5-super-vl-120b-a12b" : "minimaxai/minimax-m3.1-flash")
+                        : (model !== "minimaxai/minimax-m3.1-flash" ? "minimaxai/minimax-m3.1-flash" : "nvidia/nemotron-3-ultra-550b-a55b");
+                    setGenStatus("🔄 NVIDIA का " + model + " 503 दे रहा है — वैकल्पिक NVIDIA मॉडल (" + altNvModel + ") आज़माया जा रहा है…", "info");
+                    try {
+                        return await tryNvidiaModel(altNvModel, !!state.attachedImageDataUrl && /vl|kimi/i.test(altNvModel));
+                    } catch (altErr) {
+                        lastNvErr = altErr;
+                    }
+
+                    // Final Smart Fallback: Unlimited Gyan Cloudflare Gemini Proxy (Full Vision + 0-Error Coding!)
+                    setGenStatus("🛡️ NVIDIA Safety Server अभी डाउन (HTTP 503) है — ऑटो-फ़ॉलबैक: UG Free Proxy (Gemini 2.5 Flash Vision) से कोड तैयार किया जा रहा है…", "info");
+                    try {
+                        var ugReply = await callUgGeminiProxyDirect(systemPrompt, userPrompt, "gemini-2.5-flash");
+                        if (ugReply && ugReply.trim()) {
+                            state.lastEngineUsed = "UG Free Proxy (Auto-Fallback from NVIDIA 503) • gemini-2.5-flash";
+                            showToast("🛡️ NVIDIA 503 था — UG Free Proxy (Gemini 2.5 Flash) से कोड सफलतापूर्वक बन गया!");
+                            return ugReply;
+                        }
+                    } catch (ugErr) {}
+                }
 
                 if (isCorsOrNet && endpointUrl !== LOCAL_NVIDIA_PROXY_URL) {
                     try {
                         setGenStatus("🔄 Local Proxy ऑटो-प्रयास (" + LOCAL_NVIDIA_PROXY_URL + ")…", "info");
-                        var resFallback = await postNvidiaWithEndpoint(LOCAL_NVIDIA_PROXY_URL, apiKey, nvPayload, useStream);
+                        var resFallback = await postNvidiaWithEndpoint(LOCAL_NVIDIA_PROXY_URL, apiKey, buildNvPayload(model, true), useStream);
                         state.nvidiaEndpoint = LOCAL_NVIDIA_PROXY_URL;
                         if (els.inputNvidiaEndpoint) els.inputNvidiaEndpoint.value = LOCAL_NVIDIA_PROXY_URL;
                         saveSettings();
                         return resFallback;
                     } catch (localErr) {}
+                }
+
+                if (/content safety screening/i.test(errMsg) || statusCode === 503) {
+                    throw new Error(
+                        "NVIDIA सर्वर अस्थायी रूप से डाउन है (HTTP 503: content safety screening unavailable — यह आपके कोड की त्रुटि नहीं है)। " +
+                        "तुरंत काम करने के लिए ऊपर 'UG Free Proxy' या 'Google Gemini' चुनें (या '503 Auto-Fallback' चालू रखें)।"
+                    );
                 }
 
                 throw lastNvErr || new Error("NVIDIA NIM से उत्तर प्राप्त नहीं हो सका।");
@@ -2133,38 +2250,7 @@
             }
 
             if (provider === "ug_proxy") {
-                var pResp = await fetch(CF_GEMINI_PROXY, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        model: model,
-                        payload: {
-                            systemInstruction: { parts: [{ text: systemPrompt }] },
-                            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-                            generationConfig: { temperature: 0.15, maxOutputTokens: 8192 }
-                        }
-                    })
-                });
-                if (!pResp.ok) throw new Error("UG Free Proxy त्रुटि (HTTP " + pResp.status + ")");
-                var rawStream = await pResp.text();
-                if (rawStream.indexOf("data:") !== -1) {
-                    var out = "";
-                    rawStream.split(/\r?\n/).forEach(function (ln) {
-                        var tr = ln.trim();
-                        if (tr.indexOf("data:") !== 0) return;
-                        var ds = tr.slice(5).trim();
-                        if (!ds || ds === "[DONE]") return;
-                        try {
-                            var j = JSON.parse(ds);
-                            var ps = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
-                            ps.forEach(function (p) { if (p && !p.thought && typeof p.text === "string") out += p.text; });
-                        } catch (e) {}
-                    });
-                    return out;
-                }
-                var j0 = JSON.parse(rawStream);
-                var ps0 = (j0 && j0.candidates && j0.candidates[0] && j0.candidates[0].content && j0.candidates[0].content.parts) || [];
-                return ps0.map(function (p) { return (p && !p.thought && typeof p.text === "string") ? p.text : ""; }).join("");
+                return await callUgGeminiProxyDirect(systemPrompt, userPrompt, model);
             }
 
             if (provider === "openrouter" || provider === "groq") {
@@ -2292,7 +2378,7 @@
                     title: els.inputFeatureName.value.trim() || (check && check.meta && check.meta.key) || promptText.slice(0, 42),
                     prompt: promptText,
                     code: cleanCode,
-                    provider: PROVIDERS[state.provider].name,
+                    provider: state.lastEngineUsed || PROVIDERS[state.provider].name,
                     model: getActiveModelId(),
                     mode: state.targetMode,
                     ok: !!(check && check.ok),
@@ -2300,7 +2386,7 @@
                 });
 
                 if (check && check.ok) {
-                    setGenStatus("✅ सफलता! 8/8 Shield Checks Passed (0 Errors) — अब हरा 'Copy व Paste' या 'Paste + Auto-Sync' दबाएँ!", "ok");
+                    setGenStatus("✅ सफलता! 8/8 Shield Checks Passed (0 Errors • " + (state.lastEngineUsed || getActiveModelId()) + ") — अब हरा 'Copy व Paste' या 'Paste + Auto-Sync' दबाएँ!", "ok");
                     showToast("✅ 0-Error Shield कोड तैयार! अब 1 क्लिक में Permanent Shield में भेजें।");
                 } else {
                     setGenStatus("⚠️ कोड जनरेट हुआ लेकिन कुछ जाँच बाकी हैं — 'Auto-Wrap' या 'AI Fix' दबाएँ।", "err");
@@ -2587,6 +2673,12 @@
                 saveSettings();
             });
         }
+        if (els.chkNvidiaAutoFallback) {
+            els.chkNvidiaAutoFallback.addEventListener("change", function () {
+                state.nvidiaAutoFallback = els.chkNvidiaAutoFallback.checked;
+                saveSettings();
+            });
+        }
 
         if (els.btnCopyLocalPyProxy) {
             els.btnCopyLocalPyProxy.addEventListener("click", function () {
@@ -2788,7 +2880,7 @@
                 setBusy(true);
                 setGenStatus("🔌 " + PROVIDERS[state.provider].name + " (" + getActiveModelId() + ") कनेक्शन टेस्ट हो रहा है…", "info");
                 try {
-                    var reply = await callSelectedAiProvider("Reply with ONLY the exact word: OK", "Connection test");
+                    var reply = await callSelectedAiProvider("Reply with ONLY the exact word: OK", "Connection test", { isTest: true });
                     if (reply && reply.trim().length > 0) {
                         setGenStatus("✅ कनेक्शन 100% सफल! (" + PROVIDERS[state.provider].name + " • " + getActiveModelId() + ")", "ok");
                         showToast("✅ कनेक्शन 100% सफल!");
